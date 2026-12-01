@@ -252,23 +252,6 @@ python -m http.server 8080
 # Buka peramban di: http://localhost:8080
 ```
 
----
-
-## 📍 Daftar Titik Lahan Resmi Kelurahan
-
-Berikut adalah data sentra kebun produktif binaan warga yang telah dipetakan di Kelurahan Bubakan:
-
-| No | Nama Lahan | Jenis Lahan | Wilayah | Titik Koordinat GPS | Status Data |
-| :---: | :--- | :--- | :---: | :---: | :---: |
-| **1** | **Urban Farming Kelurahan Bubakan** | Percontohan Sayuran & Pangan | Kantor Kelurahan | `-7.093500, 110.321500` | Terverifikasi |
-| **2** | **Urban Farming RW 01 Bubakan** | Budidaya Sayuran Pekarangan (12 Tanaman) | Lingkungan RW 01 | `-7.092056, 110.319528` | Terverifikasi |
-| **3** | **Taman TOGA RW 01 Bubakan** | Koleksi Tanaman Obat Herbal (13 Tanaman) | Lingkungan RW 01 | `-7.092080, 110.319550` | Terverifikasi |
-| **4** | **Taman TOGA RW 02 Bubakan** | Tanaman Obat Keluarga Komunitas | Lingkungan RW 02 | `-7.096389, 110.318889` | Terverifikasi |
-| **5** | **Taman TOGA RW 03 Bubakan** | Kebun TOGA Warga & Mahasiswa KKN | Lingkungan RW 03 | `-7.091944, 110.325667` | Terverifikasi |
-| **6** | **Urban Farming RW 03 Bubakan** | Pertanian Pangan Mandiri Terbuka | Lingkungan RW 03 | `-7.092000, 110.324806` | Terverifikasi |
-
----
-
 <div align="center">
 
 **Kelurahan Bubakan • Kecamatan Mijen • Kota Semarang**  
