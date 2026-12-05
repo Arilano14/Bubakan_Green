@@ -4,64 +4,73 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#FFF9EC">
-  <title>Bubakan Green — Sistem Informasi Urban Farming & Taman Toga Kelurahan Bubakan</title>
-  <meta name="description" content="Aplikasi resmi untuk mengenal tanaman obat keluarga (Taman Toga) dan kebun pangan mandiri (Urban Farming) di Kelurahan Bubakan, Kecamatan Mijen, Kota Semarang.">
+  <title>Bubakan Green: Sistem Informasi Urban Farming dan Taman Toga Kelurahan Bubakan</title>
+  <meta name="description" content="Panduan digital resmi Kelurahan Bubakan untuk mengenal tanaman obat keluarga, budidaya pangan mandiri, dan sebaran kebun warga.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
-  <!-- Preconnect and Modern Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <!-- Shared APK Download Configuration (Authoritative Direct Link) -->
+  <!-- Authoritative APK Download Link Configuration -->
   <script src="/apk-config.js"></script>
 </head>
 <body>
   <div class="site-wrapper">
 
-    <!-- ================= NAVBAR (NON-STICKY / SCROLLS AWAY) ================= -->
-    <header class="site-nav">
+    <!-- ================= FROSTED CIVIC NAVIGATION ================= -->
+    <header class="site-nav" id="site-nav">
       <div class="nav-container">
-        <a href="/" class="nav-brand">
+        <a href="/" class="nav-brand" aria-label="Beranda Bubakan Green">
           <picture>
             <source srcset="/assets/brand/new-logo.webp" type="image/webp">
-            <img src="/assets/brand/new-logo.png" alt="Logo Bubakan Green" class="nav-logo" width="44" height="44">
+            <img src="/assets/brand/new-logo.png" alt="" class="nav-logo" width="40" height="40">
           </picture>
           <span class="nav-title">Bubakan Green</span>
         </a>
 
-        <!-- Navigation Menu & Direct Download Button (Sticky Navbar) -->
         <div class="nav-actions-wrapper">
-          <nav>
+          <nav aria-label="Navigasi utama">
             <ul class="nav-menu">
+              <li><a href="#gardens" class="nav-link">Kebun Warga</a></li>
               <li><a href="#explore" class="nav-link">Koleksi Tanaman</a></li>
-              <li><a href="#features" class="nav-link">Fitur Aplikasi</a></li>
-              <li><a href="#download" class="nav-link">Peti Aplikasi</a></li>
+              <li><a href="#features" class="nav-link">Aplikasi</a></li>
+              <li><a href="#download" class="nav-link">Unduh</a></li>
             </ul>
           </nav>
+
           <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1" class="nav-btn-download" id="nav-btn-download" rel="noopener noreferrer" data-apk-download="true">
             <span class="svg-icon svg-icon-sm" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </span>
             <span>Unduh APK</span>
           </a>
-          <a href="/preview.html" class="nav-btn-manajemen" id="nav-btn-manajemen">
-            Manajemen
-          </a>
+
+          <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi">
+            <span class="svg-icon svg-icon-md" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            </span>
+          </button>
         </div>
       </div>
     </header>
 
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul class="mobile-drawer-list">
+        <li><a href="#gardens" class="mobile-drawer-link">Kebun Warga</a></li>
+        <li><a href="#explore" class="mobile-drawer-link">Koleksi Tanaman</a></li>
+        <li><a href="#features" class="mobile-drawer-link">Layar Aplikasi</a></li>
+        <li><a href="#download" class="mobile-drawer-link">Pasang APK Android</a></li>
+      </ul>
+    </div>
+
     <main>
-      <!-- ================= DYNAMIC TREASURE DISCOVERY SECTION ================= -->
-      <!-- Activated when QR code is scanned: /plant/{id} or ?plant={id} -->
-      <section id="treasure-discovery" class="treasure-section" aria-label="Harta Karun Tanaman Ditemukan">
+      <!-- ================= DYNAMIC QR SPECIMEN SPOTLIGHT (?plant= / /plant/{id}) ================= -->
+      <section id="treasure-discovery" class="treasure-section" aria-label="Informasi Spesimen Kebun">
         <div class="container-narrow">
           <div class="treasure-box">
-
-            <!-- Loading Shimmer State -->
             <div id="treasure-loading" style="display: none;">
-              <div class="skeleton-shimmer" style="height: 32px; width: 260px; border-radius: 9999px; margin-bottom: 20px;"></div>
+              <div class="skeleton-shimmer" style="height: 32px; width: 240px; border-radius: 9999px; margin-bottom: 20px;"></div>
               <div class="treasure-grid">
                 <div class="skeleton-shimmer" style="width: 100%; aspect-ratio: 16/11; border-radius: 20px;"></div>
                 <div>
@@ -73,22 +82,20 @@
               </div>
             </div>
 
-            <!-- Active Plant Content (Revealed after Firestore fetch) -->
             <div id="treasure-content" style="display: none;">
               <div style="margin-bottom: 22px;">
                 <span class="treasure-congrats-badge">
                   <span class="svg-icon svg-icon-sm" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
                   </span>
                   Spesimen Kebun Ditemukan
                 </span>
-                <p style="font-size: 14.5px; color: var(--text-secondary); margin-top: 6px;" id="treasure-headline-subtitle">
-                  Anda menemukan spesimen tanaman ini di kebun Kelurahan Bubakan.
+                <p style="font-size: 15px; color: var(--text-secondary); margin-top: 8px;" id="treasure-headline-subtitle">
+                  Anda menemukan spesimen tanaman dari label QR di kebun Kelurahan Bubakan.
                 </p>
               </div>
 
               <div class="treasure-grid">
-                <!-- Visual Column: Real specimen photo & names -->
                 <div class="treasure-visual-col">
                   <div class="treasure-photo-frame" id="treasure-photo-frame">
                     <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--color-leaf);">
@@ -97,12 +104,9 @@
                       </span>
                     </div>
                   </div>
-
                   <div>
-                    <h2 class="treasure-plant-title" id="treasure-plant-name">—</h2>
-                    <p class="treasure-plant-latin" id="treasure-plant-latin" style="display: none;">—</p>
-
-                    <!-- Mandarin Pronunciation Badge (For 9 default plants) -->
+                    <h2 class="treasure-plant-title" id="treasure-plant-name">Nama tanaman</h2>
+                    <p class="treasure-plant-latin" id="treasure-plant-latin" style="display: none;"></p>
                     <div class="qr-chinese-badge" id="treasure-mandarin-badge" style="display: none; margin-top: 10px;">
                       <span class="chinese-char" id="treasure-plant-mandarin"></span>
                       <span class="chinese-pinyin" id="treasure-plant-pinyin"></span>
@@ -110,60 +114,51 @@
                   </div>
                 </div>
 
-                <!-- Info Column: Specific Fun Fact/Benefits (for 9 defaults) OR 3 Random Facts (for new additions) -->
                 <div class="treasure-info-col">
-                  <!-- Section for 9 Default Plants: Specific Fun Fact & Benefits Cards -->
                   <div id="default-plant-info-container" style="display: none;">
                     <div class="funfact-card">
                       <div class="funfact-title-row">
                         <span class="svg-icon svg-icon-sm" aria-hidden="true">
-                          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                          <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
                         </span>
-                        <span>TAHUKAH ANDA?</span>
+                        <span>Wawasan Botani</span>
                       </div>
-                      <p class="funfact-body" id="treasure-funfact">
-                        Memuat fun fact tanaman...
-                      </p>
+                      <p class="funfact-body" id="treasure-funfact">Memuat informasi tanaman…</p>
                     </div>
 
-                    <div class="benefits-card" id="treasure-benefit-card" style="margin-bottom: 0;">
+                    <div class="benefits-card" id="treasure-benefit-card">
                       <div class="benefits-title-row">
                         <span class="svg-icon svg-icon-sm" aria-hidden="true">
-                          <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9a9 9 0 0 1-9-9 9 9 0 0 1 9-9z"/><path d="M12 2v20"/><path d="M12 7a5 5 0 0 1 5 5"/></svg>
+                          <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
                         </span>
-                        <span>KHASIAT & MANFAAT HERBAL</span>
+                        <span>Khasiat dan Manfaat</span>
                       </div>
                       <p class="benefits-body" id="treasure-benefit"></p>
                     </div>
                   </div>
 
-                  <!-- Section for New Plants Added to Database: 3 Random Universal Facts from 20 pool -->
                   <div id="new-plant-info-container" style="display: none;">
                     <div class="funfact-card">
                       <div class="funfact-title-row">
                         <span class="svg-icon svg-icon-sm" aria-hidden="true">
                           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                         </span>
-                        <span>3 Fakta dan Wawasan Botani</span>
+                        <span>Wawasan Budidaya</span>
                       </div>
-                      <div class="random-facts-list" id="treasure-random-facts">
-                        <!-- 3 Fakta acak dinamis diinjeksikan melalui JS -->
-                      </div>
+                      <div class="random-facts-list" id="treasure-random-facts"></div>
                     </div>
                   </div>
 
-                  <!-- Mascot Cheer Callout: Side Mascot Tanaman Mekar -->
                   <div class="treasure-mascot-cheer">
-                    <img src="/assets/mascot/goodjob_plant.webp" alt="Maskot Tanaman Mekar merayakan keberhasilan" class="treasure-mascot-img" width="52" height="66">
+                    <img src="/assets/mascot/goodjob_plant.webp" alt="" aria-hidden="true" class="treasure-mascot-img" width="48" height="77">
                     <div class="treasure-mascot-quote" id="treasure-mascot-text">
-                      Anda menemukan spesimen tanaman di kebun Bubakan. Unduh aplikasi Bubakan Green untuk panduan lengkapnya.
+                      Unduh aplikasi Android Bubakan Green untuk mendengar pelafalan Mandarin dan melihat sebaran kebunnya.
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Error State: Not Found -->
             <div id="treasure-notfound" class="state-container" style="display: none;">
               <div class="state-icon">
                 <span class="svg-icon" style="font-size: 44px;">
@@ -172,7 +167,7 @@
               </div>
               <h2 class="state-title">Spesimen Tanaman Belum Terdaftar</h2>
               <p class="state-text">
-                Data tanaman dari label QR ini belum tersedia pada basis data kebun Bubakan Green. Anda tetap dapat menjelajahi katalog dan mengunduh aplikasi di bawah.
+                Data tanaman dari label QR ini belum tersedia pada basis data kebun Kelurahan Bubakan. Anda dapat melihat koleksi yang tersedia di bawah ini.
               </p>
               <a href="#explore" class="btn btn-secondary">
                 <span>Jelajahi Koleksi Tanaman</span>
@@ -181,132 +176,175 @@
                 </span>
               </a>
             </div>
-
           </div>
         </div>
       </section>
 
-      <!-- ================= HERO SECTION (STATIC APP LANDING) ================= -->
+      <!-- ================= SECTION 1: EDITORIAL SPLIT HERO ================= -->
       <section class="hero-section" id="hero-section">
         <div class="container-narrow">
           <div class="hero-grid">
             <div class="hero-content">
-              <div class="hero-header-row">
-                <span class="section-badge">
-                  <span class="svg-icon svg-icon-sm" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                  </span>
-                  <span>Urban Farming Kelurahan Bubakan</span>
-                </span>
-              </div>
-
-              <h1 class="hero-title" id="main-hero-title">Bubakan Green</h1>
-              <p class="hero-subtitle" id="main-hero-desc">
-                Satu aplikasi untuk mengenal tanaman herbal, sayuran pangan mandiri, dan menemukan kebun percontohan di Kelurahan Bubakan.
+              <h1 class="hero-title hero-animate-1" id="main-hero-title">Kenali tanaman obat dan kebun warga Bubakan.</h1>
+              <p class="hero-subtitle hero-animate-2" id="main-hero-desc">
+                Panduan digital tanaman toga, kebun pangan warga, dan pindai QR Bubakan.
               </p>
 
-              <!-- Hero CTA Buttons -->
-              <div class="hero-cta-group">
-                <div class="hero-download-wrapper">
-                  <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1" class="btn btn-primary btn-glow" id="hero-btn-download" rel="noopener noreferrer" data-apk-download="true">
-                    <span class="svg-icon svg-icon-md" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    </span>
-                    Unduh Berkas APK Bubakan Green
-                  </a>
-                </div>
+              <div class="hero-cta-group hero-animate-3">
+                <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1" class="btn btn-primary" id="hero-btn-download" rel="noopener noreferrer" data-apk-download="true">
+                  <span class="svg-icon svg-icon-md" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </span>
+                  <span>Unduh Aplikasi Android</span>
+                </a>
                 <a href="#explore" class="btn btn-secondary" id="hero-btn-explore">
-                  <span>Jelajahi Koleksi Tanaman</span>
+                  <span>Lihat Koleksi Tanaman</span>
                   <span class="svg-icon svg-icon-sm" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
                   </span>
                 </a>
               </div>
 
-              <div class="hero-note">
-                <img src="/assets/mascot/mascot-greeting.webp" alt="" class="hero-mascot-companion" aria-hidden="true" width="58" height="78">
-                <span>Panduan digital interaktif resmi untuk warga Kelurahan Bubakan.</span>
-              </div>
-            </div>
-
-            <!-- Mockup Preview Composition with Mobile Switcher -->
-            <div class="hero-mockup-wrapper">
-              <div class="device-composition" id="device-wrapper">
-                <!-- Device Left (Lokasi Kebun) -->
-                <div class="device-frame device-left" id="mockup-frame-left">
-                  <img src="/assets/mockups/mockup-location.webp" alt="Pratinjau Layar Lokasi Kebun Bubakan Green" width="393" height="831" loading="eager">
-                </div>
-
-                <!-- Device Center (Beranda Utama) -->
-                <div class="device-frame device-center" id="mockup-frame-center">
-                  <img src="/assets/mockups/mockup-home.webp" id="center-mockup-img" alt="Pratinjau Layar Beranda Aplikasi Bubakan Green" width="393" height="831" loading="eager">
-                </div>
-
-                <!-- Device Right (Katalog Botani) -->
-                <div class="device-frame device-right" id="mockup-frame-right">
-                  <img src="/assets/mockups/mockup-catalog.webp" alt="Pratinjau Layar Katalog Tanaman Bubakan Green" width="400" height="831" loading="eager">
+              <div class="hero-companion hero-animate-4">
+                <img src="/assets/mascot/mascot-greeting.webp" alt="" class="hero-mascot-companion" aria-hidden="true" width="54" height="72">
+                <div class="hero-companion-text">
+                  <strong>Panduan saku Kelurahan Bubakan, Mijen.</strong> Katalog tanaman, audio Mandarin, dan daftar kebun tetap terbuka saat sinyal terbatas.
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Mobile Screen Switcher Controls -->
-          <div class="mobile-device-controls" aria-label="Pilih pratinjau layar aplikasi">
-            <div class="screen-switcher-tabs" role="tablist">
-              <button class="screen-tab-btn active" role="tab" aria-selected="true" data-screen="home">
-                Beranda
-              </button>
-              <button class="screen-tab-btn" role="tab" aria-selected="false" data-screen="location">
-                Peta Kebun
-              </button>
-              <button class="screen-tab-btn" role="tab" aria-selected="false" data-screen="catalog">
-                Katalog
-              </button>
+            <!-- Interactive Framed 3-Phone Stage -->
+            <div class="hero-stage hero-animate-4">
+              <div class="device-stage-backdrop">
+                <div class="device-stage-arch" aria-hidden="true"></div>
+                <div class="device-composition" id="device-wrapper">
+                  <figure class="mockup-shot shot-left" data-slot="location" title="Lihat pratinjau Lokasi Kebun">
+                    <img src="/assets/mockups/mockup-location.webp" alt="Tampilan Lokasi Kebun Bubakan Green" width="393" height="831" loading="eager">
+                  </figure>
+
+                  <figure class="mockup-shot shot-center" data-slot="home" title="Layar Beranda Bubakan Green">
+                    <img src="/assets/mockups/mockup-home.webp" id="center-mockup-img" alt="Tampilan Beranda Aplikasi Bubakan Green" width="393" height="831" loading="eager">
+                  </figure>
+
+                  <figure class="mockup-shot shot-right" data-slot="catalog" title="Lihat pratinjau Katalog Tanaman">
+                    <img src="/assets/mockups/mockup-catalog.webp" alt="Tampilan Katalog Tanaman Bubakan Green" width="400" height="831" loading="eager">
+                  </figure>
+                </div>
+              </div>
+
+              <div class="screen-switcher-tabs" role="tablist" aria-label="Pilih layar pratinjau aplikasi">
+                <button type="button" class="screen-tab-btn active" role="tab" aria-selected="true" data-screen="home">Beranda</button>
+                <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-screen="location">Lokasi Kebun</button>
+                <button type="button" class="screen-tab-btn" role="tab" aria-selected="false" data-screen="catalog">Katalog</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= BENTO GRID SECTION (EKSPLORASI BOTANI) ================= -->
-      <section id="explore" class="bento-section section-padding">
+      <!-- ================= SECTION 2: REAL GARDEN PHOTO GALLERY ================= -->
+      <section id="gardens" class="gardens-section section-padding">
         <div class="container-narrow">
-          <div class="text-center">
-            <span class="section-badge badge-warm">
-              <span class="svg-icon svg-icon-sm" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </span>
-              Koleksi Tanaman Kebun
-            </span>
-            <h2 class="section-title">Temukan Spesimen Botani Kelurahan Bubakan</h2>
-            <p class="section-desc mx-auto">
-              Setiap tanaman berikut memiliki label QR fisik di kebun percontohan Kelurahan Bubakan. Pilih salah satu tanaman untuk membaca informasi lengkapnya.
+          <div class="section-opener reveal-target">
+            <div>
+              <h2 class="section-title">Kebun Binaan Kelurahan Bubakan</h2>
+            </div>
+            <p class="section-lead">
+              Dokumentasi kebun pangan mandiri dan taman obat keluarga yang dikelola warga RW di Kelurahan Bubakan, Mijen.
             </p>
           </div>
 
-          <div class="bento-grid">
-            <!-- Bento 1: Katalog Koleksi Tanaman (Span 7) -->
-            <div class="bento-card bento-span-7">
-              <div>
-                <div class="bento-card-header">
-                  <div class="bento-icon-wrapper">
-                    <span class="svg-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    </span>
-                  </div>
-                  <span class="plant-chip-badge">Koleksi Terverifikasi</span>
+          <div class="garden-mosaic">
+            <article class="garden-frame garden-frame-lead reveal-target">
+              <div class="garden-photo-wrap">
+                <span class="garden-tag garden-tag-urban">Urban Farming</span>
+                <img src="/assets/Lahan/kelurahan_urban%201.png" alt="Kebun Urban Farming percontohan Kelurahan Bubakan" width="800" height="533" loading="lazy">
+                <div class="garden-caption-overlay">
+                  <h3 class="garden-caption-title">Urban Farming Kelurahan Bubakan</h3>
+                  <p class="garden-caption-desc">Lahan percontohan utama untuk budidaya sayuran hijau, cabai, dan tanaman pangan.</p>
                 </div>
-                <h3 class="bento-card-title">Katalog Tanaman Toga & Pangan Mandiri</h3>
-                <p class="bento-card-desc">
-                  Dilengkapi foto spesimen asli, wawasan botani, panduan budidaya, serta pelafalan audio Bahasa Mandarin di aplikasi.
+              </div>
+            </article>
+
+            <div class="garden-frame-side">
+              <article class="garden-frame garden-frame-sub reveal-target">
+                <div class="garden-photo-wrap">
+                  <span class="garden-tag garden-tag-toga">Taman Toga RW 01</span>
+                  <img src="/assets/Lahan/RW%201_Taman%20Toga%201.jpeg" alt="Taman Toga RW 01 Kelurahan Bubakan" width="600" height="400" loading="lazy">
+                  <div class="garden-caption-overlay">
+                    <h3 class="garden-caption-title">Apotek Hidup RW 01</h3>
+                  </div>
+                </div>
+              </article>
+
+              <article class="garden-frame garden-frame-sub reveal-target">
+                <div class="garden-photo-wrap">
+                  <span class="garden-tag garden-tag-toga">Taman Toga RW 02</span>
+                  <img src="/assets/Lahan/RW%202_Toga%201.jpeg" alt="Taman Toga RW 02 Kelurahan Bubakan" width="600" height="400" loading="lazy">
+                  <div class="garden-caption-overlay">
+                    <h3 class="garden-caption-title">Kebun Herbal RW 02</h3>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <article class="garden-frame garden-frame-half reveal-target">
+              <div class="garden-photo-wrap">
+                <span class="garden-tag garden-tag-urban">Urban Farming RW 03</span>
+                <img src="/assets/Lahan/RW%203_Urban.jpeg" alt="Kebun Urban Farming RW 03 Kelurahan Bubakan" width="600" height="400" loading="lazy">
+                <div class="garden-caption-overlay">
+                  <h3 class="garden-caption-title">Pekarangan Produktif RW 03</h3>
+                  <p class="garden-caption-desc">Penanaman bergilir sayuran keluarga dengan media tanam ramah lingkungan.</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="garden-info-card reveal-target">
+              <div>
+                <h3>Arah Kebun dan Label QR Lapangan</h3>
+                <p>
+                  Setiap titik kebun dilengkapi koordinat menuju Google Maps serta papan label QR agar pengunjung bisa membaca manfaat tanaman dari ponsel.
                 </p>
               </div>
+              <aside class="side-mascot-callout side-mascot-theme-teal side-mascot-size-sm" role="region" aria-label="Pemandu Peta Kebun">
+                <div class="side-mascot-avatar">
+                  <img src="/assets/mascot/green_robo.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="48" height="63" loading="lazy">
+                </div>
+                <div class="side-mascot-speech">
+                  <div class="side-mascot-speech-title">Panduan Rute Lapangan</div>
+                  <div class="side-mascot-speech-text">Buka menu Lokasi di aplikasi Android untuk memfilter titik Taman Toga atau Urban Farming terdekat.</div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <!-- Clickable plant chips that load that plant's treasure spotlight -->
+      <!-- ================= SECTION 3: INTERACTIVE PLANT ENCYCLOPEDIA (#explore) ================= -->
+      <section id="explore" class="section-padding">
+        <div class="container-narrow">
+          <div class="section-opener reveal-target">
+            <div>
+              <h2 class="section-title">Pratinjau Koleksi Tanaman Bubakan</h2>
+            </div>
+            <p class="section-lead">
+              Pilih tanaman untuk meninjau foto spesimen, nama ilmiah, kosakata Mandarin, serta khasiat herbalnya.
+            </p>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="explorer-catalog-panel reveal-target">
+              <div class="explorer-panel-head">
+                <h3>Pilih Spesimen Tanaman</h3>
+                <span class="plant-chip-badge" id="plant-count-badge">Koleksi Terverifikasi</span>
+              </div>
+
               <div class="bento-plant-chips" id="bento-plant-chips">
-                <a href="/?plant=bayam" class="plant-chip" data-plant-id="bayam">Bayam</a>
+                <a href="/?plant=bayam" class="plant-chip is-selected" data-plant-id="bayam">Bayam</a>
                 <a href="/?plant=bunga_kenanga" class="plant-chip" data-plant-id="bunga_kenanga">Bunga Kenanga</a>
                 <a href="/?plant=cabai" class="plant-chip" data-plant-id="cabai">Cabai Rawit</a>
                 <a href="/?plant=caisim" class="plant-chip" data-plant-id="caisim">Caisim</a>
+                <a href="/?plant=ciplukan" class="plant-chip" data-plant-id="ciplukan">Ciplukan</a>
                 <a href="/?plant=daun_bawang" class="plant-chip" data-plant-id="daun_bawang">Daun Bawang</a>
                 <a href="/?plant=daun_sintrong" class="plant-chip" data-plant-id="daun_sintrong">Daun Sintrong</a>
                 <a href="/?plant=durian" class="plant-chip" data-plant-id="durian">Durian</a>
@@ -316,114 +354,61 @@
                 <a href="/?plant=kemangi" class="plant-chip" data-plant-id="kemangi">Kemangi</a>
                 <a href="/?plant=kencur" class="plant-chip" data-plant-id="kencur">Kencur</a>
                 <a href="/?plant=kitolot" class="plant-chip" data-plant-id="kitolot">Kitolot</a>
+                <a href="/?plant=kumis_kucing" class="plant-chip" data-plant-id="kumis_kucing">Kumis Kucing</a>
                 <a href="/?plant=kunyit" class="plant-chip" data-plant-id="kunyit">Kunyit</a>
+                <a href="/?plant=lengkuas" class="plant-chip" data-plant-id="lengkuas">Lengkuas</a>
                 <a href="/?plant=lidah_buaya" class="plant-chip" data-plant-id="lidah_buaya">Lidah Buaya</a>
                 <a href="/?plant=pakcoy" class="plant-chip" data-plant-id="pakcoy">Pakcoy</a>
+                <a href="/?plant=pandan" class="plant-chip" data-plant-id="pandan">Pandan</a>
+                <a href="/?plant=pegagan" class="plant-chip" data-plant-id="pegagan">Pegagan</a>
                 <a href="/?plant=pepaya" class="plant-chip" data-plant-id="pepaya">Pepaya</a>
                 <a href="/?plant=seledri" class="plant-chip" data-plant-id="seledri">Seledri</a>
                 <a href="/?plant=sereh" class="plant-chip" data-plant-id="sereh">Sereh</a>
+                <a href="/?plant=sirih" class="plant-chip" data-plant-id="sirih">Sirih</a>
                 <a href="/?plant=terong" class="plant-chip" data-plant-id="terong">Terong</a>
                 <a href="/?plant=tomat" class="plant-chip" data-plant-id="tomat">Tomat</a>
               </div>
 
-              <!-- Side Mascot Companion: Si Benih (Wawasan Bibit & Botani) -->
-              <aside class="side-mascot-callout side-mascot-theme-warm side-mascot-size-sm" role="region" aria-label="Wawasan Benih" style="margin-top: 18px;">
+              <aside class="side-mascot-callout side-mascot-theme-warm side-mascot-size-sm" role="region" aria-label="Wawasan Benih">
                 <div class="side-mascot-avatar">
                   <img src="/assets/mascot/seeds_mascot.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="48" height="62" loading="lazy">
                 </div>
                 <div class="side-mascot-speech">
-                  <div class="side-mascot-speech-title">Wawasan Benih & Bibit</div>
-                  <div class="side-mascot-speech-text">Pilih salah satu tanaman untuk mempelajari karakteristik benih, kebutuhan sinar matahari, dan cara perbanyakan rimpang atau bibit.</div>
+                  <div class="side-mascot-speech-title">Catatan Budidaya</div>
+                  <div class="side-mascot-speech-text">Pelajari pengenalan tiap jenis rimpang, daun aromatik, dan sayuran cepat panen lewat aplikasi atau label QR kebun.</div>
                 </div>
               </aside>
             </div>
 
-            <!-- Bento 2: Manajemen Kebun Terpadu (Span 5) -->
-            <div class="bento-card bento-span-5">
-              <div>
-                <div class="bento-card-header">
-                  <div class="bento-icon-wrapper icon-orange">
-                    <span class="svg-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    </span>
+            <!-- Live Specimen Card -->
+            <div class="specimen-stage-card reveal-target" aria-live="polite">
+              <div class="specimen-stage-photo">
+                <img src="/assets/plants/plant_bayam.webp" alt="Foto spesimen tanaman Bayam" id="preview-plant-photo" width="600" height="375" loading="lazy">
+              </div>
+              <div class="specimen-stage-body">
+                <div class="specimen-meta-top">
+                  <div>
+                    <h3 class="specimen-name" id="preview-plant-name">Bayam</h3>
+                    <div class="specimen-latin" id="preview-plant-latin">Amaranthus tricolor</div>
                   </div>
-                  <span class="plant-chip-badge">Kebun Terpadu</span>
-                </div>
-                <h3 class="bento-card-title">Manajemen Kebun Terpadu</h3>
-                <p class="bento-card-desc">
-                  Manajemen Urban Farming dan Taman Toga keseluruhan Kelurahan Bubakan dengan panduan lokasi dan informasi terpadu.
-                </p>
-              </div>
-
-              <div style="background: var(--surface-card-warm); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 18px; font-size: 13px; color: var(--text-secondary);">
-                <strong>Cakupan Wilayah:</strong> Tersebar di seluruh kebun Kelurahan Bubakan
-              </div>
-
-              <!-- Side Mascot Companion: Robo-Hijau (Pemandu Navigasi Spasial) -->
-              <aside class="side-mascot-callout side-mascot-theme-teal side-mascot-size-sm" role="region" aria-label="Asisten Navigasi Spasial" style="margin-top: 16px;">
-                <div class="side-mascot-avatar">
-                  <img src="/assets/mascot/green_robo.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="48" height="63" loading="lazy">
-                </div>
-                <div class="side-mascot-speech">
-                  <div class="side-mascot-speech-title">Asisten Navigasi Spasial</div>
-                  <div class="side-mascot-speech-text">Peta digital memadukan koordinat GPS presisi untuk memudahkan warga menjangkau kebun binaan terdekat.</div>
-                </div>
-              </aside>
-            </div>
-
-            <!-- Bento 3: Edukasi QR Interaktif (Span 5) -->
-            <div class="bento-card bento-span-5">
-              <div>
-                <div class="bento-card-header">
-                  <div class="bento-icon-wrapper icon-warm">
-                    <span class="svg-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                    </span>
+                  <div class="qr-chinese-badge" id="preview-plant-mandarin-wrap">
+                    <span class="chinese-char" id="preview-plant-mandarin">苋菜</span>
+                    <span class="chinese-pinyin" id="preview-plant-pinyin">xiàn cài</span>
                   </div>
                 </div>
-                <h3 class="bento-card-title">Pindai Label QR di Kebun</h3>
-                <p class="bento-card-desc">
-                  Pindai label fisik pada tanaman di kebun untuk membaca fun fact botani dan khasiat herbal seketika dari peramban ponsel.
-                </p>
-              </div>
 
-              <div class="bento-mascot-visual">
-                <img src="/assets/mascot/mascot-learning.webp" alt="Maskot belajar botani" class="bento-mascot-img" width="72" height="94">
-                <div class="bento-mascot-text">
-                  Kenali fakta unik dan khasiat tanaman di sekitar lingkungan kita langsung lewat pindai QR.
+                <div class="specimen-well specimen-well-warm">
+                  <div class="specimen-well-label">Wawasan Botani</div>
+                  <p class="specimen-well-text" id="preview-plant-funfact">
+                    Daun bayam mengandung zat besi dan klorofil tinggi yang memberikan warna hijau pekat serta kaya antioksidan alami.
+                  </p>
                 </div>
-              </div>
-            </div>
 
-            <!-- Bento 4: Ringan, Aman & Komunitas (Span 7) -->
-            <div class="bento-card bento-span-7">
-              <div>
-                <div class="bento-card-header">
-                  <div class="bento-icon-wrapper">
-                    <span class="svg-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    </span>
-                  </div>
-                  <span class="plant-chip-badge">Bebas Iklan</span>
-                </div>
-                <h3 class="bento-card-title">Dibuat Khusus untuk Warga</h3>
-                <p class="bento-card-desc">
-                  Tanpa iklan komersial, tanpa pelacakan data pribadi, dan tanpa biaya langganan. Aplikasi berukuran ringkas (~36.6 MB) yang berjalan lancar di berbagai ponsel Android.
-                </p>
-              </div>
-
-              <div style="display: flex; gap: 14px; margin-top: 20px; flex-wrap: wrap;">
-                <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--color-forest);">
-                  <span class="svg-icon svg-icon-sm"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-                  Akses Offline Lancar
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--color-forest);">
-                  <span class="svg-icon svg-icon-sm"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-                  Data Resmi Kelurahan
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--color-forest);">
-                  <span class="svg-icon svg-icon-sm"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-                  Audio Pengucapan Jelas
+                <div class="specimen-well">
+                  <div class="specimen-well-label">Khasiat dan Manfaat</div>
+                  <p class="specimen-well-text" id="preview-plant-benefits">
+                    Membantu mencegah anemia, melancarkan metabolisme pencernaan, dan memperkuat daya tahan tubuh keluarga.
+                  </p>
                 </div>
               </div>
             </div>
@@ -431,131 +416,121 @@
         </div>
       </section>
 
-      <!-- ================= APP SHOWCASE SECTION ================= -->
-      <section id="features" class="section-padding">
+      <!-- ================= SECTION 4: APP INTERFACE SHOWCASE (#features) ================= -->
+      <section id="features" class="section-padding" style="padding-top: 24px;">
         <div class="container-narrow">
-          <div class="text-center">
-              <span class="section-badge">
-                <span class="svg-icon svg-icon-sm" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                </span>
-                Antarmuka Resmi Aplikasi
-              </span>
-              <h2 class="section-title">Tampilan Bersih dan Mudah Dipakai</h2>
-            <p class="section-desc mx-auto" id="showcase-guide-text">
-              Tangkapan layar asli dari aplikasi Android Bubakan Green yang dapat Anda pasang langsung di perangkat ponsel.
+          <div class="section-opener-centered reveal-target">
+            <h2 class="section-title">Navigasi Jelas dari Kebun hingga Rumah</h2>
+            <p class="section-lead" id="showcase-guide-text">
+              Tampilan aplikasi Android Bubakan Green disusun ringkas bagi pelajar, kader PKK, dan warga.
             </p>
           </div>
 
           <div class="showcase-grid">
-            <div class="showcase-card">
-              <div class="showcase-device">
-                <img src="/assets/mockups/mockup-location.webp" alt="Layar Manajemen Kebun" width="393" height="831" loading="lazy">
+            <article class="showcase-card reveal-target">
+              <div class="showcase-device-stage">
+                <figure class="showcase-device">
+                  <img src="/assets/mockups/mockup-location.webp" alt="Layar Sebaran Kebun Bubakan Green" width="393" height="831" loading="lazy">
+                </figure>
               </div>
-              <h3>Manajemen Kebun</h3>
-              <p>Manajemen Urban Farming dan Taman Toga keseluruhan Kelurahan Bubakan dengan petunjuk arah dan data pengelola kebun.</p>
-            </div>
+              <h3>Sebaran Kebun RW</h3>
+              <p>Daftar kebun Urban Farming dan Taman Toga per RW lengkap dengan alamat dan koordinat.</p>
+            </article>
 
-            <div class="showcase-card">
-              <div class="showcase-device">
-                <img src="/assets/mockups/mockup-home.webp" alt="Layar Beranda Interaktif" width="393" height="831" loading="lazy">
+            <article class="showcase-card reveal-target">
+              <div class="showcase-device-stage">
+                <figure class="showcase-device">
+                  <img src="/assets/mockups/mockup-home.webp" alt="Layar Beranda Interaktif Bubakan Green" width="393" height="831" loading="lazy">
+                </figure>
               </div>
-              <h3>Beranda Interaktif</h3>
-              <p>Sambutan ramah maskot, pembaruan kebun terkini, dan akses pemindai QR untuk eksplorasi cepat di lapangan.</p>
-            </div>
+              <h3>Beranda dan Pemindai QR</h3>
+              <p>Akses kebun unggulan, fakta botani harian, serta pemindai kode QR pada papan tanaman.</p>
+            </article>
 
-            <div class="showcase-card">
-              <div class="showcase-device">
-                <img src="/assets/mockups/mockup-catalog.webp" alt="Layar Katalog Botani" width="400" height="831" loading="lazy">
+            <article class="showcase-card reveal-target">
+              <div class="showcase-device-stage">
+                <figure class="showcase-device">
+                  <img src="/assets/mockups/mockup-catalog.webp" alt="Layar Katalog Tanaman dan Audio Mandarin" width="400" height="831" loading="lazy">
+                </figure>
               </div>
-              <h3>Katalog & Audio Mandarin</h3>
-              <p>Pelajari aneka ragam tanaman obat keluarga dan sayuran mandiri dengan pelafalan audio Mandarin yang interaktif.</p>
-            </div>
+              <h3>Katalog dan Audio Mandarin</h3>
+              <p>Manfaat tiap tanaman bersama kuis pengetahuan dan contoh pelafalan Mandarin interaktif.</p>
+            </article>
           </div>
 
-          <!-- Side Mascot Companion: Si Hijau (Sambutan Ramah Keluarga) -->
-          <aside class="side-mascot-callout side-mascot-theme-mint side-mascot-size-sm" style="max-width: 680px; margin: 32px auto 0 auto;" role="region" aria-label="Panduan Ramah Warga">
+          <aside class="side-mascot-callout side-mascot-theme-mint side-mascot-size-sm reveal-target" style="max-width: 680px; margin: 32px auto 0;" role="region" aria-label="Ramah untuk Warga">
             <div class="side-mascot-avatar">
               <img src="/assets/mascot/green_hello_maskot.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="48" height="58" loading="lazy">
             </div>
             <div class="side-mascot-speech">
-              <div class="side-mascot-speech-title">Ramah untuk Seluruh Keluarga</div>
-              <div class="side-mascot-speech-text">Navigasi intuitif dirancang khusus agar mudah dipelajari oleh anak-anak sekolah, ibu-ibu penggerak PKK, hingga lansia di lingkungan kelurahan.</div>
+              <div class="side-mascot-speech-title">Dirancang untuk Seluruh Warga</div>
+              <div class="side-mascot-speech-text">Tombol berukuran lega, huruf kontras, dan bahasa Indonesia lugas agar mudah dipelajari anak sekolah maupun orang tua.</div>
             </div>
           </aside>
         </div>
       </section>
 
-      <!-- ================= THE ONE AND ONLY APK DOWNLOAD SECTION (PETI HARTA KARUN) ================= -->
+      <!-- ================= SECTION 5: APK DOWNLOAD SECTION (#download) ================= -->
       <section id="download" class="download-section section-padding">
         <div class="container-narrow">
-          <div class="download-box">
+          <div class="download-box reveal-target">
             <div>
-              <span class="section-badge badge-warm">
-                <span class="svg-icon svg-icon-sm" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </span>
-                Unduh Aplikasi Android
-              </span>
-              <h2 class="section-title">Pasang Aplikasi Bubakan Green</h2>
-              <p class="section-desc">
-                Unduh berkas instalasi resmi (APK) untuk menjelajahi katalog, pindai QR, dan peta kebun meski sinyal internet di lapangan terbatas.
+              <h2 class="section-title">Pasang Aplikasi Android Bubakan Green</h2>
+              <p class="section-lead">
+                Unduh berkas instalasi resmi untuk membuka katalog tanaman, kuis botani, dan panduan kebun di ponsel Anda.
               </p>
 
               <div class="download-action-area">
-                <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
-                  <!-- THE ONE AND ONLY INSTALL/DOWNLOAD BUTTON ON THE WEBSITE -->
-                  <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1" class="btn btn-primary" id="btn-download-apk" style="font-size: 15px; padding: 14px 28px;" rel="noopener noreferrer" data-apk-download="true">
+                <div>
+                  <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1" class="btn btn-primary" id="btn-download-apk" rel="noopener noreferrer" data-apk-download="true">
                     <span class="svg-icon svg-icon-md" aria-hidden="true">
                       <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     </span>
-                    Unduh Berkas APK Bubakan Green (~36.6 MB)
+                    <span>Unduh APK Bubakan Green</span>
                   </a>
                 </div>
 
                 <div class="download-meta-chips">
                   <span class="meta-chip">Rilis v1.0.0</span>
-                  <span class="meta-chip chip-status">Distribusi Google Play Store sedang dipersiapkan</span>
+                  <span class="meta-chip chip-warm">Gratis dan Bebas Iklan</span>
                 </div>
 
-                <!-- Side Mascot Companion: Si Hijau Apresiasi (Apresiasi Komunitas) -->
-                <aside class="side-mascot-callout side-mascot-theme-warm side-mascot-size-sm" role="region" aria-label="Apresiasi Komunitas" style="margin-top: 20px;">
+                <aside class="side-mascot-callout side-mascot-theme-warm side-mascot-size-sm" role="region" aria-label="Apresiasi Warga" style="margin-top: 6px;">
                   <div class="side-mascot-avatar">
                     <img src="/assets/mascot/green_love_mackot.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="48" height="49" loading="lazy">
                   </div>
                   <div class="side-mascot-speech">
-                    <div class="side-mascot-speech-title">Apresiasi untuk Warga Bubakan</div>
-                    <div class="side-mascot-speech-text">Dukungan aktif Anda dalam menanam toga dan sayuran mandiri membantu mewujudkan Kelurahan Bubakan yang asri dan berdaya.</div>
+                    <div class="side-mascot-speech-title">Kolaborasi Hijau Kelurahan</div>
+                    <div class="side-mascot-speech-text">Keterlibatan warga merawat pekarangan toga mendukung lingkungan Kelurahan Bubakan yang lestari.</div>
                   </div>
                 </aside>
               </div>
             </div>
 
-            <!-- Streamlined 3-Step Sideloading Guide -->
             <div class="sideload-steps-wrapper">
               <h3 class="sideload-steps-title">
                 <span class="svg-icon svg-icon-sm" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 </span>
-                Langkah Cepat Pemasangan
+                Langkah Pemasangan APK
               </h3>
               <ol class="sideload-list">
                 <li class="sideload-item">
                   <span class="sideload-num" aria-hidden="true"></span>
                   <div class="sideload-text">
-                    <strong>Unduh Berkas APK:</strong> Tekan tombol hijau di samping dan tunggu unduhan selesai.
+                    <strong>Unduh berkas APK:</strong> Tekan tombol unduh di samping lalu tunggu pengunduhan selesai.
                   </div>
                 </li>
                 <li class="sideload-item">
                   <span class="sideload-num" aria-hidden="true"></span>
                   <div class="sideload-text">
-                    <strong>Izinkan Instalasi:</strong> Jika muncul peringatan keamanan Android, pilih <em>"Tetap Download"</em> lalu aktifkan <em>"Izinkan dari sumber ini"</em>.
+                    <strong>Izinkan pemasangan:</strong> Bila Android meminta konfirmasi, pilih <em>“Tetap Download”</em> dan aktifkan izin pasang dari peramban.
                   </div>
                 </li>
                 <li class="sideload-item">
                   <span class="sideload-num" aria-hidden="true"></span>
                   <div class="sideload-text">
-                    <strong>Buka dan Gunakan:</strong> Pasang aplikasi untuk mulai menjelajahi kebun serta tanaman toga.
+                    <strong>Pasang aplikasi:</strong> Ketuk berkas APK yang telah terunduh lalu buka aplikasinya.
                   </div>
                 </li>
               </ol>
@@ -565,17 +540,16 @@
       </section>
     </main>
 
-    <!-- ================= FOOTER (VERIFIED KELURAHAN & KKN GIAT 17 SOSMED) ================= -->
+    <!-- ================= FOOTER (CLEAN CIVIC ATTRIBUTION, NO MANAJEMEN) ================= -->
     <footer class="site-footer">
       <div class="container-narrow">
         <div class="footer-grid">
-          <!-- Col 1: Kantor Kelurahan Bubakan -->
           <div>
-            <h3 class="footer-brand-title">Bubakan Green</h3>
+            <div class="footer-brand-title">Kelurahan Bubakan</div>
             <p class="footer-brand-desc">
-              Sistem Informasi Urban Farming & Taman Toga Kelurahan Bubakan, Kecamatan Mijen, Kota Semarang. Inisiatif ketahanan pangan mandiri warga.
+              Pusat informasi digital Urban Farming dan Taman Toga Kecamatan Mijen, Kota Semarang.
             </p>
-            <ul class="footer-contact-list" style="margin-top: 18px;">
+            <ul class="footer-contact-list">
               <li class="footer-contact-item">
                 <span class="svg-icon svg-icon-sm" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -599,11 +573,10 @@
             </ul>
           </div>
 
-          <!-- Col 2: Tim KKN GIAT 17 UNNES Media Sosial -->
           <div>
             <h4 class="footer-col-title">KKN GIAT 17 UNNES</h4>
-            <p style="font-size: 13.5px; color: #A9C2A5; line-height: 1.5; margin-bottom: 14px;">
-              Inisiatif digitalisasi botani hasil pengabdian masyarakat Tim KKN GIAT 17 Universitas Negeri Semarang di Kelurahan Bubakan.
+            <p class="footer-note-text" style="margin-bottom: 14px;">
+              Program digitalisasi botani Tim KKN GIAT 17 Universitas Negeri Semarang di Kelurahan Bubakan.
             </p>
             <ul class="footer-contact-list">
               <li class="footer-contact-item">
@@ -633,36 +606,30 @@
             </ul>
           </div>
 
-          <!-- Col 3: Wilayah & Verifikasi -->
           <div>
-            <h4 class="footer-col-title">Wilayah Kelurahan</h4>
-            <p style="font-size: 13.5px; color: #A9C2A5; line-height: 1.6;">
-              Sebaran titik kebun terverifikasi melalui Portal Data Spasial Pemerintah Kota Semarang untuk mendukung penguatan ketahanan pangan dan edukasi herbal warga Kelurahan Bubakan.
+            <h4 class="footer-col-title">Basis Data Spasial</h4>
+            <p class="footer-note-text">
+              Sebaran titik kebun mengacu pada pemetaan lingkungan Kelurahan Bubakan pada Portal Data Spasial Pemerintah Kota Semarang.
             </p>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>Aplikasi dibuat kolaborasi antara Kelurahan Bubakan & TIM KKN GIAT 17 UNNES penugasan daerah Kelurahan Bubakan @2026</span>
-          <div style="display: flex; align-items: center; gap: 14px;">
-            <span>Inisiatif Digitalisasi Urban Farming & Taman Toga</span>
-            <a href="/preview.html" class="footer-admin-link">Pratinjau &amp; Manajemen</a>
-          </div>
+          <span>Kolaborasi Kelurahan Bubakan dan Tim KKN GIAT 17 UNNES (2026)</span>
+          <span>Sistem Informasi Urban Farming dan Taman Toga</span>
         </div>
       </div>
     </footer>
-
   </div>
 
-  <!-- Reusable Side Mascot Presentation System -->
+  <!-- Reusable Side Mascot Component System -->
   <script src="/side-mascot.js"></script>
 
-  <!-- Unified Plant Template Controller & Interactive Switcher -->
+  <!-- Unified Plant Explorer, QR Discovery, Navigation & Device Stage Controller -->
   <script>
     (function() {
       'use strict';
 
-      // 1. Authoritative Verified Data for all 32 Plants in Bubakan Green
       var DEFAULT_PLANTS_DATA = {
         'bayam': {
           nameId: 'Bayam',
@@ -677,328 +644,364 @@
           latin: 'Clerodendrum calamitosum',
           mandarin: '烟管花',
           pinyin: 'yān guǎn huā',
-          funFact: 'Tanaman perdu dengan mahkota bunga putih menyerupai pipa tembakau antik, sering ditanam sebagai batas pagar alami pekarangan.',
-          benefits: 'Daunnya secara tradisional berkhasiat membantu meluruhkan kencing, meredakan demam, dan melarutkan endapan batu ginjal.'
+          funFact: 'Tanaman perdu dengan mahkota bunga putih menyerupai pipa antik, sering ditanam sebagai pembatas pekarangan.',
+          benefits: 'Daunnya secara tradisional dimanfaatkan membantu melancarkan buang air kecil dan meredakan demam.'
         },
         'bunga_kenanga': {
           nameId: 'Bunga Kenanga',
           latin: 'Cananga odorata',
           mandarin: '依兰',
           pinyin: 'yī lán',
-          funFact: 'Bunga kenanga menghasilkan minyak asiri cananga oil yang semerbak wangi dan banyak digunakan dalam wewangian aromaterapi dunia.',
-          benefits: 'Aroma sedapnya memberikan efek relaksasi yang menenangkan syaraf, mengurangi stres, dan minyaknya membantu meredakan gigitan serangga.'
+          funFact: 'Bunga kenanga menghasilkan minyak asiri cananga oil yang harum dan banyak digunakan dalam wewangian aromaterapi.',
+          benefits: 'Aroma bunganya membantu relaksasi, menenangkan ketegangan, serta meredakan ketidaknyamanan ringan.'
         },
         'cabai': {
           nameId: 'Cabai Rawit',
           latin: 'Capsicum frutescens',
           mandarin: '辣椒',
           pinyin: 'là jiāo',
-          funFact: 'Rasa pedas cabai berasal dari senyawa kapsaisin, yang berevolusi alami mengusir hama mamalia namun tidak dirasakan sama sekali oleh burung pemencar biji.',
-          benefits: 'Kaya vitamin C dan kapsaisin yang membantu meredakan pegal, menghangatkan tubuh, dan meningkatkan metabolisme alami.'
+          funFact: 'Rasa pedas cabai berasal dari senyawa kapsaisin yang secara alami menghalau hama mamalia pemakan buah.',
+          benefits: 'Mengandung vitamin C dan kapsaisin yang membantu menghangatkan tubuh dan menunjang metabolisme.'
         },
         'caisim': {
           nameId: 'Caisim',
           latin: 'Brassica rapa var. parachinensis',
           mandarin: '菜心',
           pinyin: 'cài xīn',
-          funFact: 'Caisim atau sawi hijau merupakan sayuran silangan yang dapat dipanen dalam waktu singkat, sekitar 25-30 hari setelah tanam.',
-          benefits: 'Kaya serat pangan, kalsium, serta vitamin A dan K untuk menjaga kesehatan tulang dan saluran cerna.'
+          funFact: 'Caisim termasuk sayuran daun yang dapat dipanen singkat dalam waktu sekitar empat pekan setelah tanam.',
+          benefits: 'Sumber serat pangan, kalsium, vitamin A, dan vitamin K untuk kesehatan tulang serta pencernaan.'
         },
         'cepokak': {
           nameId: 'Cepokak',
           latin: 'Solanum torvum',
           mandarin: '水茄',
           pinyin: 'shuǐ qié',
-          funFact: 'Buah bulat kecil yang tumbuh bergerombol ini kerap dikonsumsi sebagai lalapan mentah dan tahan terhadap berbagai penyakit perakaran tanah.',
-          benefits: 'Mengandung solasonin dan antioksidan yang baik untuk melancarkan sirkulasi darah serta kesehatan mata.'
+          funFact: 'Buah bulat kecilnya tumbuh bergerombol dan tanamannya dikenal tahan terhadap kondisi perakaran tanah.',
+          benefits: 'Mengandung antioksidan alami yang membantu menunjang sirkulasi darah dan kesegaran mata.'
         },
         'ciplukan': {
           nameId: 'Ciplukan',
           latin: 'Physalis angulata',
           mandarin: '苦蘵',
           pinyin: 'kǔ zhí',
-          funFact: 'Buah ciplukan terlindung rapat di dalam kelopak menggelembung seperti lentera kertas mini yang melindunginya dari serangga dan air hujan.',
-          benefits: 'Mengandung fisalin dan withanolida berkhasiat antiinflamasi, meredakan batuk, serta menstabilkan gula darah.'
+          funFact: 'Buah ciplukan tumbuh terlindung rapat di dalam kelopak menggelembung menyerupai lentera kertas kecil.',
+          benefits: 'Mengandung senyawa fisalin dan withanolida yang kerap dimanfaatkan dalam ramuan herbal tradisional.'
         },
         'daun_bawang': {
           nameId: 'Daun Bawang',
           latin: 'Allium fistulosum',
           mandarin: '大葱',
           pinyin: 'dà cōng',
-          funFact: 'Daun silindris berongga tanaman ini menyimpan minyak asiri allisin yang menguap memberi aroma gurih khas saat dimasak.',
-          benefits: 'Membantu meningkatkan sistem kekebalan tubuh, menurunkan tekanan darah, dan menyedapkan selera makan.'
+          funFact: 'Batang berongga daun bawang menyimpan minyak asiri alami yang menghadirkan aroma gurih khas saat dimasak.',
+          benefits: 'Mengandung vitamin K dan senyawa antioksidan yang mendukung kesehatan harian keluarga.'
         },
         'daun_sintrong': {
           nameId: 'Daun Sintrong',
           latin: 'Crassocephalum crepidioides',
           mandarin: '野茼蒿',
           pinyin: 'yě tóng hāo',
-          funFact: 'Tumbuhan terna dengan pucuk daun muda beraroma harum segar mirip daun selada liar yang sangat disukai sebagai lalapan khas Sunda dan Jawa.',
-          benefits: 'Membantu melancarkan pencernaan, meredakan sakit perut, dan kaya vitamin serta mineral segar.'
+          funFact: 'Pucuk daun mudanya memiliki aroma harum segar sehingga kerap dimanfaatkan warga sebagai lalapan kebun.',
+          benefits: 'Membantu melancarkan pencernaan serta menyediakan asupan serat dan mineral segar.'
         },
         'durian': {
           nameId: 'Durian',
           latin: 'Durio zibethinus',
           mandarin: '榴莲',
           pinyin: 'liú lián',
-          funFact: 'Kulit berduri tajam durian berfungsi alami melindungi biji dan daging buah kaya kalori dari hewan liar pemangsa sebelum buah benar-benar matang.',
-          benefits: 'Kaya kalium, karbohidrat, dan triptofan yang memberi energi seketika serta membantu tidur lebih lelap.'
+          funFact: 'Kulit berduri tajam pada buah durian berfungsi melindungi daging buah hingga benar-benar matang sempurna.',
+          benefits: 'Mengandung kalium, energi alami, dan vitamin C yang menunjang stamina tubuh.'
         },
         'jahe': {
           nameId: 'Jahe',
           latin: 'Zingiber officinale',
           mandarin: '生姜',
           pinyin: 'shēng jiāng',
-          funFact: 'Seluruh jahe di dunia diperbanyak vegetatif lewat klon rimpangnya oleh tangan manusia karena telah kehilangan kemampuan memproduksi biji.',
-          benefits: 'Minyak asiri gingerol efektif menghangatkan badan, meredakan mual, masuk angin, dan batuk berdahak.'
+          funFact: 'Jahe budidaya diperbanyak secara vegetatif melalui rimpang oleh petani untuk menjaga kualitas sifat aslinya.',
+          benefits: 'Kandungan gingerol membantu menghangatkan badan, meredakan masuk angin, mual, dan pegal.'
         },
         'kacang_panjang': {
           nameId: 'Kacang Panjang',
           latin: 'Vigna unguiculata subsp. sesquipedalis',
           mandarin: '豆角',
           pinyin: 'dòu jiǎo',
-          funFact: 'Polongnya dapat tumbuh memanjang hingga 70-90 cm dan mampu mengikat nitrogen bebas dari udara melalui bintil akar rhizobium.',
-          benefits: 'Sumber protein nabati, folat, dan serat tinggi yang baik untuk mengontrol gula darah dan kesehatan jantung.'
+          funFact: 'Polongnya tumbuh memanjang dan akarnya bersimbiosis mengikat nitrogen udara untuk menyuburkan tanah.',
+          benefits: 'Sumber protein nabati, folat, dan serat pangan yang baik untuk menu makan keluarga.'
         },
         'kangkung': {
           nameId: 'Kangkung',
           latin: 'Ipomoea aquatica',
           mandarin: '空心菜',
           pinyin: 'kōng xīn cài',
-          funFact: 'Batang kangkung berongga seperti pipa udara alami (aerenkim), memungkinkannya mengapung dan tetap bernapas di lahan tergenang air.',
-          benefits: 'Sumber zat besi, vitamin A, dan serat pangan tinggi untuk mencegah anemia dan melancarkan pencernaan keluarga.'
+          funFact: 'Batang kangkung berongga udara alami sehingga mudah beradaptasi pada lahan tanam yang lembap.',
+          benefits: 'Kaya zat besi, vitamin A, dan serat hijau untuk membantu memenuhi gizi harian.'
         },
         'kemangi': {
           nameId: 'Kemangi',
           latin: 'Ocimum basilicum var. anisatum',
           mandarin: '罗勒',
           pinyin: 'luó lè',
-          funFact: 'Aroma wangi kemangi berasal dari minyak asiri sitral dan eugenol yang juga berfungsi sebagai pengusir nyamuk alami di pekarangan.',
-          benefits: 'Membantu menyegarkan bau mulut, meredakan perut kembung, dan memiliki khasiat antimikroba alami.'
+          funFact: 'Aroma harum kemangi berasal dari minyak asiri sitral dan eugenol yang juga membantu menghalau nyamuk kebun.',
+          benefits: 'Membantu menyegarkan napas, meredakan perut kembung, serta mendukung kesehatan pencernaan.'
         },
         'kencur': {
           nameId: 'Kencur',
           latin: 'Kaempferia galanga',
           mandarin: '沙姜',
           pinyin: 'shā jiāng',
-          funFact: 'Daun kencur tumbuh mendatar rapat di atas tanah (prostrat) sebagai strategi alami menghambat penguapan air tanah dan menekan gulma.',
-          benefits: 'Kaya etil p-metoksisinamat untuk melegakan tenggorokan, batuk, penambah nafsu makan, dan bahan baku jamu beras kencur.'
+          funFact: 'Daun kencur tumbuh melebar rebah di permukaan tanah untuk menjaga kelembapan sekitar rimpangnya.',
+          benefits: 'Dimanfaatkan untuk melegakan tenggorokan, meredakan batuk ringan, dan bahan jamu beras kencur.'
         },
         'kitolot': {
           nameId: 'Kitolot',
           latin: 'Hippobroma longiflora',
           mandarin: '同瓣草',
           pinyin: 'tóng bàn cǎo',
-          funFact: 'Bunga putih berbentuk bintang tegak dengan tangkai tabung panjang, getahnya secara empiris digunakan dengan hati-hati untuk tetes mata alami.',
-          benefits: 'Secara empiris dipercaya membantu meredakan iritasi mata ringan dan radang tenggorokan.'
+          funFact: 'Bunga putih berbentuk bintang tegak ini kerap tumbuh di sela bebatuan lembap pekarangan.',
+          benefits: 'Secara tradisional di lingkungan warga dikenal dalam penggunaan herbal secara hati-hati.'
         },
         'kucai': {
           nameId: 'Kucai',
           latin: 'Allium tuberosum',
           mandarin: '韭菜',
           pinyin: 'jiǔ cài',
-          funFact: 'Berbeda dengan daun bawang biasa, daun kucai berbentuk pipih padat tidak berongga dengan aroma khas gurih bawang putih.',
-          benefits: 'Kaya vitamin K dan antioksidan allisin yang membantu menurunkan tekanan darah dan memperkuat kepadatan tulang.'
+          funFact: 'Berbeda dengan daun bawang biasa, daun kucai berbentuk pipih padat dengan aroma gurih ringan.',
+          benefits: 'Mengandung vitamin K dan mineral alami sebagai pelengkap sayuran rumahan sehat.'
         },
         'kumis_kucing': {
           nameId: 'Kumis Kucing',
           latin: 'Orthosiphon aristatus',
           mandarin: '猫须草',
           pinyin: 'māo xū cǎo',
-          funFact: 'Nama kumis kucing diambil dari benang sari bunganya yang panjang melengkung ke atas persis kumis kucing.',
-          benefits: 'Kaya sinensetin dan kalium berkhasiat diuretik kuat membantu melarutkan batu ginjal dan mengatasi infeksi saluran kemih.'
+          funFact: 'Nama kumis kucing berasal dari benang sari bunganya yang panjang dan melengkung ke luar.',
+          benefits: 'Mengandung sinensetin dan kalium yang secara tradisional mendukung kesehatan saluran kemih.'
         },
         'kunyit': {
           nameId: 'Kunyit',
           latin: 'Curcuma longa',
           mandarin: '姜黄',
           pinyin: 'jiāng huáng',
-          funFact: 'Zat kurkumin pada kunyit secara alami peka terhadap tingkat keasaman (pH) dan dapat berfungsi sebagai indikator asam-basa alami.',
-          benefits: 'Kurkuminoid berkhasiat antiinflamasi alami, mengatasi gangguan lambung, dan memperkuat fungsi hati.'
+          funFact: 'Pigmen kurkumin pada kunyit peka terhadap keasaman larutan dan berubah warna secara alami.',
+          benefits: 'Kurkuminoid dikenal sebagai antiinflamasi alami, mendukung kesehatan lambung, serta bumbu jamu harian.'
         },
         'lengkuas': {
           nameId: 'Lengkuas',
           latin: 'Alpinia galanga',
           mandarin: '高良姜',
           pinyin: 'gāo liáng jiāng',
-          funFact: 'Rimpang lengkuas bertekstur keras dan berserat kayu dengan aroma wangi segar yang dapat mengawetkan masakan secara alami.',
-          benefits: 'Mengandung galangin dan gingerol untuk meredakan infeksi jamur kulit, mual, dan meningkatkan daya tahan tubuh.'
+          funFact: 'Rimpang lengkuas berserat padat dengan aroma segar yang menjaga kesegaran olahan masakan.',
+          benefits: 'Mengandung senyawa galangin untuk menjaga ketahanan tubuh dan bahan ramuan tradisional.'
         },
         'lidah_buaya': {
           nameId: 'Lidah Buaya',
           latin: 'Aloe vera',
           mandarin: '芦荟',
           pinyin: 'lú huì',
-          funFact: 'Gel lidah buaya tersusun atas lebih dari 98% air dalam struktur polisakarida unik, memungkinkannya bertahan berbulan-bulan tanpa pasokan air.',
-          benefits: 'Menenangkan luka bakar ringan, melembapkan kulit kepala, dan membantu penyembuhan iritasi jaringan kulit.'
+          funFact: 'Gel bening di dalam pelepah daunnya menyimpan cadangan air tinggi agar tahan cuaca kering.',
+          benefits: 'Membantu menyejukkan kulit ringan, melembapkan rambut, dan dapat diolah menjadi minuman segar.'
         },
         'mahoni': {
           nameId: 'Mahoni',
           latin: 'Swietenia mahagoni',
           mandarin: '桃花心木',
           pinyin: 'táo huā xīn mù',
-          funFact: 'Biji buah mahoni memiliki sayap tipis memanjang yang memungkinkannya melayang seperti helikopter kecil saat tertiup angin.',
-          benefits: 'Biji mahoni yang pahit kaya flavonoid dan saponin yang secara empiris dimanfaatkan untuk membantu mengontrol kadar gula darah.'
+          funFact: 'Biji mahoni memiliki sayap tipis memanjang agar dapat terbawa angin menjauhi pohon induknya.',
+          benefits: 'Pohon peneduh jalan kampung yang bijinya secara tradisional dikenal warga sebagai ramuan pahit.'
         },
         'pakcoy': {
           nameId: 'Pakcoy',
           latin: 'Brassica rapa subsp. chinensis',
           mandarin: '青江菜',
           pinyin: 'qīng jiāng cài',
-          funFact: 'Bentuk tangkai daunnya menyerupai sendok makan (spoon cabbage) dengan tekstur renyah berair yang sangat lezat ditumis.',
-          benefits: 'Kaya vitamin C, folat, dan beta-karoten yang baik untuk menjaga daya tahan tubuh dan kesehatan mata.'
+          funFact: 'Pelepah daunnya membentuk sendok renyah sehingga cocok ditanam di polibag maupun hidroponik.',
+          benefits: 'Kaya vitamin C, folat, dan serat hijau untuk memenuhi asupan sayur sehari-hari.'
         },
         'pandan': {
           nameId: 'Pandan',
           latin: 'Pandanus amaryllifolius',
           mandarin: '香兰',
           pinyin: 'xiāng lán',
-          funFact: 'Aroma wangi khas pandan berasal dari senyawa 2-asetil-1-pirolin, senyawa yang sama yang memberi aroma wangi pada nasi melati dan popcorn hangat.',
-          benefits: 'Memberikan aroma relaksasi alami, membantu menurunkan tekanan darah, dan pewarna hijau alami ramah kesehatan.'
+          funFact: 'Wangi khas daun pandan dihasilkan senyawa aromatik alami yang muncul seketika saat daun disimpul.',
+          benefits: 'Memberi aroma menenangkan sekaligus pewarna hijau alami ramah kesehatan untuk pangan.'
         },
         'pegagan': {
           nameId: 'Pegagan',
           latin: 'Centella asiatica',
           mandarin: '积雪草',
           pinyin: 'jī xuě cǎo',
-          funFact: 'Daun pegagan berbentuk kipas melingkar yang merayap di tanah, dikenal di dunia internasional sebagai "gotu kola" herba panjang umur.',
-          benefits: 'Kaya asiatikosida yang membantu meregenerasi sel kulit, melancarkan sirkulasi darah otak, dan meningkatkan konsentrasi.'
+          funFact: 'Daun pegagan berbentuk kipas merayap di tanah dan dikenal luas dengan nama herbal gotu kola.',
+          benefits: 'Kaya senyawa asiatikosida untuk menunjang kesegaran kulit dan melancarkan peredaran darah.'
         },
         'pepaya': {
           nameId: 'Pepaya',
           latin: 'Carica papaya',
           mandarin: '木瓜',
           pinyin: 'mù guā',
-          funFact: 'Getah putih pada buah pepaya muda mengandung enzim papain kuat yang mampu mengempukkan serat daging keras dalam hitungan menit.',
-          benefits: 'Enzim papain dan serat tingginya sangat efektif melancarkan pencernaan, mengatasi sembelit, serta kaya vitamin C.'
+          funFact: 'Getah pepaya mengandung enzim papain yang secara alami dapat melunakkan serat bahan makanan.',
+          benefits: 'Kandungan serat dan vitamin C-nya sangat baik membantu kelancaran pencernaan.'
         },
         'seledri': {
           nameId: 'Seledri',
           latin: 'Apium graveolens',
           mandarin: '芹菜',
           pinyin: 'qín cài',
-          funFact: 'Tangkai seledri berair kaya mineral natrium alami dan apigenin yang bekerja melebarkan pembuluh darah secara alami.',
-          benefits: 'Membantu menurunkan tekanan darah tinggi (hipertensi), meluruhkan air kencing, dan menyedapkan aroma kaldu sup.'
+          funFact: 'Tangkai seledri menyimpan cairan segar kaya senyawa apigenin dan aromatik alami dapur.',
+          benefits: 'Dimanfaatkan sebagai sayuran pelengkap bergizi sekaligus mendukung pengendalian tekanan darah.'
         },
         'sereh': {
           nameId: 'Sereh',
           latin: 'Cymbopogon citratus',
           mandarin: '柠檬草',
           pinyin: 'níng méng cǎo',
-          funFact: 'Batang sereh kaya minyak asiri sitronelal yang aromanya membingungkan sensor nyamuk sehingga efektif sebagai pengusir serangga alami.',
-          benefits: 'Aroma sitronelal memberikan efek relaksasi, meredakan nyeri sendi, dan berfungsi sebagai antibakteri alami.'
+          funFact: 'Batang sereh mengandung minyak sitronelal yang aromanya efektif membantu mengusir nyamuk.',
+          benefits: 'Sering diseduh sebagai minuman hangat pereda pegal, relaksasi, dan pewangi masakan tradisional.'
         },
         'sirih': {
           nameId: 'Sirih',
           latin: 'Piper betle',
           mandarin: '蒌叶',
           pinyin: 'lóu yè',
-          funFact: 'Daun sirih berbentuk hati beraroma tajam karena kaya senyawa fenolik kavikol yang daya antiseptiknya lima kali lebih kuat dari fenol biasa.',
-          benefits: 'Antiseptik alami untuk menghentikan mimisan, menjaga kesehatan gusi dan gigi, serta membasmi kuman kulit.'
+          funFact: 'Daun berbentuk hati ini mengandung senyawa fenolik alami yang sejak lama dipakai sebagai antiseptik.',
+          benefits: 'Dimanfaatkan secara tradisional untuk menjaga kebersihan mulut, kulit, dan pereda mimisan ringan.'
         },
         'talas': {
           nameId: 'Talas',
           latin: 'Colocasia esculenta',
           mandarin: '芋头',
           pinyin: 'yù tou',
-          funFact: 'Daun talas memiliki efek hidrofobik mikroskopis unik (efek lotus) sehingga tetesan air hujan menggelinding bulat sempurna tanpa membasahi daun.',
-          benefits: 'Umbi kaya serat larut dan karbohidrat kompleks rendah indeks glikemik yang aman bagi pencernaan dan energi bertahap.'
+          funFact: 'Permukaan daun talas bersifat menolak air sehingga tetesan hujan mengalir bulat tanpa membasahi helainya.',
+          benefits: 'Umbi talas merupakan sumber karbohidrat kompleks dan serat pangan ramah pencernaan.'
         },
         'terong': {
           nameId: 'Terong',
           latin: 'Solanum melongena',
           mandarin: '茄子',
           pinyin: 'qié zi',
-          funFact: 'Secara botani, terong termasuk kategori buah beri sejati (berry) dan berkerabat dekat satu keluarga dengan tomat, cabai, serta kentang.',
-          benefits: 'Mengandung antosianin nasunin pada kulit ungu yang melindungi membran sel otak dari radikal bebas.'
+          funFact: 'Dalam ilmu botani, terong satu keluarga dengan tomat dan cabai serta tumbuh subur di iklim hangat.',
+          benefits: 'Kulit ungunya mengandung antosianin antioksidan dan daging buahnya kaya serat.'
         },
         'tomat': {
           nameId: 'Tomat',
           latin: 'Solanum lycopersicum',
           mandarin: '番茄',
           pinyin: 'fān qié',
-          funFact: 'Kandungan antioksidan likopen pada tomat justru meningkat dan lebih mudah diserap oleh tubuh manusia setelah dimasak dibanding saat dimakan mentah.',
-          benefits: 'Kandungan likopen dan vitamin C membantu menjaga kesegaran tubuh dan berfungsi sebagai antioksidan alami harian.'
+          funFact: 'Kadar likopen yang bermanfaat pada buah tomat menjadi lebih mudah diserap tubuh setelah dimasak.',
+          benefits: 'Mengandung vitamin C dan likopen sebagai antioksidan harian keluarga.'
         }
       };
 
-      // 2. Pool of 20 Universal Botanical & Urban Farming Facts (For Newly Added Plants)
       var GENERAL_BOTANICAL_FACTS = [
-        'Tanaman obat keluarga (TOGA) menghasilkan senyawa metabolit sekunder alami yang bermanfaat meningkatkan daya tahan tubuh serta kebugaran keluarga.',
-        'Urban farming di pekarangan membantu menyerap emisi karbon perkotaan sekaligus menurunkan suhu udara mikro di sekitar rumah.',
-        'Waktu terbaik menyiram tanaman adalah pagi hari sebelum pukul 09.00 agar air meresap optimal ke perakaran sebelum menguap oleh sinar matahari.',
-        'Pemanfaatan pupuk kompos organik dari sisa dapur dapat memperbaiki struktur tanah dan menyuburkan mikroorganisme tanah yang menguntungkan.',
-        'Klorofil pada daun hijau menangkap sinar matahari melalui fotosintesis, mengubah karbon dioksida dan air menjadi oksigen segar bagi lingkungan.',
-        'Menanam aneka ragam tanaman toga di pekarangan (polikultur) secara alami memutus siklus hama dan menjaga keseimbangan ekosistem kebun.',
-        'Air cucian beras mengandung vitamin B1 dan nutrisi mikro alami yang sangat baik untuk memicu pertumbuhan tunas dan perakaran baru.',
-        'Sistem perakaran tanaman membantu mengikat butiran tanah dan meresapkan air hujan, efektif mencegah erosi pekarangan serta menambah cadangan air tanah.',
-        'Tanaman aromatik kebun secara alami memancarkan aroma minyak asiri yang berfungsi sebagai pengusir serangga pengganggu alami.',
-        'Sayuran dan herbal segar yang dipetik langsung dari kebun memiliki kandungan vitamin, enzim, dan antioksidan alami yang jauh lebih tinggi.',
-        'Metode budidaya vertikultur memungkinkan pemanfaatan dinding atau lahan sempit pemukiman untuk memanen puluhan jenis tanaman herbal.',
-        'Mikroorganisme tanah yang sehat (mikoriza) bekerja sama secara simbiosis dengan akar tanaman untuk menyerap mineral penting dari tanah.',
-        'Pemangkasan (pruning) daun tua secara teratur merangsang tanaman untuk mengalihkan energi pada pembentukan tunas produktif baru yang segar.',
-        'Mulsa organik dari serasah daun kering efektif mempertahankan kelembapan tanah, mendinginkan perakaran, dan menekan gulma liar.',
-        'Tanaman TOGA pekarangan dapat diseduh menjadi minuman herbal hangat tradisional yang kaya antioksidan tanpa bahan pengawet sintesis.',
-        'Paparan sinar matahari pagi selama 4–6 jam sehari merupakan energi utama bagi pembentukan klorofil dan metabolisme tanaman kebun pangan.',
-        'Inisiatif kebun mandiri di Kelurahan Bubakan menjadi sarana edukasi hijau yang menyenangkan bagi generasi muda untuk mencintai alam.',
-        'Tanah gembur dengan aerasi yang baik memastikan perakaran dapat bernapas bebas dan terhindar dari pembusukan akar.',
-        'Aktivitas merawat tanaman hijau terbukti ilmiah memberikan efek relaksasi terapeutik serta meningkatkan kesehatan mental keluarga.',
-        'Ketahanan pangan mandiri dari pekarangan memperkuat kemandirian gizi keluarga sekaligus menghemat pengeluaran rumah tangga.'
+        'Tanaman obat keluarga menghasilkan senyawa alami yang menunjang kebugaran tubuh dan pengobatan rumahan.',
+        'Berkebun pangan mandiri di pekarangan membantu menyejukkan suhu udara sekitar tempat tinggal.',
+        'Menyiram tanaman di pagi hari membantu air meresap maksimal ke perakaran sebelum terik matahari siang.',
+        'Kompos sisa dapur memperbaiki struktur tanah dan menyediakan nutrisi alami yang ramah lingkungan.',
+        'Menanam beragam jenis toga dalam satu area pekarangan membantu menjaga keseimbangan ekosistem dari hama.',
+        'Pemangkasan daun tua secara rutin mendorong pertumbuhan tunas baru yang lebih produktif.'
       ];
 
       function getRandomFacts(count) {
         var shuffled = GENERAL_BOTANICAL_FACTS.slice();
         for (var i = shuffled.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
-          var temp = shuffled[i];
+          var tmp = shuffled[i];
           shuffled[i] = shuffled[j];
-          shuffled[j] = temp;
+          shuffled[j] = tmp;
         }
         return shuffled.slice(0, count);
       }
 
-      // Mobile Screen Switcher logic
+      // Navbar scroll state & Mobile drawer controls
+      var siteNav = document.getElementById('site-nav');
+      var navToggle = document.getElementById('nav-toggle');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+
+      if (siteNav) {
+        var onScroll = function() {
+          siteNav.classList.toggle('is-scrolled', window.scrollY > 12);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      if (navToggle && mobileDrawer) {
+        navToggle.addEventListener('click', function() {
+          var open = !mobileDrawer.classList.contains('is-open');
+          mobileDrawer.classList.toggle('is-open', open);
+          mobileDrawer.setAttribute('aria-hidden', String(!open));
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+        mobileDrawer.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            mobileDrawer.classList.remove('is-open');
+            mobileDrawer.setAttribute('aria-hidden', 'true');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Scroll Reveal Observer (single clean choreography)
+      var revealTargets = document.querySelectorAll('.reveal-target');
+      if ('IntersectionObserver' in window && revealTargets.length > 0) {
+        var io = new IntersectionObserver(function(entries, observer) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+        revealTargets.forEach(function(el) { io.observe(el); });
+      } else {
+        revealTargets.forEach(function(el) { el.classList.add('is-visible'); });
+      }
+
+      // Interactive Framed 3-Phone Stage (Desktop + Mobile Switcher)
       var switcherButtons = document.querySelectorAll('.screen-tab-btn');
-      var centerMockupImg = document.getElementById('center-mockup-img');
-      var screenMap = {
-        'home': '/assets/mockups/mockup-home.webp',
-        'location': '/assets/mockups/mockup-location.webp',
-        'catalog': '/assets/mockups/mockup-catalog.webp'
-      };
+      var deviceFrames = document.querySelectorAll('.mockup-shot');
+      var screenSlots = ['home', 'location', 'catalog'];
+
+      function focusDeviceScreen(targetScreen) {
+        if (screenSlots.indexOf(targetScreen) === -1) return;
+
+        switcherButtons.forEach(function(b) {
+          var active = b.getAttribute('data-screen') === targetScreen;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+
+        // Swap spatial slot roles among the 3 shots smoothly
+        var leftSlot = targetScreen === 'home' ? 'location' : (targetScreen === 'location' ? 'catalog' : 'home');
+        var rightSlot = targetScreen === 'home' ? 'catalog' : (targetScreen === 'location' ? 'home' : 'location');
+
+        deviceFrames.forEach(function(frame) {
+          var slot = frame.getAttribute('data-slot');
+          frame.classList.remove('shot-center', 'shot-left', 'shot-right');
+          if (slot === targetScreen) {
+            frame.classList.add('shot-center');
+          } else if (slot === leftSlot) {
+            frame.classList.add('shot-left');
+          } else if (slot === rightSlot) {
+            frame.classList.add('shot-right');
+          }
+        });
+      }
 
       switcherButtons.forEach(function(btn) {
         btn.addEventListener('click', function() {
-          var targetScreen = btn.getAttribute('data-screen');
-          if (!screenMap[targetScreen]) return;
-
-          switcherButtons.forEach(function(b) {
-            b.classList.remove('active');
-            b.setAttribute('aria-selected', 'false');
-          });
-          btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
-
-          if (centerMockupImg) {
-            centerMockupImg.style.opacity = '0';
-            centerMockupImg.style.transform = 'scale(0.96)';
-            setTimeout(function() {
-              centerMockupImg.src = screenMap[targetScreen];
-              centerMockupImg.style.opacity = '1';
-              centerMockupImg.style.transform = 'scale(1)';
-            }, 120);
-          }
+          focusDeviceScreen(btn.getAttribute('data-screen'));
         });
       });
 
-      // Authoritative botanical resolver mirroring Android APK PlantImageResolver.kt
+      deviceFrames.forEach(function(frame) {
+        frame.addEventListener('click', function() {
+          focusDeviceScreen(frame.getAttribute('data-slot'));
+        });
+      });
+
+      // Plant Image Resolver mirroring Android App
       function resolvePlantDrawable(raw) {
         if (!raw) return 'plant_bayam';
-        var clean = String(raw).trim()
-          .split('/').pop()
-          .split('\\').pop()
-          .replace(/\.(webp|png|jpg|jpeg)$/i, '')
-          .toLowerCase();
-
+        var clean = String(raw).trim().split('/').pop().split('\\').pop()
+          .replace(/\.(webp|png|jpg|jpeg)$/i, '').toLowerCase();
         var tag = clean.startsWith('plant_') ? clean : 'plant_' + clean;
 
         if (tag === 'plant_bayam' || clean.includes('bayam') || clean.includes('amaranth')) return 'plant_bayam';
@@ -1036,18 +1039,65 @@
         return tag;
       }
 
-      // Add alias mappings to DEFAULT_PLANTS_DATA
-      if (typeof DEFAULT_PLANTS_DATA !== 'undefined') {
-        DEFAULT_PLANTS_DATA['sintrong'] = DEFAULT_PLANTS_DATA['daun_sintrong'];
-        DEFAULT_PLANTS_DATA['daun-sintrong'] = DEFAULT_PLANTS_DATA['daun_sintrong'];
-        DEFAULT_PLANTS_DATA['daunsintrong'] = DEFAULT_PLANTS_DATA['daun_sintrong'];
-        DEFAULT_PLANTS_DATA['kacang-panjang'] = DEFAULT_PLANTS_DATA['kacang_panjang'];
-        DEFAULT_PLANTS_DATA['kacang panjang'] = DEFAULT_PLANTS_DATA['kacang_panjang'];
-        DEFAULT_PLANTS_DATA['kacangpanjang'] = DEFAULT_PLANTS_DATA['kacang_panjang'];
+      DEFAULT_PLANTS_DATA['sintrong'] = DEFAULT_PLANTS_DATA['daun_sintrong'];
+      DEFAULT_PLANTS_DATA['daun-sintrong'] = DEFAULT_PLANTS_DATA['daun_sintrong'];
+      DEFAULT_PLANTS_DATA['kacang-panjang'] = DEFAULT_PLANTS_DATA['kacang_panjang'];
+
+      // Live Specimen Stage Updater (runs on chip click without page reload)
+      var previewPhoto = document.getElementById('preview-plant-photo');
+      var previewName = document.getElementById('preview-plant-name');
+      var previewLatin = document.getElementById('preview-plant-latin');
+      var previewMandarinWrap = document.getElementById('preview-plant-mandarin-wrap');
+      var previewMandarin = document.getElementById('preview-plant-mandarin');
+      var previewPinyin = document.getElementById('preview-plant-pinyin');
+      var previewFunfact = document.getElementById('preview-plant-funfact');
+      var previewBenefits = document.getElementById('preview-plant-benefits');
+
+      function updateInlinePlantPreview(plantKey, customMeta) {
+        var drawable = resolvePlantDrawable(plantKey);
+        var normKey = drawable.replace(/^plant_/, '');
+        var meta = customMeta || DEFAULT_PLANTS_DATA[normKey] || DEFAULT_PLANTS_DATA[plantKey] || null;
+        if (!meta) return;
+
+        document.querySelectorAll('#bento-plant-chips .plant-chip').forEach(function(chip) {
+          chip.classList.toggle('is-selected', chip.getAttribute('data-plant-id') === plantKey);
+        });
+
+        if (previewPhoto) {
+          previewPhoto.style.opacity = '0.35';
+          var nextSrc = '/assets/plants/' + drawable + '.webp';
+          setTimeout(function() {
+            previewPhoto.src = nextSrc;
+            previewPhoto.alt = 'Foto spesimen tanaman ' + meta.nameId;
+            previewPhoto.style.opacity = '1';
+          }, 90);
+        }
+        if (previewName) previewName.textContent = meta.nameId;
+        if (previewLatin) previewLatin.textContent = meta.latin || '';
+        if (previewMandarinWrap) {
+          if (meta.mandarin || meta.pinyin) {
+            previewMandarinWrap.style.display = 'inline-flex';
+            if (previewMandarin) previewMandarin.textContent = meta.mandarin || '';
+            if (previewPinyin) previewPinyin.textContent = meta.pinyin || '';
+          } else {
+            previewMandarinWrap.style.display = 'none';
+          }
+        }
+        if (previewFunfact) previewFunfact.textContent = meta.funFact || GENERAL_BOTANICAL_FACTS[0];
+        if (previewBenefits) previewBenefits.textContent = meta.benefits || '';
       }
 
-      // Dynamic Plant Treasure Discovery Resolver
-      // Detects /plant/{plantId} or ?plant={plantId} or ?id={plantId}
+      document.getElementById('bento-plant-chips')?.addEventListener('click', function(e) {
+        var chip = e.target.closest('.plant-chip');
+        if (!chip) return;
+        e.preventDefault();
+        var pid = chip.getAttribute('data-plant-id');
+        if (pid) {
+          updateInlinePlantPreview(pid);
+        }
+      });
+
+      // QR Discovery Resolver (/plant/{plantId} or ?plant={plantId})
       var plantId = null;
       var pathParts = window.location.pathname.split('/').filter(Boolean);
       if (pathParts.length >= 2 && pathParts[0] === 'plant') {
@@ -1064,50 +1114,65 @@
       var treasureNotFound = document.getElementById('treasure-notfound');
       var projectId = 'bubakan-green';
 
-      // Dynamic Plant Collection Fetcher: loads all plants from master_plants so new additions show automatically
+      // Sync plant collection chips from Cloud Firestore REST API
       var collectionUrl = 'https://firestore.googleapis.com/v1/projects/' + projectId + '/databases/(default)/documents/master_plants';
       fetch(collectionUrl)
         .then(function(res) { return res.ok ? res.json() : null; })
         .then(function(data) {
           if (data && data.documents && data.documents.length > 0) {
             var chipsContainer = document.getElementById('bento-plant-chips');
+            var countBadge = document.getElementById('plant-count-badge');
             if (!chipsContainer) return;
             chipsContainer.innerHTML = '';
+            var validCount = 0;
+
             data.documents.forEach(function(doc) {
               var f = doc.fields || {};
               var isPub = f.isPublished && f.isPublished.booleanValue !== undefined ? f.isPublished.booleanValue : true;
               if (!isPub) return;
+              validCount++;
               var docId = doc.name.split('/').pop();
               var nId = getString(f, 'nameId') || getString(f, 'name') || formatId(docId);
               var a = document.createElement('a');
               a.href = '/?plant=' + encodeURIComponent(docId);
-              a.className = 'plant-chip';
+              a.className = 'plant-chip' + (validCount === 1 ? ' is-selected' : '');
               a.setAttribute('data-plant-id', docId);
+              a.textContent = nId;
               if (plantId && plantId.toLowerCase() === docId.toLowerCase()) {
-                a.style.background = 'var(--color-warm-yellow-light)';
-                a.style.borderColor = 'var(--color-warm-yellow)';
-                a.style.color = '#734502';
-                a.textContent = '✓ ' + nId + ' (Ditemukan)';
-              } else {
-                a.textContent = nId;
+                a.classList.add('is-selected');
               }
+              a.addEventListener('click', function(ev) {
+                ev.preventDefault();
+                var dNorm = resolvePlantDrawable(docId).replace(/^plant_/, '');
+                var fallbackDef = DEFAULT_PLANTS_DATA[dNorm] || {};
+                updateInlinePlantPreview(docId, {
+                  nameId: nId,
+                  latin: getString(f, 'nameLatin') || getString(f, 'scientificName') || fallbackDef.latin || '',
+                  mandarin: getString(f, 'nameMandarin') || getString(f, 'mandarinName') || fallbackDef.mandarin || '',
+                  pinyin: getString(f, 'pinyin') || getString(f, 'mandarinPinyin') || fallbackDef.pinyin || '',
+                  funFact: getString(f, 'funFact') || fallbackDef.funFact || GENERAL_BOTANICAL_FACTS[0],
+                  benefits: getString(f, 'benefits') || getString(f, 'description') || fallbackDef.benefits || ''
+                });
+              });
               chipsContainer.appendChild(a);
             });
+
+            if (countBadge && validCount > 0) {
+              countBadge.textContent = validCount + ' Tanaman Terdata';
+            }
           }
         })
         .catch(function() {});
 
       if (plantId && plantId !== 'plant.html') {
-        // Activate Treasure Discovery Section
         treasureSection.style.display = 'block';
         treasureLoading.style.display = 'block';
 
         var canonTag = resolvePlantDrawable(plantId);
         var canonicalPlantId = canonTag ? canonTag.replace(/^plant_/, '') : plantId.toLowerCase().replace(/^(pl-|plant[-_])/, '');
-
-        // Check sessionStorage cache for instant render (<10ms)
         var cacheKey = 'bg_plant_cache_' + canonicalPlantId;
         var cachedData = null;
+
         try {
           var rawCache = sessionStorage.getItem(cacheKey);
           if (rawCache) {
@@ -1118,7 +1183,6 @@
           }
         } catch(e) {}
 
-        // Fetch from Cloud Firestore REST API using canonical plant ID
         var firestoreUrl = 'https://firestore.googleapis.com/v1/projects/' + projectId +
           '/databases/(default)/documents/master_plants/' + encodeURIComponent(canonicalPlantId);
 
@@ -1129,15 +1193,12 @@
             return res.json();
           })
           .then(function(doc) {
-            try {
-              sessionStorage.setItem(cacheKey, JSON.stringify(doc));
-            } catch(e) {}
+            try { sessionStorage.setItem(cacheKey, JSON.stringify(doc)); } catch(e) {}
             renderTreasurePlant(doc.fields || {});
           })
-          .catch(function(err) {
+          .catch(function() {
             if (cachedData) return;
-            var normId = canonicalPlantId;
-            if (DEFAULT_PLANTS_DATA[normId] || DEFAULT_PLANTS_DATA[plantId.toLowerCase()]) {
+            if (DEFAULT_PLANTS_DATA[canonicalPlantId] || DEFAULT_PLANTS_DATA[plantId.toLowerCase()]) {
               renderTreasurePlant({});
               return;
             }
@@ -1159,8 +1220,7 @@
 
         var canonTag = resolvePlantDrawable(plantId);
         var canonicalPlantId = canonTag ? canonTag.replace(/^plant_/, '') : plantId.toLowerCase().replace(/^(pl-|plant[-_])/, '');
-        var normPlantId = canonicalPlantId;
-        var defaultData = DEFAULT_PLANTS_DATA[canonicalPlantId] || DEFAULT_PLANTS_DATA[normPlantId] || DEFAULT_PLANTS_DATA[plantId.toLowerCase()];
+        var defaultData = DEFAULT_PLANTS_DATA[canonicalPlantId] || DEFAULT_PLANTS_DATA[plantId.toLowerCase()];
         var isDefault = !!defaultData;
 
         var nameId = getString(f, 'nameId') || getString(f, 'name') || (defaultData ? defaultData.nameId : formatId(canonicalPlantId));
@@ -1169,19 +1229,14 @@
         var pinyin = getString(f, 'pinyin') || getString(f, 'mandarinPinyin') || (defaultData ? defaultData.pinyin : '');
         var funFact = getString(f, 'funFact') || (defaultData ? defaultData.funFact : '');
         var benefits = getString(f, 'benefits') || getString(f, 'description') || (defaultData ? defaultData.benefits : '');
-        
-        // Photo from database or authoritative APK drawable resolver
-        var rawPhoto = getString(f, 'primaryPhotoUrl') || 
-                       getString(f, 'defaultPhotoUrl') || 
-                       getString(f, 'photoUrl') || 
-                       getString(f, 'imageUrl') || 
-                       getString(f, 'imageAssetName') ||
-                       canonicalPlantId;
+
+        var rawPhoto = getString(f, 'primaryPhotoUrl') || getString(f, 'defaultPhotoUrl') ||
+                       getString(f, 'photoUrl') || getString(f, 'imageUrl') ||
+                       getString(f, 'imageAssetName') || canonicalPlantId;
         var resolvedDrawable = resolvePlantDrawable(rawPhoto) || resolvePlantDrawable(canonicalPlantId);
         var photoUrl = '/assets/plants/' + resolvedDrawable + '.webp';
 
-        // Dynamic Template Adaptations across the page
-        document.title = 'Harta Karun: ' + nameId + ' — Bubakan Green';
+        document.title = nameId + ': Spesimen Kebun Bubakan Green';
 
         var headlineSub = document.getElementById('treasure-headline-subtitle');
         if (headlineSub) {
@@ -1190,12 +1245,12 @@
 
         var mascotText = document.getElementById('treasure-mascot-text');
         if (mascotText) {
-          mascotText.textContent = 'Anda menemukan spesimen tanaman ' + nameId + ' di kebun Bubakan. Unduh aplikasi Bubakan Green untuk panduan lengkapnya.';
+          mascotText.textContent = 'Anda melihat informasi spesimen ' + nameId + '. Unduh aplikasi Android Bubakan Green untuk mendengar pelafalan Mandarin dan lokasi kebunnya.';
         }
 
         var guideText = document.getElementById('showcase-guide-text');
         if (guideText) {
-          guideText.textContent = 'Panduan merawat tanaman ' + nameId + ' dan tips budidaya mandiri tersedia lengkap di aplikasi.';
+          guideText.textContent = 'Panduan budidaya ' + nameId + ' beserta seluruh katalog tanaman tersedia di aplikasi Android Bubakan Green.';
         }
 
         document.getElementById('treasure-plant-name').textContent = nameId;
@@ -1204,53 +1259,33 @@
         var mandarinEl = document.getElementById('treasure-mandarin-badge');
         var defaultContainer = document.getElementById('default-plant-info-container');
         var newContainer = document.getElementById('new-plant-info-container');
-
         var frame = document.getElementById('treasure-photo-frame');
+
         if (photoUrl) {
           frame.innerHTML = '<img src="' + escapeHtml(photoUrl) + '" alt="Foto spesimen tanaman ' + escapeHtml(nameId) + '" loading="eager" onerror="this.onerror=null; this.src=\'/assets/brand/new-logo.png\';">';
+        }
+
+        if (nameLatin) {
+          latinEl.style.display = 'block';
+          latinEl.textContent = nameLatin;
         } else {
-          frame.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--color-leaf);"><span class="svg-icon svg-icon-xl" style="font-size:56px;"><svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9a9 9 0 0 1-9-9 9 9 0 0 1 9-9z"/><path d="M12 2v20"/></svg></span></div>';
+          latinEl.style.display = 'none';
+        }
+
+        if (nameMandarin || pinyin) {
+          mandarinEl.style.display = 'inline-flex';
+          document.getElementById('treasure-plant-mandarin').textContent = nameMandarin;
+          document.getElementById('treasure-plant-pinyin').textContent = pinyin;
+        } else {
+          mandarinEl.style.display = 'none';
         }
 
         if (isDefault) {
-          // 9 Default Plants: show Latin, Mandarin, verified fun fact, and benefits
-          if (nameLatin) {
-            latinEl.style.display = 'block';
-            latinEl.textContent = nameLatin;
-          } else {
-            latinEl.style.display = 'none';
-          }
-
-          if (nameMandarin || pinyin) {
-            mandarinEl.style.display = 'inline-flex';
-            document.getElementById('treasure-plant-mandarin').textContent = nameMandarin;
-            document.getElementById('treasure-plant-pinyin').textContent = pinyin;
-          } else {
-            mandarinEl.style.display = 'none';
-          }
-
           document.getElementById('treasure-funfact').textContent = funFact;
           document.getElementById('treasure-benefit').textContent = benefits;
-
           defaultContainer.style.display = 'block';
           newContainer.style.display = 'none';
         } else {
-          // Newly Added Plant: Fallback to 3 random facts from 20 pool
-          if (nameLatin) {
-            latinEl.style.display = 'block';
-            latinEl.textContent = nameLatin;
-          } else {
-            latinEl.style.display = 'none';
-          }
-
-          if (nameMandarin || pinyin) {
-            mandarinEl.style.display = 'inline-flex';
-            document.getElementById('treasure-plant-mandarin').textContent = nameMandarin;
-            document.getElementById('treasure-plant-pinyin').textContent = pinyin;
-          } else {
-            mandarinEl.style.display = 'none';
-          }
-
           var facts = getRandomFacts(3);
           var factsContainer = document.getElementById('treasure-random-facts');
           if (factsContainer) {
@@ -1263,7 +1298,6 @@
               '</div>';
             }).join('');
           }
-
           defaultContainer.style.display = 'none';
           newContainer.style.display = 'block';
         }
@@ -1274,10 +1308,7 @@
       }
 
       function getString(fields, key) {
-        if (fields[key] && fields[key].stringValue) {
-          return fields[key].stringValue;
-        }
-        return '';
+        return (fields[key] && fields[key].stringValue) ? fields[key].stringValue : '';
       }
 
       function formatId(id) {
