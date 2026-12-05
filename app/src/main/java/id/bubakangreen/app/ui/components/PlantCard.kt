@@ -15,8 +15,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -30,23 +33,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import id.bubakangreen.app.domain.model.MasterPlant
 import id.bubakangreen.app.ui.theme.AccentDewContainer
 import id.bubakangreen.app.ui.theme.AccentDewTeal
+import id.bubakangreen.app.ui.theme.BorderDivider
 import id.bubakangreen.app.ui.theme.OnDewTealDark
 import id.bubakangreen.app.ui.theme.OnSurfaceForestDark
 import id.bubakangreen.app.ui.theme.OnSurfaceSageMuted
 import id.bubakangreen.app.ui.theme.OutlineOrganic
 import id.bubakangreen.app.ui.theme.PrimaryContainerMint
-import id.bubakangreen.app.ui.theme.PrimaryForestDark
+import id.bubakangreen.app.ui.theme.PrimaryGreen
+import id.bubakangreen.app.ui.theme.PrimaryGreenLight
 import id.bubakangreen.app.ui.theme.PrimarySeedlingGreen
 import id.bubakangreen.app.ui.theme.SecondarySage
 import id.bubakangreen.app.ui.theme.SurfaceCardWhite
+import id.bubakangreen.app.ui.theme.TextPrimary
+import id.bubakangreen.app.ui.theme.TextSecondary
 
 /**
- * Chunky tactile botanical collectible learning card.
- * Prioritizes prominent photography, bilingual nomenclature, and clear educational discovery cues.
+ * Botanical learning card for catalog listings.
+ * Prioritizes prominent photography, bilingual nomenclature, and clear discovery cues.
  */
 @Composable
 fun PlantCard(
@@ -55,9 +61,9 @@ fun PlantCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceCardWhite),
-        border = BorderStroke(1.5.dp, OutlineOrganic),
+        border = BorderStroke(1.dp, OutlineOrganic),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .fillMaxWidth()
@@ -158,11 +164,18 @@ fun PlantCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Pelajari Tanaman →",
+                        text = "Pelajari tanaman",
                         style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Bold,
                         color = PrimarySeedlingGreen,
                         fontSize = 13.sp
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = PrimarySeedlingGreen,
+                        modifier = Modifier.size(15.dp)
                     )
                 }
             }
@@ -172,7 +185,6 @@ fun PlantCard(
 
 /**
  * Horizontal variant for carousel discovery in HomeScreen.
- * Follows Section 11 & 18 (horizontal card/list, rounded 18dp, clean hierarchy).
  */
 @Composable
 fun PlantHorizontalCard(
@@ -182,8 +194,8 @@ fun PlantHorizontalCard(
 ) {
     Card(
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = id.bubakangreen.app.ui.theme.Surface),
-        border = BorderStroke(1.dp, id.bubakangreen.app.ui.theme.BorderDivider),
+        colors = CardDefaults.cardColors(containerColor = SurfaceCardWhite),
+        border = BorderStroke(1.dp, BorderDivider),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .width(200.dp)
@@ -195,7 +207,7 @@ fun PlantHorizontalCard(
                     .fillMaxWidth()
                     .height(116.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(id.bubakangreen.app.ui.theme.PrimaryGreenLight),
+                    .background(PrimaryGreenLight),
                 contentAlignment = Alignment.Center
             ) {
                 PlantImage(
@@ -210,7 +222,7 @@ fun PlantHorizontalCard(
                 text = plant.nameId,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = id.bubakangreen.app.ui.theme.TextPrimary,
+                color = TextPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -220,7 +232,7 @@ fun PlantHorizontalCard(
                     text = plant.nameLatin,
                     style = MaterialTheme.typography.bodySmall,
                     fontStyle = FontStyle.Italic,
-                    color = id.bubakangreen.app.ui.theme.TextSecondary,
+                    color = TextSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -232,11 +244,18 @@ fun PlantHorizontalCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Pelajari →",
+                    text = "Pelajari",
                     style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = id.bubakangreen.app.ui.theme.PrimaryGreen,
+                    fontWeight = FontWeight.Bold,
+                    color = PrimaryGreen,
                     fontSize = 12.sp
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                    contentDescription = null,
+                    tint = PrimaryGreen,
+                    modifier = Modifier.size(14.dp)
                 )
             }
         }

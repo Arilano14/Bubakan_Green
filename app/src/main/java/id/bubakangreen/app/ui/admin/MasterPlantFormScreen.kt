@@ -31,6 +31,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Link
@@ -267,13 +268,13 @@ fun MasterPlantFormScreen(
                         )
                         IconButton(
                             onClick = { photoNoticeMessage = null },
-                            modifier = Modifier.size(24.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Delete,
+                                imageVector = Icons.Default.Close,
                                 contentDescription = "Tutup",
                                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                modifier = Modifier.size(16.dp)
+                                modifier = Modifier.size(18.dp)
                             )
                         }
                     }
@@ -365,7 +366,7 @@ fun MasterPlantFormScreen(
                                 },
                                 shape = RoundedCornerShape(8.dp),
                                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-                                modifier = Modifier.weight(1f).height(40.dp)
+                                modifier = Modifier.weight(1f).height(48.dp)
                             ) {
                                 Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(15.dp), tint = PrimaryForest)
                                 Spacer(modifier = Modifier.width(4.dp))
@@ -379,7 +380,7 @@ fun MasterPlantFormScreen(
                                 },
                                 shape = RoundedCornerShape(8.dp),
                                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-                                modifier = Modifier.weight(1f).height(40.dp)
+                                modifier = Modifier.weight(1f).height(48.dp)
                             ) {
                                 Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(15.dp), tint = ForestGreen)
                                 Spacer(modifier = Modifier.width(4.dp))
@@ -389,7 +390,7 @@ fun MasterPlantFormScreen(
                                 onClick = { viewModel.onPhotoUrlChange("") },
                                 shape = RoundedCornerShape(8.dp),
                                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-                                modifier = Modifier.weight(1f).height(40.dp)
+                                modifier = Modifier.weight(1f).height(48.dp)
                             ) {
                                 Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(15.dp), tint = FriendlyRed)
                                 Spacer(modifier = Modifier.width(4.dp))

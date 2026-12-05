@@ -1,0 +1,26 @@
+component_id,component_name,category,license_or_ownership,evidence_reference,action_taken,final_status
+COMP-001,Android Application Source Code,Software Code,Karya Orisinal (Arilano Excelovell Pinem),app/src/main/java/,Pengembangan orisinal Kotlin Compose,PASS
+COMP-002,Web Fallback & Discovery Portal,Software Code,Karya Orisinal (Arilano Excelovell Pinem),web/public/,Pengembangan orisinal Vanilla Web,PASS
+COMP-003,Firebase Cloud Architecture & Rules,Configuration,Karya Orisinal (Arilano Excelovell Pinem),web/firestore.rules,Konfigurasi keamanan Firestore rules,PASS
+COMP-004,Logo Resmi Bubakan Green,Visual Asset,Karya Orisinal (Arilano Excelovell Pinem),app/src/main/res/drawable-nodpi/new_logo.png,Integrasi lambang daerah & tipografi,PASS
+COMP-005,Karakter Maskot Utama (Si Hijau & Flower),Visual Asset,Karya Orisinal (Arilano Excelovell Pinem),app/src/main/res/drawable-nodpi/mascot_*.png,Ilustrasi vektor orisinal maskot ramah anak,PASS
+COMP-006,Side Mascot Companions,Visual Asset,Karya Orisinal / Tim Proyek,web/public/assets/mascot/,Ilustrasi pendamping edukatif WebP,PASS
+COMP-007,Foto Tanaman Botani (32 Spesies),Visual Asset,Creative Commons (CC BY-SA 3.0 / 4.0),docs/data/IMAGE_ATTRIBUTIONS.md,Kompresi WebP proporsional Q85 & atribusi resmi,PASS
+COMP-008,Foto Dokumentasi Lahan (Kelurahan & RW),Visual Asset,Orisinal Tim KKN & Kelurahan Bubakan,web/public/assets/Lahan/,Fotografi lapangan beresolusi asli,PASS
+COMP-009,Android Adaptive Launcher Icons,Visual Asset,Karya Orisinal (Arilano Excelovell Pinem),app/src/main/res/mipmap-*/,Desain ikon aplikasi resmi Android,PASS
+COMP-010,Background Music Kuis (SigmaMusicArt),Audio Asset,Pixabay Content License (Royalty Free),docs/assets/audio_credits.md,Optimasi mono 64kbps CBR libmp3lame,PASS
+COMP-011,Efek Suara Kuis (Correct & Wrong Chimes),Audio Asset,Karya Orisinal (Arilano Excelovell Pinem),docs/assets/audio_credits.md,Sintesis nada audio chime orisinal,PASS
+COMP-012,Audio Pelafalan Mandarin & Feedback (18 File),Audio Asset,Karya Orisinal / Produksi Tim Proyek,app/src/main/res/raw/audio_*.aac,Sintesis audio botani & evaluasi lokal,PASS
+COMP-013,Tipografi Poppins,Font Asset,SIL Open Font License 1.1,https://openfontlicense.org/,Penerapan via Google Fonts & Android XML,PASS
+COMP-014,Tipografi Plus Jakarta Sans,Font Asset,SIL Open Font License 1.1,https://openfontlicense.org/,Penerapan via Google Fonts Web CDN,PASS
+COMP-015,Ikonografi (Material Symbols & Lucide),UI Component,Apache License 2.0 / ISC License,https://www.apache.org/licenses/LICENSE-2.0,Penerapan ikon vector Compose & SVG web,PASS
+COMP-016,AndroidX & Jetpack Compose Framework,Software Dependency,Apache License 2.0 (Google LLC),docs/legal/SOFTWARE_DEPENDENCY_LICENSES.md,Pustaka resmi arsitektur UI mobile,PASS
+COMP-017,Google Firebase Android SDK,Software Dependency,Apache License 2.0 (Google LLC),docs/legal/SOFTWARE_DEPENDENCY_LICENSES.md,SDK resmi sinkronisasi Cloud Firestore,PASS
+COMP-018,Google Play Services Location & Code Scanner,Software Dependency,Google APIs Terms / Apache 2.0,docs/legal/SOFTWARE_DEPENDENCY_LICENSES.md,Layanan resmi Google Play,PASS
+COMP-019,ZXing Core Library,Software Dependency,Apache License 2.0,docs/legal/SOFTWARE_DEPENDENCY_LICENSES.md,Pustaka pemrosesan QR Code,PASS
+COMP-020,Coil Compose Image Loader,Software Dependency,Apache License 2.0,docs/legal/SOFTWARE_DEPENDENCY_LICENSES.md,Pustaka pemuatan gambar WebP asinkron,PASS
+COMP-021,AndroidX Media3 ExoPlayer,Software Dependency,Apache License 2.0,docs/legal/SOFTWARE_DEPENDENCY_LICENSES.md,Pustaka pemutar audio native Android,PASS
+COMP-022,Mockup Mentah Spasi (image 3, 4, 5.png),Visual Asset,Arsip Mockup Lama Tidak Digunakan,app/src/main/res/drawable-nodpi/Mockup/,Dikeluarkan dari repositori aktif,EXCLUDED
+COMP-023,Skrip Python Migrasi Sekali Pakai (6 File),Software Script,Skrip Perkakas Internal Lama,scripts/ (eject, audit, update_four, etc.),Dikeluarkan dari repositori aktif,EXCLUDED
+COMP-024,Berkas Checklist Fase Sementara (116 File),Documentation,Dokumen Evaluasi Sementara,docs/phase-*/,Dikonsolidasikan ke PHASE_DEVELOPMENT_SUMMARY.md,REMEDIATED
+COMP-025,Skrip Pemeliharaan Database Aktif (3 File),Software Script,Karya Orisinal (Arilano Excelovell Pinem),scripts/update_locations_urban_toga.py dll.,Skrip utilitas pemeliharaan database dipertahankan,PASS

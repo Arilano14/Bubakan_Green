@@ -1,6 +1,8 @@
 package id.bubakangreen.app.ui.components
 
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -23,18 +25,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.bubakangreen.app.ui.theme.AccentSunnyGold
+import id.bubakangreen.app.ui.theme.LeafGreen
+import id.bubakangreen.app.ui.theme.MutedDisabledBg
+import id.bubakangreen.app.ui.theme.MutedDisabledInk
+import id.bubakangreen.app.ui.theme.MutedDisabledRim
 import id.bubakangreen.app.ui.theme.OnAccentGoldDark
 import id.bubakangreen.app.ui.theme.OnPrimaryWhite
 import id.bubakangreen.app.ui.theme.PrimaryForestDark
 import id.bubakangreen.app.ui.theme.PrimarySeedlingGreen
+import id.bubakangreen.app.ui.theme.SuccessBorder
+import id.bubakangreen.app.ui.theme.SuccessWash
+import id.bubakangreen.app.ui.theme.TextPrimary
+import id.bubakangreen.app.ui.theme.WarmYellowLight
 
 enum class TactileButtonStyle {
     PRIMARY,   // Energetic chlorophyll green with dark forest bottom rim
@@ -64,24 +74,25 @@ fun TactileButton(
     val rimDepth = 3.dp
     val verticalOffset by animateDpAsState(
         targetValue = if (isPressed && enabled && !loading) rimDepth else 0.dp,
+        animationSpec = tween(durationMillis = 100, easing = FastOutSlowInEasing),
         label = "TactileDepression"
     )
 
     val (faceColor, rimColor, textColor) = when (style) {
         TactileButtonStyle.PRIMARY -> Triple(
-            if (enabled) PrimarySeedlingGreen else Color(0xFFA5D6A7),
-            if (enabled) PrimaryForestDark else Color(0xFF81C784),
+            if (enabled) PrimarySeedlingGreen else LeafGreen.copy(alpha = 0.45f),
+            if (enabled) PrimaryForestDark else LeafGreen.copy(alpha = 0.65f),
             OnPrimaryWhite
         )
         TactileButtonStyle.SUNNY -> Triple(
-            if (enabled) AccentSunnyGold else Color(0xFFFFE082),
-            if (enabled) OnAccentGoldDark else Color(0xFFFFB300),
-            Color(0xFF2E1C00)
+            if (enabled) AccentSunnyGold else WarmYellowLight,
+            if (enabled) OnAccentGoldDark else AccentSunnyGold,
+            TextPrimary
         )
         TactileButtonStyle.SECONDARY -> Triple(
-            if (enabled) Color(0xFFE2F7EC) else Color(0xFFEEEEEE),
-            if (enabled) Color(0xFFB7E4C7) else Color(0xFFE0E0E0),
-            if (enabled) PrimaryForestDark else Color(0xFF9E9E9E)
+            if (enabled) SuccessWash else MutedDisabledBg,
+            if (enabled) SuccessBorder else MutedDisabledRim,
+            if (enabled) PrimaryForestDark else MutedDisabledInk
         )
     }
 
@@ -136,7 +147,9 @@ fun TactileButton(
                         color = textColor,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
-                        letterSpacing = 0.2.sp
+                        letterSpacing = 0.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }

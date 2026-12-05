@@ -13,23 +13,28 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import id.bubakangreen.app.domain.model.Location
 import id.bubakangreen.app.domain.model.LocationType
 import id.bubakangreen.app.ui.theme.AccentSunnyContainer
@@ -43,6 +48,7 @@ import id.bubakangreen.app.ui.theme.PrimaryContainerMint
 import id.bubakangreen.app.ui.theme.PrimaryForestDark
 import id.bubakangreen.app.ui.theme.PrimarySeedlingGreen
 import id.bubakangreen.app.ui.theme.SurfaceCardWhite
+import id.bubakangreen.app.ui.theme.TextPrimary
 
 /**
  * Chunky tactical botanical location card representing a community garden plot in Kelurahan Bubakan.
@@ -84,33 +90,53 @@ fun LocationCard(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = if (isUrbanFarming) "🌱 Urban Farming" else "🌿 Taman Toga",
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = if (isUrbanFarming) PrimarySeedlingGreen else OnAccentGoldDark
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = if (isUrbanFarming) Icons.Default.Eco else Icons.Default.Spa,
+                                    contentDescription = null,
+                                    tint = if (isUrbanFarming) PrimarySeedlingGreen else OnAccentGoldDark,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = if (isUrbanFarming) "Urban Farming" else "Taman Toga",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = if (isUrbanFarming) PrimarySeedlingGreen else OnAccentGoldDark
+                                )
+                            }
                         }
                     }
                 )
 
                 // Thematic Category Badge (Overlay top-left)
                 val badgeBg = if (isUrbanFarming) PrimarySeedlingGreen else AccentSunnyGold
-                val badgeTextColor = if (isUrbanFarming) OnPrimaryWhite else Color(0xFF2E1C00)
-                val badgeText = if (isUrbanFarming) "🌱 Urban Farming" else "🌿 Taman Toga"
+                val badgeTextColor = if (isUrbanFarming) OnPrimaryWhite else TextPrimary
+                val badgeText = if (isUrbanFarming) "Urban Farming" else "Taman Toga"
 
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = badgeBg,
                     modifier = Modifier.padding(14.dp)
                 ) {
-                    Text(
-                        text = badgeText,
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = badgeTextColor,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = if (isUrbanFarming) Icons.Default.Eco else Icons.Default.Spa,
+                            contentDescription = null,
+                            tint = badgeTextColor,
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = badgeText,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = badgeTextColor
+                        )
+                    }
                 }
             }
 
@@ -165,22 +191,43 @@ fun LocationCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = if (plantCount != null) "🌿 $plantCount Tanaman Terdata" else "📍 ${location.address}",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Medium,
-                        color = OnSurfaceSageMuted,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.weight(1f, fill = false)
-                    )
-                    Text(
-                        text = "Jelajahi Kebun →",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = PrimarySeedlingGreen,
-                        fontSize = 13.sp
-                    )
+                    ) {
+                        Icon(
+                            imageVector = if (plantCount != null) Icons.Default.Spa else Icons.Default.LocationOn,
+                            contentDescription = null,
+                            tint = OnSurfaceSageMuted,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = if (plantCount != null) "$plantCount Tanaman Terdata" else location.address,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Medium,
+                            color = OnSurfaceSageMuted,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = "Jelajahi kebun",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = PrimarySeedlingGreen,
+                            fontSize = 13.sp
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            tint = PrimarySeedlingGreen,
+                            modifier = Modifier.size(15.dp)
+                        )
+                    }
                 }
             }
         }

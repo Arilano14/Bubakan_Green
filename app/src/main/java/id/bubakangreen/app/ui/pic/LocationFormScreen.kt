@@ -650,24 +650,24 @@ fun LocationFormScreen(
                                             replaceIndexTarget = index
                                             photoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                                         },
-                                        modifier = Modifier.size(32.dp)
+                                        modifier = Modifier.size(48.dp)
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Edit,
                                             contentDescription = "Ganti foto ${index + 1}",
                                             tint = ForestGreen,
-                                            modifier = Modifier.size(16.dp)
+                                            modifier = Modifier.size(18.dp)
                                         )
                                     }
                                     IconButton(
                                         onClick = { viewModel.onRemovePhoto(index) },
-                                        modifier = Modifier.size(32.dp)
+                                        modifier = Modifier.size(48.dp)
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Delete,
                                             contentDescription = "Hapus foto ${index + 1}",
                                             tint = FriendlyRed,
-                                            modifier = Modifier.size(16.dp)
+                                            modifier = Modifier.size(18.dp)
                                         )
                                     }
                                 }
@@ -1003,8 +1003,8 @@ fun LocationFormScreen(
                                                 colors = ButtonDefaults.outlinedButtonColors(contentColor = FriendlyRed),
                                                 border = BorderStroke(1.dp, FriendlyRed.copy(alpha = 0.5f)),
                                                 shape = RoundedCornerShape(8.dp),
-                                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                                                modifier = Modifier.height(34.dp)
+                                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                                modifier = Modifier.height(48.dp)
                                             ) {
                                                 Text("Lepas", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                             }
@@ -1208,8 +1208,8 @@ fun LocationFormScreen(
                             enabled = !state.isSavingInventory,
                             colors = ButtonDefaults.buttonColors(containerColor = PrimaryForest),
                             shape = RoundedCornerShape(8.dp),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                            modifier = Modifier.height(34.dp)
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                            modifier = Modifier.height(48.dp)
                         ) {
                             Text("Simpan (${selectedPlantIds.size})", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }

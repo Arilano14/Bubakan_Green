@@ -32,9 +32,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Eco
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
@@ -53,6 +57,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import id.bubakangreen.app.ui.theme.BackgroundVanilla
+import id.bubakangreen.app.ui.theme.DividerSoft
+import id.bubakangreen.app.ui.theme.ForestGreen
+import id.bubakangreen.app.ui.theme.MapTogaAmber
+import id.bubakangreen.app.ui.theme.WarmGoldDeepText
+import id.bubakangreen.app.ui.theme.WarmYellowLight
 import androidx.lifecycle.viewmodel.compose.viewModel
 import id.bubakangreen.app.domain.model.Location
 import id.bubakangreen.app.domain.model.LocationType
@@ -142,7 +152,7 @@ fun LocationsScreen(
         // Tab switch: List / Map
         TabRow(
             selectedTabIndex = uiState.viewMode.ordinal,
-            containerColor = Surface,
+            containerColor = BackgroundVanilla,
             contentColor = PrimaryGreen,
             indicator = { tabPositions ->
                 TabRowDefaults.SecondaryIndicator(
@@ -234,7 +244,7 @@ fun LocationsScreen(
                                 item {
                                     Column(modifier = Modifier.padding(top = 4.dp)) {
                                         Text(
-                                            text = "KEBUN URBAN FARMING",
+                                            text = "Kebun Urban Farming",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.ExtraBold,
                                             color = PrimaryGreenDark
@@ -258,10 +268,10 @@ fun LocationsScreen(
                                 item {
                                     Column(modifier = Modifier.padding(top = 10.dp)) {
                                         Text(
-                                            text = "TAMAN TOGA & HERBAL",
+                                            text = "Taman Toga & Herbal",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.ExtraBold,
-                                            color = Color(0xFF5A4400)
+                                            color = WarmGoldDeepText
                                         )
                                         Text(
                                             text = "Konservasi tanaman obat keluarga dan apotek hidup warga",
@@ -368,7 +378,7 @@ private fun MapVisualContainer(
                         modifier = Modifier
                             .size(10.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF2E7D32))
+                            .background(ForestGreen)
                     )
                     Text(
                         text = "Urban Farming",
@@ -386,7 +396,7 @@ private fun MapVisualContainer(
                         modifier = Modifier
                             .size(10.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFFD97706))
+                            .background(MapTogaAmber)
                     )
                     Text(
                         text = "Taman Toga",
@@ -409,9 +419,9 @@ private fun MapVisualContainer(
         ) {
             if (selectedLocation != null) {
                 val isToga = selectedLocation.type == LocationType.TAMAN_TOGA
-                val tagBg = if (isToga) Color(0xFFFFF8E1) else PrimaryContainerMint
-                val tagText = if (isToga) "🌿 Taman Toga" else "🌱 Urban Farming"
-                val tagColor = if (isToga) Color(0xFFD97706) else ForestGreen
+                val tagBg = if (isToga) WarmYellowLight else PrimaryContainerMint
+                val tagText = if (isToga) "Taman Toga" else "Urban Farming"
+                val tagColor = if (isToga) MapTogaAmber else ForestGreen
 
                 Card(
                     shape = RoundedCornerShape(22.dp),
@@ -432,28 +442,37 @@ private fun MapVisualContainer(
                                     .background(tagBg)
                                     .padding(horizontal = 8.dp, vertical = 4.dp)
                             ) {
-                                Text(
-                                    text = tagText,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = tagColor
-                                )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        imageVector = if (isToga) Icons.Default.Spa else Icons.Default.Eco,
+                                        contentDescription = null,
+                                        tint = tagColor,
+                                        modifier = Modifier.size(13.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(
+                                        text = tagText,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = tagColor
+                                    )
+                                }
                             }
 
-                            // Close button for preview card
+                            // Close button for preview card (48dp accessible hit target)
                             Box(
                                 modifier = Modifier
-                                    .size(30.dp)
+                                    .size(48.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFFF2F2F2))
+                                    .background(DividerSoft)
                                     .clickable { onDeselectLocation() },
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = "✕",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = OnSurfaceSageMuted
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Tutup pratinjau lokasi",
+                                    tint = OnSurfaceSageMuted,
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }

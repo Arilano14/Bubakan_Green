@@ -25,15 +25,23 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.ui.graphics.Color
 import id.bubakangreen.app.ui.components.BubakanMapView
+import id.bubakangreen.app.ui.theme.DividerSoft
 import id.bubakangreen.app.ui.theme.ForestGreen
+import id.bubakangreen.app.ui.theme.LeafGreenLight
+import id.bubakangreen.app.ui.theme.MapTogaAmber
 import id.bubakangreen.app.ui.theme.OnSurfaceForestDark
 import id.bubakangreen.app.ui.theme.OnSurfaceSageMuted
 import id.bubakangreen.app.ui.theme.OutlineOrganic
 import id.bubakangreen.app.ui.theme.PrimaryContainerMint
 import id.bubakangreen.app.ui.theme.SurfaceCardWhite
+import id.bubakangreen.app.ui.theme.WarmGoldDeepText
+import id.bubakangreen.app.ui.theme.WarmYellowLight
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Eco
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LocationOn
@@ -266,15 +274,27 @@ fun HomeScreen(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Text(
-                    text = "Katalog Lengkap →",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = PrimaryGreen,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
                         .clickable { onNavigateToCatalog() }
-                        .padding(end = 20.dp, top = 8.dp, bottom = 8.dp)
-                )
+                        .padding(end = 16.dp, top = 12.dp, bottom = 12.dp)
+                ) {
+                    Text(
+                        text = "Katalog Lengkap",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = PrimaryGreen
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                        contentDescription = null,
+                        tint = PrimaryGreen,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(28.dp))
@@ -306,7 +326,7 @@ private fun WelcomeHero(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 48.dp, bottom = 24.dp, start = 20.dp, end = 20.dp)
+                .padding(top = 20.dp, bottom = 24.dp, start = 20.dp, end = 20.dp)
         ) {
             // Top row: app name branding
             Row(
@@ -315,16 +335,15 @@ private fun WelcomeHero(
             ) {
                 Column {
                     Text(
-                        text = "BUBAKAN GREEN",
-                        style = MaterialTheme.typography.labelMedium,
+                        text = "Bubakan Green",
+                        style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.ExtraBold,
-                        color = id.bubakangreen.app.ui.theme.TextOnColor.copy(alpha = 0.9f),
-                        letterSpacing = 1.5.sp
+                        color = id.bubakangreen.app.ui.theme.TextOnColor.copy(alpha = 0.95f)
                     )
                     Text(
                         text = "Kelurahan Bubakan, Mijen",
                         style = MaterialTheme.typography.labelSmall,
-                        color = id.bubakangreen.app.ui.theme.TextOnColor.copy(alpha = 0.7f)
+                        color = id.bubakangreen.app.ui.theme.TextOnColor.copy(alpha = 0.78f)
                     )
                 }
             }
@@ -440,7 +459,7 @@ private fun GardenDestinations(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "RW 01 • Budidaya Sayuran & Pangan",
+                    text = urbanFarming?.let { "RW ${it.rw}, Budidaya Sayuran & Pangan" } ?: "Budidaya Sayuran & Pangan",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary,
                     lineHeight = 16.sp
@@ -460,7 +479,7 @@ private fun GardenDestinations(
             modifier = Modifier
                 .weight(1f)
                 .clip(RoundedCornerShape(20.dp))
-                .background(androidx.compose.ui.graphics.Color(0xFFFFF5D6))
+                .background(WarmYellowLight)
                 .clickable { tamanToga?.let { onLocationClick(it.id) } }
                 .padding(16.dp)
         ) {
@@ -468,7 +487,7 @@ private fun GardenDestinations(
                 Icon(
                     imageVector = Icons.Default.Spa,
                     contentDescription = null,
-                    tint = androidx.compose.ui.graphics.Color(0xFF5A4400),
+                    tint = WarmGoldDeepText,
                     modifier = Modifier.size(32.dp)
                 )
                 Spacer(modifier = Modifier.height(10.dp))
@@ -476,11 +495,11 @@ private fun GardenDestinations(
                     text = "Taman Toga",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.ExtraBold,
-                    color = androidx.compose.ui.graphics.Color(0xFF5A4400)
+                    color = WarmGoldDeepText
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "RW 03 • Herbal & Obat Keluarga",
+                    text = tamanToga?.let { "RW ${it.rw}, Herbal & Obat Keluarga" } ?: "Herbal & Obat Keluarga",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextSecondary,
                     lineHeight = 16.sp
@@ -490,7 +509,7 @@ private fun GardenDestinations(
                     text = "Kunjungi",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.ExtraBold,
-                    color = androidx.compose.ui.graphics.Color(0xFF5A4400)
+                    color = WarmGoldDeepText
                 )
             }
         }
@@ -609,8 +628,8 @@ private fun GardenRecapSection(
                     count = urbanFarmingCount.toString(),
                     label = "Urban Farm",
                     icon = Icons.Default.Eco,
-                    containerColor = Color(0xFFE8F5E9),
-                    textColor = Color(0xFF2E7D32),
+                    containerColor = LeafGreenLight,
+                    textColor = ForestGreen,
                     modifier = Modifier
                         .weight(1f)
                         .clickable { onNavigateToLocations(LocationType.URBAN_FARMING) }
@@ -621,8 +640,8 @@ private fun GardenRecapSection(
                     count = tamanTogaCount.toString(),
                     label = "Taman Toga",
                     icon = Icons.Default.Spa,
-                    containerColor = Color(0xFFFFF8E1),
-                    textColor = Color(0xFFD97706),
+                    containerColor = WarmYellowLight,
+                    textColor = MapTogaAmber,
                     modifier = Modifier
                         .weight(1f)
                         .clickable { onNavigateToLocations(LocationType.TAMAN_TOGA) }
@@ -722,16 +741,13 @@ private fun HomeMiniMapSection(
             ) {
                 selectedLocation?.let { loc ->
                     val isToga = loc.type == LocationType.TAMAN_TOGA
-                    val tagBg = if (isToga) Color(0xFFFFF8E1) else PrimaryContainerMint
-                    val tagText = if (isToga) "🌿 Taman Toga" else "🌱 Urban Farming"
-                    val tagColor = if (isToga) Color(0xFFD97706) else ForestGreen
+                    val tagBg = if (isToga) WarmYellowLight else PrimaryContainerMint
+                    val tagText = if (isToga) "Taman Toga" else "Urban Farming"
+                    val tagColor = if (isToga) MapTogaAmber else ForestGreen
 
-                    Card(
+                    Surface(
                         shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (isToga) Color(0xFFFFFDF5) else Color(0xFFF6FBF7)
-                        ),
-                        border = BorderStroke(1.dp, if (isToga) Color(0xFFFDE68A) else PrimaryGreenLight),
+                        color = if (isToga) WarmYellowLight else LeafGreenLight,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = 12.dp)
@@ -754,12 +770,21 @@ private fun HomeMiniMapSection(
                                             .background(tagBg)
                                             .padding(horizontal = 6.dp, vertical = 2.dp)
                                     ) {
-                                        Text(
-                                            text = tagText,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = tagColor
-                                        )
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(
+                                                imageVector = if (isToga) Icons.Default.Spa else Icons.Default.Eco,
+                                                contentDescription = null,
+                                                tint = tagColor,
+                                                modifier = Modifier.size(12.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(4.dp))
+                                            Text(
+                                                text = tagText,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = tagColor
+                                            )
+                                        }
                                     }
                                     Text(
                                         text = "RW ${loc.rw}",
@@ -785,12 +810,12 @@ private fun HomeMiniMapSection(
                                 )
                             }
                             Spacer(modifier = Modifier.width(8.dp))
-                            // Action Button
+                            // Action Button (48dp touch target)
                             Box(
                                 modifier = Modifier
-                                    .size(34.dp)
+                                    .size(48.dp)
                                     .clip(CircleShape)
-                                    .background(if (isToga) Color(0xFFD97706) else PrimaryGreen)
+                                    .background(if (isToga) MapTogaAmber else PrimaryGreen)
                                     .clickable { onLocationClick(loc.id) },
                                 contentAlignment = Alignment.Center
                             ) {
@@ -798,24 +823,24 @@ private fun HomeMiniMapSection(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                     contentDescription = "Buka Detail",
                                     tint = Color.White,
-                                    modifier = Modifier.size(16.dp)
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
-                            Spacer(modifier = Modifier.width(4.dp))
-                            // Dismiss Button
+                            Spacer(modifier = Modifier.width(8.dp))
+                            // Dismiss Button (48dp touch target)
                             Box(
                                 modifier = Modifier
-                                    .size(34.dp)
+                                    .size(48.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFFEFEFEF))
+                                    .background(DividerSoft)
                                     .clickable { selectedLocation = null },
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = "✕",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = OnSurfaceSageMuted
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Tutup pratinjau lokasi",
+                                    tint = OnSurfaceSageMuted,
+                                    modifier = Modifier.size(18.dp)
                                 )
                             }
                         }
@@ -829,7 +854,7 @@ private fun HomeMiniMapSection(
                     .fillMaxWidth()
                     .height(240.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .border(BorderStroke(1.dp, OutlineOrganic))
+                    .border(BorderStroke(1.dp, OutlineOrganic), RoundedCornerShape(16.dp))
             ) {
                 BubakanMapView(
                     locations = locations,
@@ -840,17 +865,29 @@ private fun HomeMiniMapSection(
                 )
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-            Text(
-                text = "Lihat Semua Lokasi Pada Peta →",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = PrimaryGreen,
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
                     .clickable { onNavigateToLocations() }
-                    .padding(vertical = 4.dp)
-            )
+                    .padding(vertical = 12.dp, horizontal = 4.dp)
+            ) {
+                Text(
+                    text = "Lihat Semua Lokasi Pada Peta",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = PrimaryGreen
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                    contentDescription = null,
+                    tint = PrimaryGreen,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
         }
     }
 }

@@ -403,7 +403,7 @@ fun PlantFormScreen(
 
                                         IconButton(
                                             onClick = { viewModel.removePlant(locPlant.id, picUid) },
-                                            modifier = Modifier.size(40.dp)
+                                            modifier = Modifier.size(48.dp)
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Delete,

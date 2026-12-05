@@ -1,7 +1,9 @@
 package id.bubakangreen.app.ui.components
 
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -24,7 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -32,12 +34,11 @@ import androidx.compose.ui.unit.dp
 import id.bubakangreen.app.core.audio.AudioState
 import id.bubakangreen.app.ui.theme.AccentDewContainer
 import id.bubakangreen.app.ui.theme.AccentDewTeal
-import id.bubakangreen.app.ui.theme.OnDewTealDark
 import id.bubakangreen.app.ui.theme.OnPrimaryWhite
 
 /**
  * Tactile audio speaker button for Mandarin pronunciation playback.
- * Enforces single-play, strictly user-triggered audio contract with rich ripple animation.
+ * Enforces single-play, strictly user-triggered audio contract with active-only pulse.
  */
 @Composable
 fun MandarinSpeakerButton(
@@ -53,27 +54,27 @@ fun MandarinSpeakerButton(
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
 
-    val infiniteTransition = rememberInfiniteTransition(label = "speakerPulse")
-    val pulseScale by if (isPlaying) {
-        infiniteTransition.animateFloat(
+    val pulseScale = if (isPlaying) {
+        val infiniteTransition = rememberInfiniteTransition(label = "speakerPulse")
+        val animated by infiniteTransition.animateFloat(
             initialValue = 1f,
-            targetValue = 1.14f,
+            targetValue = 1.12f,
             animationSpec = infiniteRepeatable(
-                animation = tween(450),
+                animation = tween(durationMillis = 420, easing = FastOutSlowInEasing),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "pulseScale"
         )
+        animated
     } else {
-        rememberInfiniteTransition(label = "idleTransition").animateFloat(
-            initialValue = 1f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(tween(1000)),
-            label = "staticScale"
-        )
+        1f
     }
 
-    val pressScale = if (isPressed && enabled && !isLoading) 0.94f else 1f
+    val pressScale by animateFloatAsState(
+        targetValue = if (isPressed && enabled && !isLoading) 0.94f else 1f,
+        animationSpec = tween(durationMillis = 100, easing = FastOutSlowInEasing),
+        label = "pressScale"
+    )
     val currentScale = pulseScale * pressScale
 
     Box(
@@ -82,11 +83,16 @@ fun MandarinSpeakerButton(
             .scale(currentScale)
             .clip(CircleShape)
             .background(if (enabled) AccentDewTeal else AccentDewTeal.copy(alpha = 0.4f))
-            .border(3.dp, if (isPlaying) AccentDewContainer else Color(0x33000000), CircleShape)
+            .border(
+                width = 2.dp,
+                color = if (isPlaying) AccentDewContainer else AccentDewTeal.copy(alpha = 0.25f),
+                shape = CircleShape
+            )
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
                 enabled = enabled && !isLoading,
+                role = Role.Button,
                 onClick = onClick
             )
             .semantics {

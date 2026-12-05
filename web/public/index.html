@@ -2,8 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bubakan Green — Peta Harta Karun Urban Farming & Taman Toga Kelurahan Bubakan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9EC">
+  <title>Bubakan Green — Sistem Informasi Urban Farming & Taman Toga Kelurahan Bubakan</title>
   <meta name="description" content="Aplikasi resmi untuk mengenal tanaman obat keluarga (Taman Toga) dan kebun pangan mandiri (Urban Farming) di Kelurahan Bubakan, Kecamatan Mijen, Kota Semarang.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
@@ -79,10 +80,10 @@
                   <span class="svg-icon svg-icon-sm" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   </span>
-                  HARTA KARUN BOTANI DITEMUKAN!
+                  Spesimen Kebun Ditemukan
                 </span>
                 <p style="font-size: 14.5px; color: var(--text-secondary); margin-top: 6px;" id="treasure-headline-subtitle">
-                  Selamat! Anda berhasil menemukan spesimen tanaman ini di kebun Kelurahan Bubakan.
+                  Anda menemukan spesimen tanaman ini di kebun Kelurahan Bubakan.
                 </p>
               </div>
 
@@ -143,7 +144,7 @@
                         <span class="svg-icon svg-icon-sm" aria-hidden="true">
                           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                         </span>
-                        <span>TAHUKAH ANDA? · 3 FAKTA & WAWASAN BOTANI</span>
+                        <span>3 Fakta dan Wawasan Botani</span>
                       </div>
                       <div class="random-facts-list" id="treasure-random-facts">
                         <!-- 3 Fakta acak dinamis diinjeksikan melalui JS -->
@@ -155,7 +156,7 @@
                   <div class="treasure-mascot-cheer">
                     <img src="/assets/mascot/goodjob_plant.webp" alt="Maskot Tanaman Mekar merayakan keberhasilan" class="treasure-mascot-img" width="52" height="66">
                     <div class="treasure-mascot-quote" id="treasure-mascot-text">
-                      "Hebat! Kamu menemukan spesimen tanaman di kebun Bubakan. Unduh aplikasi Bubakan Green untuk eksplorasi lebih lengkap!"
+                      Anda menemukan spesimen tanaman di kebun Bubakan. Unduh aplikasi Bubakan Green untuk panduan lengkapnya.
                     </div>
                   </div>
                 </div>
@@ -169,11 +170,16 @@
                   <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 1 9 9c0 4.97-4.03 9-9 9a9 9 0 0 1-9-9 9 9 0 0 1 9-9z"/><path d="M12 2v20"/></svg>
                 </span>
               </div>
-              <h2 class="state-title">Harta Karun Tanaman Belum Ditemukan</h2>
+              <h2 class="state-title">Spesimen Tanaman Belum Terdaftar</h2>
               <p class="state-text">
-                Data tanaman dari label QR ini belum terdaftar di database kebun Bubakan Green. Anda tetap dapat menjelajahi kebun dan mengunduh aplikasi di bawah.
+                Data tanaman dari label QR ini belum tersedia pada basis data kebun Bubakan Green. Anda tetap dapat menjelajahi katalog dan mengunduh aplikasi di bawah.
               </p>
-              <a href="#explore" class="btn btn-secondary">Jelajahi Koleksi Tanaman ↓</a>
+              <a href="#explore" class="btn btn-secondary">
+                <span>Jelajahi Koleksi Tanaman</span>
+                <span class="svg-icon svg-icon-sm" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </span>
+              </a>
             </div>
 
           </div>
@@ -190,7 +196,7 @@
                   <span class="svg-icon svg-icon-sm" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
                   </span>
-                  <span>PETA HARTA KARUN · URBAN FARMING KELURAHAN BUBAKAN</span>
+                  <span>Urban Farming Kelurahan Bubakan</span>
                 </span>
               </div>
 
@@ -199,7 +205,7 @@
                 Satu aplikasi untuk mengenal tanaman herbal, sayuran pangan mandiri, dan menemukan kebun percontohan di Kelurahan Bubakan.
               </p>
 
-              <!-- Hero CTA Buttons with Glowing Backlight -->
+              <!-- Hero CTA Buttons -->
               <div class="hero-cta-group">
                 <div class="hero-download-wrapper">
                   <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1" class="btn btn-primary btn-glow" id="hero-btn-download" rel="noopener noreferrer" data-apk-download="true">
@@ -210,7 +216,10 @@
                   </a>
                 </div>
                 <a href="#explore" class="btn btn-secondary" id="hero-btn-explore">
-                  Jelajahi Koleksi Tanaman ↓
+                  <span>Jelajahi Koleksi Tanaman</span>
+                  <span class="svg-icon svg-icon-sm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                  </span>
                 </a>
               </div>
 
@@ -266,11 +275,11 @@
               <span class="svg-icon svg-icon-sm" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </span>
-              PETA KOLEKSI TANAMAN KEBUN
+              Koleksi Tanaman Kebun
             </span>
-            <h2 class="section-title">Temukan dan Kumpulkan Harta Karun Botani</h2>
+            <h2 class="section-title">Temukan Spesimen Botani Kelurahan Bubakan</h2>
             <p class="section-desc mx-auto">
-              Setiap tanaman di bawah memiliki label QR fisik di kebun percontohan Kelurahan Bubakan. Klik salah satu tanaman untuk melihat detailnya!
+              Setiap tanaman berikut memiliki label QR fisik di kebun percontohan Kelurahan Bubakan. Pilih salah satu tanaman untuk membaca informasi lengkapnya.
             </p>
           </div>
 
@@ -324,7 +333,7 @@
                 </div>
                 <div class="side-mascot-speech">
                   <div class="side-mascot-speech-title">Wawasan Benih & Bibit</div>
-                  <div class="side-mascot-speech-text">Pilih salah satu tanaman untuk mempelajari karakteristik benih, kebutuhan sinar matahari, dan cara perbanyakan rimpang atau bibit tanaman!</div>
+                  <div class="side-mascot-speech-text">Pilih salah satu tanaman untuk mempelajari karakteristik benih, kebutuhan sinar matahari, dan cara perbanyakan rimpang atau bibit.</div>
                 </div>
               </aside>
             </div>
@@ -346,7 +355,7 @@
                 </p>
               </div>
 
-              <div style="background: var(--surface-card-warm); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 18px; font-size: 13px; color: var(--text-secondary);">
+              <div style="background: var(--surface-card-warm); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 18px; font-size: 13px; color: var(--text-secondary);">
                 <strong>Cakupan Wilayah:</strong> Tersebar di seluruh kebun Kelurahan Bubakan
               </div>
 
@@ -381,7 +390,7 @@
               <div class="bento-mascot-visual">
                 <img src="/assets/mascot/mascot-learning.webp" alt="Maskot belajar botani" class="bento-mascot-img" width="72" height="94">
                 <div class="bento-mascot-text">
-                  "Kenali fun fact unik dan khasiat tanaman di sekitar lingkungan kita!"
+                  Kenali fakta unik dan khasiat tanaman di sekitar lingkungan kita langsung lewat pindai QR.
                 </div>
               </div>
             </div>
@@ -399,7 +408,7 @@
                 </div>
                 <h3 class="bento-card-title">Dibuat Khusus untuk Warga</h3>
                 <p class="bento-card-desc">
-                  Tanpa iklan komersial, tanpa pelacakan data pribadi, dan tanpa biaya langganan. Aplikasi berukuran ringkas (~30.2 MB) yang dirancang ringan di semua tipe ponsel Android.
+                  Tanpa iklan komersial, tanpa pelacakan data pribadi, dan tanpa biaya langganan. Aplikasi berukuran ringkas (~36.6 MB) yang berjalan lancar di berbagai ponsel Android.
                 </p>
               </div>
 
@@ -426,13 +435,13 @@
       <section id="features" class="section-padding">
         <div class="container-narrow">
           <div class="text-center">
-            <span class="section-badge">
-              <span class="svg-icon svg-icon-sm" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span class="section-badge">
+                <span class="svg-icon svg-icon-sm" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </span>
+                Antarmuka Resmi Aplikasi
               </span>
-              ANTARMUKA RESMI APLIKASI
-            </span>
-            <h2 class="section-title">Pengalaman Bersih & Ramah Pemula</h2>
+              <h2 class="section-title">Tampilan Bersih dan Mudah Dipakai</h2>
             <p class="section-desc mx-auto" id="showcase-guide-text">
               Tangkapan layar asli dari aplikasi Android Bubakan Green yang dapat Anda pasang langsung di perangkat ponsel.
             </p>
@@ -486,11 +495,11 @@
                 <span class="svg-icon svg-icon-sm" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </span>
-                PETI HARTA KARUN APLIKASI
+                Unduh Aplikasi Android
               </span>
-              <h2 class="section-title">Buka Peti & Pasang Bubakan Green</h2>
+              <h2 class="section-title">Pasang Aplikasi Bubakan Green</h2>
               <p class="section-desc">
-                Unduh berkas instalasi resmi (APK) untuk menikmati pengalaman edukasi botani yang lengkap tanpa memerlukan koneksi internet stabil di kebun.
+                Unduh berkas instalasi resmi (APK) untuk menjelajahi katalog, pindai QR, dan peta kebun meski sinyal internet di lapangan terbatas.
               </p>
 
               <div class="download-action-area">
@@ -500,12 +509,12 @@
                     <span class="svg-icon svg-icon-md" aria-hidden="true">
                       <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     </span>
-                    Unduh Berkas APK Bubakan Green (~30.2 MB)
+                    Unduh Berkas APK Bubakan Green (~36.6 MB)
                   </a>
                 </div>
 
                 <div class="download-meta-chips">
-                  <span class="meta-chip">Versi Pengujian (Testing)</span>
+                  <span class="meta-chip">Rilis v1.0.0</span>
                   <span class="meta-chip chip-status">Distribusi Google Play Store sedang dipersiapkan</span>
                 </div>
 
@@ -515,8 +524,8 @@
                     <img src="/assets/mascot/green_love_mackot.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="48" height="49" loading="lazy">
                   </div>
                   <div class="side-mascot-speech">
-                    <div class="side-mascot-speech-title">Terima Kasih, Warga Hebat!</div>
-                    <div class="side-mascot-speech-text">Dukungan aktif Anda dalam menanam toga dan sayuran mandiri adalah kontribusi nyata mewujudkan Bubakan yang asri dan berdaya.</div>
+                    <div class="side-mascot-speech-title">Apresiasi untuk Warga Bubakan</div>
+                    <div class="side-mascot-speech-text">Dukungan aktif Anda dalam menanam toga dan sayuran mandiri membantu mewujudkan Kelurahan Bubakan yang asri dan berdaya.</div>
                   </div>
                 </aside>
               </div>
@@ -528,25 +537,25 @@
                 <span class="svg-icon svg-icon-sm" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 </span>
-                3 Langkah Cepat Pemasangan:
+                Langkah Cepat Pemasangan
               </h3>
               <ol class="sideload-list">
                 <li class="sideload-item">
-                  <span class="sideload-num">1</span>
+                  <span class="sideload-num" aria-hidden="true"></span>
                   <div class="sideload-text">
-                    <strong>Unduh Berkas APK:</strong> Klik tombol hijau di atas dan tunggu unduhan selesai.
+                    <strong>Unduh Berkas APK:</strong> Tekan tombol hijau di samping dan tunggu unduhan selesai.
                   </div>
                 </li>
                 <li class="sideload-item">
-                  <span class="sideload-num">2</span>
+                  <span class="sideload-num" aria-hidden="true"></span>
                   <div class="sideload-text">
-                    <strong>Izinkan Instalasi:</strong> Jika muncul peringatan keamanan, pilih <em>"Tetap Download"</em> lalu aktifkan <em>"Izinkan dari sumber ini"</em>.
+                    <strong>Izinkan Instalasi:</strong> Jika muncul peringatan keamanan Android, pilih <em>"Tetap Download"</em> lalu aktifkan <em>"Izinkan dari sumber ini"</em>.
                   </div>
                 </li>
                 <li class="sideload-item">
-                  <span class="sideload-num">3</span>
+                  <span class="sideload-num" aria-hidden="true"></span>
                   <div class="sideload-text">
-                    <strong>Buka & Gunakan:</strong> Pasang aplikasi dan Anda siap menjelajahi kebun serta tanaman toga!
+                    <strong>Buka dan Gunakan:</strong> Pasang aplikasi untuk mulai menjelajahi kebun serta tanaman toga.
                   </div>
                 </li>
               </ol>
@@ -637,7 +646,7 @@
           <span>Aplikasi dibuat kolaborasi antara Kelurahan Bubakan & TIM KKN GIAT 17 UNNES penugasan daerah Kelurahan Bubakan @2026</span>
           <div style="display: flex; align-items: center; gap: 14px;">
             <span>Inisiatif Digitalisasi Urban Farming & Taman Toga</span>
-            <a href="#download" style="color: #A9C2A5; text-decoration: underline; font-weight: 600; font-size: 13px;">Manajemen</a>
+            <a href="/preview.html" class="footer-admin-link">Pratinjau &amp; Manajemen</a>
           </div>
         </div>
       </div>
@@ -1176,17 +1185,17 @@
 
         var headlineSub = document.getElementById('treasure-headline-subtitle');
         if (headlineSub) {
-          headlineSub.textContent = 'Selamat! Anda berhasil menemukan spesimen tanaman ' + nameId + ' di kebun Kelurahan Bubakan.';
+          headlineSub.textContent = 'Anda menemukan spesimen tanaman ' + nameId + ' di kebun Kelurahan Bubakan.';
         }
 
         var mascotText = document.getElementById('treasure-mascot-text');
         if (mascotText) {
-          mascotText.textContent = 'Hebat! Kamu menemukan spesimen tanaman ' + nameId + ' di kebun Bubakan. Unduh aplikasi Bubakan Green untuk eksplorasi lebih lengkap!';
+          mascotText.textContent = 'Anda menemukan spesimen tanaman ' + nameId + ' di kebun Bubakan. Unduh aplikasi Bubakan Green untuk panduan lengkapnya.';
         }
 
         var guideText = document.getElementById('showcase-guide-text');
         if (guideText) {
-          guideText.textContent = 'Ingin panduan merawat tanaman ' + nameId + ' atau tips budidaya mandiri? Semuanya ada di aplikasi!';
+          guideText.textContent = 'Panduan merawat tanaman ' + nameId + ' dan tips budidaya mandiri tersedia lengkap di aplikasi.';
         }
 
         document.getElementById('treasure-plant-name').textContent = nameId;

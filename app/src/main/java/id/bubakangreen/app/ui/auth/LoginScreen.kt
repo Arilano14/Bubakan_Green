@@ -131,7 +131,7 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(14.dp))
 
             Text(
-                text = "Halo Petugas! 🌱",
+                text = "Halo Petugas",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.ExtraBold,
                 color = ForestGreen,
@@ -185,7 +185,7 @@ fun LoginScreen(
                 value = uiState.username,
                 onValueChange = viewModel::onUsernameChange,
                 label = { Text("Username") },
-                placeholder = { Text("admin") },
+                placeholder = { Text("admin@bubakan.id") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,

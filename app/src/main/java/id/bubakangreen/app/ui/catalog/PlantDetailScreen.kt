@@ -2,7 +2,7 @@ package id.bubakangreen.app.ui.catalog
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -87,11 +87,17 @@ import id.bubakangreen.app.ui.components.ShimmerBox
 import id.bubakangreen.app.ui.theme.AquaAccent
 import id.bubakangreen.app.ui.theme.BackgroundWarm
 import id.bubakangreen.app.ui.theme.BorderDivider
+import id.bubakangreen.app.ui.theme.DangerContainer
 import id.bubakangreen.app.ui.theme.ForestGreen
+import id.bubakangreen.app.ui.theme.FriendlyRed
+import id.bubakangreen.app.ui.theme.LeafGreenLight
+import id.bubakangreen.app.ui.theme.MutedDisabledBg
+import id.bubakangreen.app.ui.theme.MutedDisabledRim
 import id.bubakangreen.app.ui.theme.OutlineOrganic
 import id.bubakangreen.app.ui.theme.PrimaryGreen
 import id.bubakangreen.app.ui.theme.PrimaryGreenDark
 import id.bubakangreen.app.ui.theme.PrimaryGreenLight
+import id.bubakangreen.app.ui.theme.SuccessWash
 import id.bubakangreen.app.ui.theme.TextPrimary
 import id.bubakangreen.app.ui.theme.TextSecondary
 
@@ -134,6 +140,12 @@ fun PlantDetailScreen(
     LaunchedEffect(uiState.audioState) {
         if (uiState.audioState is AudioState.Error) {
             snackbarHostState.showSnackbar((uiState.audioState as AudioState.Error).message)
+        }
+    }
+
+    LaunchedEffect(isLessonCompleted) {
+        if (isLessonCompleted) {
+            scrollState.animateScrollTo(scrollState.maxValue)
         }
     }
 
@@ -455,7 +467,7 @@ fun PlantDetailScreen(
                                     shadowElevation = 4.dp,
                                     border = BorderStroke(1.dp, OutlineOrganic.copy(alpha = 0.6f)),
                                     modifier = Modifier
-                                        .size(46.dp)
+                                        .size(48.dp)
                                         .clickable(onClick = onNavigateBack)
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
@@ -485,7 +497,7 @@ fun PlantDetailScreen(
                                         shadowElevation = 4.dp,
                                         border = BorderStroke(1.dp, OutlineOrganic.copy(alpha = 0.6f)),
                                         modifier = Modifier
-                                            .size(46.dp)
+                                            .size(48.dp)
                                             .clickable { showQrDialog = true }
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
@@ -498,7 +510,7 @@ fun PlantDetailScreen(
                                         }
                                     }
                                 } else if (isScrolled) {
-                                    Spacer(modifier = Modifier.size(46.dp))
+                                    Spacer(modifier = Modifier.size(48.dp))
                                 }
                             }
                         }
@@ -553,7 +565,7 @@ private fun PlantQuizCardSection(
     Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (canStartQuiz) Color(0xFFF1F8E9) else Color(0xFFF5F5F5)
+            containerColor = if (canStartQuiz) LeafGreenLight else MutedDisabledBg
         ),
         border = BorderStroke(
             1.dp,
@@ -572,9 +584,9 @@ private fun PlantQuizCardSection(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
-                        .background(if (canStartQuiz) PrimaryGreen.copy(alpha = 0.15f) else Color(0xFFE0E0E0)),
+                        .background(if (canStartQuiz) PrimaryGreen.copy(alpha = 0.15f) else MutedDisabledRim),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -663,7 +675,7 @@ private fun QuizInteractiveView(
         ) {
             Box(
                 modifier = Modifier
-                    .size(44.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
                     .background(Color.White)
                     .clickable(onClick = onExitQuiz),
@@ -684,20 +696,20 @@ private fun QuizInteractiveView(
                 color = PrimaryGreenDark
             )
 
-            Spacer(modifier = Modifier.size(44.dp))
+            Spacer(modifier = Modifier.size(48.dp))
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Animated Score Result Popup with smooth bounce scale & fade in
+        // Animated Score Result Popup with restrained scale & fade in
         AnimatedVisibility(
             visible = session.isFinished,
-            enter = fadeIn(animationSpec = tween(durationMillis = 350)) +
+            enter = fadeIn(animationSpec = tween(durationMillis = 220)) +
                     scaleIn(
-                        initialScale = 0.85f,
+                        initialScale = 0.94f,
                         animationSpec = tween(
-                            durationMillis = 450,
-                            easing = CubicBezierEasing(0.34f, 1.56f, 0.64f, 1f)
+                            durationMillis = 260,
+                            easing = FastOutSlowInEasing
                         )
                     ),
             exit = fadeOut(animationSpec = tween(150))
@@ -745,7 +757,7 @@ private fun QuizInteractiveView(
                                 .height(8.dp)
                                 .clip(RoundedCornerShape(4.dp)),
                             color = PrimaryGreen,
-                            trackColor = Color(0xFFE0E0E0)
+                            trackColor = MutedDisabledRim
                         )
                     }
 
@@ -817,7 +829,7 @@ private fun QuizInteractiveView(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .clip(RoundedCornerShape(12.dp))
-                                            .background(Color(0xFFE8F5E9))
+                                            .background(SuccessWash)
                                             .padding(14.dp)
                                     ) {
                                         Row(verticalAlignment = Alignment.Top) {
@@ -889,8 +901,8 @@ private fun QuizOptionItem(
     val (bgColor, borderColor, textColor) = when {
         isConfirmed -> {
             when {
-                isCorrect -> Triple(Color(0xFFE8F5E9), ForestGreen, ForestGreen)
-                isSelected && !isCorrect -> Triple(Color(0xFFFFEBEE), Color(0xFFD32F2F), Color(0xFFC62828))
+                isCorrect -> Triple(SuccessWash, ForestGreen, ForestGreen)
+                isSelected && !isCorrect -> Triple(DangerContainer, FriendlyRed, FriendlyRed)
                 else -> Triple(Color.White, BorderDivider, TextSecondary)
             }
         }
@@ -919,9 +931,9 @@ private fun QuizOptionItem(
                     .clip(CircleShape)
                     .background(
                         if (isConfirmed && isCorrect) ForestGreen
-                        else if (isConfirmed && isSelected && !isCorrect) Color(0xFFD32F2F)
+                        else if (isConfirmed && isSelected && !isCorrect) FriendlyRed
                         else if (isSelected) PrimaryGreen
-                        else Color(0xFFE0E0E0)
+                        else MutedDisabledRim
                     ),
                 contentAlignment = Alignment.Center
             ) {

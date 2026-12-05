@@ -311,7 +311,7 @@ private fun AdminOverviewContent(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Halo, Admin 🌱",
+                            text = "Halo, Admin",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.ExtraBold,
                             color = ForestGreen
@@ -624,9 +624,9 @@ private fun AdminPlantsListContent(
             PrimaryButton(
                 text = "+ Tambah",
                 onClick = onAddPlant,
-                height = 38.dp,
-                shapeRadius = 19.dp,
-                modifier = Modifier.widthIn(min = 90.dp)
+                height = 48.dp,
+                shapeRadius = 24.dp,
+                modifier = Modifier.widthIn(min = 104.dp)
             )
         }
 
@@ -697,7 +697,7 @@ private fun AdminPlantsListContent(
 
                         IconButton(
                             onClick = { onEditPlant(plant) },
-                            modifier = Modifier.size(40.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Edit,
@@ -706,9 +706,11 @@ private fun AdminPlantsListContent(
                             )
                         }
 
+                        Spacer(modifier = Modifier.width(8.dp))
+
                         IconButton(
                             onClick = { plantToDelete = plant },
-                            modifier = Modifier.size(40.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Delete,
@@ -814,9 +816,9 @@ private fun AdminLocationsListContent(
             PrimaryButton(
                 text = "+ Tambah",
                 onClick = onAddLocation,
-                height = 38.dp,
-                shapeRadius = 19.dp,
-                modifier = Modifier.widthIn(min = 90.dp)
+                height = 48.dp,
+                shapeRadius = 24.dp,
+                modifier = Modifier.widthIn(min = 104.dp)
             )
         }
 
@@ -873,7 +875,7 @@ private fun AdminLocationsListContent(
 
                         IconButton(
                             onClick = { onEditLocation(loc) },
-                            modifier = Modifier.size(40.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Edit,
@@ -882,9 +884,11 @@ private fun AdminLocationsListContent(
                             )
                         }
 
+                        Spacer(modifier = Modifier.width(8.dp))
+
                         IconButton(
                             onClick = { locationToDelete = loc },
-                            modifier = Modifier.size(40.dp)
+                            modifier = Modifier.size(48.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Delete,

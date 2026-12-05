@@ -22,8 +22,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -73,6 +81,7 @@ import id.bubakangreen.app.ui.theme.PrimaryForestDark
 import id.bubakangreen.app.ui.theme.PrimarySeedlingGreen
 import id.bubakangreen.app.ui.theme.SecondarySage
 import id.bubakangreen.app.ui.theme.SurfaceCardWhite
+import id.bubakangreen.app.ui.theme.TextPrimary
 
 /**
  * LocationDetailScreen: Detailed Garden Exploration Profile.
@@ -176,29 +185,50 @@ fun LocationDetailScreen(
                                         modifier = Modifier.fillMaxSize(),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        Text(
-                                            text = if (isUrbanFarming) "🌱 Urban Farming" else "🌿 Taman Toga",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (isUrbanFarming) PrimarySeedlingGreen else OnAccentGoldDark
-                                        )
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(
+                                                imageVector = if (isUrbanFarming) Icons.Default.Eco else Icons.Default.Spa,
+                                                contentDescription = null,
+                                                tint = if (isUrbanFarming) PrimarySeedlingGreen else OnAccentGoldDark,
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                            Text(
+                                                text = if (isUrbanFarming) "Urban Farming" else "Taman Toga",
+                                                style = MaterialTheme.typography.titleMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (isUrbanFarming) PrimarySeedlingGreen else OnAccentGoldDark
+                                            )
+                                        }
                                     }
                                 }
                             )
 
                             // Category badge
+                            val categoryTextColor = if (isUrbanFarming) OnPrimaryWhite else TextPrimary
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
                                 color = if (isUrbanFarming) PrimarySeedlingGreen else AccentSunnyGold,
                                 modifier = Modifier.padding(16.dp)
                             ) {
-                                Text(
-                                    text = if (isUrbanFarming) "🌱 Urban Farming" else "🌿 Taman Toga",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (isUrbanFarming) OnPrimaryWhite else androidx.compose.ui.graphics.Color(0xFF2E1C00),
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                )
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = if (isUrbanFarming) Icons.Default.Eco else Icons.Default.Spa,
+                                        contentDescription = null,
+                                        tint = categoryTextColor,
+                                        modifier = Modifier.size(13.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(5.dp))
+                                    Text(
+                                        text = if (isUrbanFarming) "Urban Farming" else "Taman Toga",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = categoryTextColor
+                                    )
+                                }
                             }
 
                             // Counter Badge if multiple photos are present
@@ -210,13 +240,24 @@ fun LocationDetailScreen(
                                         .align(Alignment.BottomEnd)
                                         .padding(16.dp)
                                 ) {
-                                    Text(
-                                        text = "📷 ${activePhotoIndex + 1}/${resolvedPhotos.size}",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = androidx.compose.ui.graphics.Color.White,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                    )
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.PhotoCamera,
+                                            contentDescription = null,
+                                            tint = androidx.compose.ui.graphics.Color.White,
+                                            modifier = Modifier.size(13.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text(
+                                            text = "${activePhotoIndex + 1}/${resolvedPhotos.size}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = androidx.compose.ui.graphics.Color.White
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -283,11 +324,20 @@ fun LocationDetailScreen(
                             }
 
                             Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = "📍 ${location.address}",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = OnSurfaceSageMuted
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.LocationOn,
+                                    contentDescription = null,
+                                    tint = OnSurfaceSageMuted,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(5.dp))
+                                Text(
+                                    text = location.address,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = OnSurfaceSageMuted
+                                )
+                            }
 
                             if (location.description.isNotBlank()) {
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -319,12 +369,37 @@ fun LocationDetailScreen(
                                             fontWeight = FontWeight.Bold,
                                             color = OnSurfaceForestDark
                                         )
-                                        Text(
-                                            text = if (location.coordinatesStatus == CoordinatesStatus.VERIFIED) "✅ Terverifikasi" else "⏳ Belum Valid",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = if (location.coordinatesStatus == CoordinatesStatus.VERIFIED) PrimarySeedlingGreen else SecondarySage
-                                        )
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(
+                                                imageVector = if (location.coordinatesStatus == CoordinatesStatus.VERIFIED) {
+                                                    Icons.Default.CheckCircle
+                                                } else {
+                                                    Icons.Default.Schedule
+                                                },
+                                                contentDescription = null,
+                                                tint = if (location.coordinatesStatus == CoordinatesStatus.VERIFIED) {
+                                                    PrimarySeedlingGreen
+                                                } else {
+                                                    SecondarySage
+                                                },
+                                                modifier = Modifier.size(14.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(4.dp))
+                                            Text(
+                                                text = if (location.coordinatesStatus == CoordinatesStatus.VERIFIED) {
+                                                    "Terverifikasi"
+                                                } else {
+                                                    "Belum Valid"
+                                                },
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = if (location.coordinatesStatus == CoordinatesStatus.VERIFIED) {
+                                                    PrimarySeedlingGreen
+                                                } else {
+                                                    SecondarySage
+                                                }
+                                            )
+                                        }
                                     }
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
@@ -334,7 +409,8 @@ fun LocationDetailScreen(
                                     )
                                     Spacer(modifier = Modifier.height(14.dp))
                                     TactileButton(
-                                        text = "📍 Petunjuk Arah ke Kebun Ini",
+                                        text = "Petunjuk Arah ke Kebun Ini",
+                                        icon = Icons.Default.LocationOn,
                                         onClick = { launchExternalMap(context, location) },
                                         style = TactileButtonStyle.PRIMARY,
                                         modifier = Modifier.fillMaxWidth()

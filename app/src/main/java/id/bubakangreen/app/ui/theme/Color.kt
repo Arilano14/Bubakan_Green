@@ -33,11 +33,23 @@ val TextPrimary = Color(0xFF1E331B)        // Deep forest botanical charcoal (ac
 val TextSecondary = Color(0xFF556852)      // Readable secondary description
 val TextMuted = Color(0xFF7A8D78)          // Small captions and metadata
 val TextOnColor = Color(0xFFFFFFFF)        // Crisp white text on primary buttons
+val WarmGoldDeepText = Color(0xFF5A3E00)   // High-contrast ink on warm blossom & gold surfaces
+val EcoMintDeepText = Color(0xFF0B4F48)    // High-contrast ink on mint/aqua pods
 
 // Feedback & Status Colors
 val NaturalGreen = Color(0xFF3F7337)       // Verified / published status
 val AlertOrange = Color(0xFFFF8A4C)        // Pending / warning indicator
 val FriendlyRed = Color(0xFFD32F2F)        // Approachable error feedback
+val DangerContainer = Color(0xFFFEE2E2)    // Soft red container for destructive alerts
+val DangerBorder = Color(0xFFFCA5A5)       // Gentle destructive border
+val DangerBrightText = Color(0xFFDC2626)   // Destructive button/icon ink
+val SuccessWash = Color(0xFFE2F7EC)        // Soft herbal success surface
+val SuccessBorder = Color(0xFFB7E4C7)      // Soft herbal rim
+val AmberHighlight = Color(0xFFFFB703)     // Bright warm amber map/CTA highlight
+val MapTogaAmber = Color(0xFFE65100)       // High-contrast amber pin for Taman Toga map markers
+val MutedDisabledBg = Color(0xFFEEEEEE)
+val MutedDisabledRim = Color(0xFFE0E0E0)
+val MutedDisabledInk = Color(0xFF9E9E9E)
 
 // ==========================================================
 // BACKWARD-COMPATIBLE ALIASES FOR COMPONENT STABILITY

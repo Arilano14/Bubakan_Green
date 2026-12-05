@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -15,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.bubakangreen.app.ui.theme.PrimaryGreen
@@ -22,8 +24,7 @@ import id.bubakangreen.app.ui.theme.TextPrimary
 import id.bubakangreen.app.ui.theme.TextSecondary
 
 /**
- * SectionHeader: Reusable section header adhering to Section 9 typography hierarchy.
- * Section title: 20–24sp Bold. Action cue: 14sp SemiBold.
+ * SectionHeader: Reusable section header adhering to clean typography hierarchy.
  */
 @Composable
 fun SectionHeader(
@@ -48,33 +49,42 @@ fun SectionHeader(
                 text = title,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = TextPrimary
+                color = TextPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Normal,
-                    color = TextSecondary
+                    color = TextSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
 
         if (!effectiveAction.isNullOrBlank() && onActionClick != null) {
-            Text(
-                text = effectiveAction,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = PrimaryGreen,
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
+                    .heightIn(min = 48.dp)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = ripple(bounded = false, radius = 24.dp),
                         role = Role.Button,
                         onClick = onActionClick
                     )
-                    .padding(vertical = 4.dp, horizontal = 4.dp)
-            )
+                    .padding(horizontal = 8.dp)
+            ) {
+                Text(
+                    text = effectiveAction,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = PrimaryGreen
+                )
+            }
         }
     }
 }

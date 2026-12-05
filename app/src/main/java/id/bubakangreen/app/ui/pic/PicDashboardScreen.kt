@@ -362,7 +362,7 @@ private fun PicLocationItem(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier
                         .weight(1f)
-                        .height(44.dp)
+                        .height(48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
@@ -385,7 +385,7 @@ private fun PicLocationItem(
                     shape = RoundedCornerShape(8.dp),
                     modifier = Modifier
                         .weight(1.3f)
-                        .height(44.dp)
+                        .height(48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.LocationOn,

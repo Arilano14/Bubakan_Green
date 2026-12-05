@@ -2,67 +2,248 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BUBAKAN GREEN — Visual Redesign Live Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9EC">
+  <title>Bubakan Green — Simulator Antarmuka Aplikasi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary-forest: #1E7B4D;
-      --primary-forest-dark: #145836;
-      --primary-mint: #E2F7EC;
-      --accent-gold: #FFB703;
-      --accent-gold-container: #FFF3D6;
-      --accent-gold-dark: #5A3E00;
-      --accent-teal: #17C3B2;
-      --accent-teal-container: #E0F9F6;
-      --secondary-sage: #4A7C59;
-      --text-dark: #143625;
-      --text-muted: #51685B;
-      --bg-light: #FDFBF7;
+      --primary-forest: #3F7337;
+      --primary-forest-dark: #2A5024;
+      --primary-leaf: #5B9B4A;
+      --primary-mint: #E7F4DD;
+      --accent-gold: #FFD96A;
+      --accent-gold-container: #FFF6D9;
+      --accent-gold-dark: #7D4A03;
+      --accent-teal: #2E8B80;
+      --accent-teal-container: #E8F8F5;
+      --secondary-sage: #556852;
+      --text-dark: #1E331B;
+      --text-muted: #556852;
+      --bg-light: #FFF9EC;
+      --bg-warm: #FAF5E6;
       --surface-white: #FFFFFF;
-      --border-grey: #E5EDE7;
-      --status-orange: #F77F00;
-      --status-green: #1E7B4D;
-      --error-red: #D62828;
+      --border-grey: #E2EAD8;
+      --status-orange: #FF8A4C;
+      --status-green: #3F7337;
+      --error-red: #DC2626;
       --radius-card: 20px;
       --radius-btn: 16px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background: #0E2419; color: #FFFFFF; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    .header-banner { text-align: center; margin-bottom: 20px; }
-    .header-banner h1 { font-size: 26px; font-weight: 800; color: #E2F7EC; letter-spacing: 0.5px; }
-    .header-banner p { font-size: 14px; color: #B7E4C7; margin-top: 4px; }
-    .phase-badge { display: inline-block; background: #FFB703; color: #2E1C00; font-size: 12px; font-weight: 800; padding: 4px 14px; border-radius: 20px; margin-top: 8px; }
+    html {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, .card-title, .screen-pill, .nav-item, .tactile-btn-inner {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .svg-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      vertical-align: middle;
+      line-height: 1;
+    }
+
+    .svg-icon svg {
+      width: 1em;
+      height: 1em;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .top-back-bar {
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-forest);
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 9999px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-grey);
+      transition: transform 150ms var(--ease-out), background-color 150ms ease;
+    }
+
+    .header-banner {
+      text-align: center;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-brand-row img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+    }
+
+    .header-banner h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-forest-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .header-banner p {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 58ch;
+    }
+
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-gold-container);
+      border: 1px solid rgba(217, 155, 38, 0.35);
+      color: var(--accent-gold-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      margin-top: 2px;
+    }
 
     /* Screen Selector Pill Bar */
-    .screen-pill-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; max-width: 960px; }
-    .screen-pill { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #E8EFE9; font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: 20px; cursor: pointer; transition: all 0.2s ease; }
-    .screen-pill:hover, .screen-pill.active { background: #FFB703; color: #2E1C00; border-color: #FFB703; font-weight: 800; transform: translateY(-1px); }
+    .screen-pill-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      max-width: 960px;
+    }
+
+    .screen-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-grey);
+      color: var(--text-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 15px;
+      min-height: 40px;
+      border-radius: 9999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .screen-pill:active {
+      transform: scale(0.97);
+    }
+
+    .screen-pill.active {
+      background: var(--primary-forest);
+      color: #FFFFFF;
+      border-color: var(--primary-forest);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .back-home-link:hover {
+        background: var(--bg-warm);
+        transform: translateY(-1px);
+      }
+      .screen-pill:hover:not(.active) {
+        background: var(--primary-mint);
+        border-color: var(--primary-leaf);
+        color: var(--primary-forest-dark);
+      }
+    }
 
     /* Main Stage */
-    .simulator-stage { display: flex; justify-content: center; align-items: flex-start; gap: 32px; width: 100%; max-width: 1060px; }
+    .simulator-stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 32px;
+      width: 100%;
+      max-width: 1060px;
+    }
 
     /* Phone Device Frame */
     .phone-device {
       width: 100%;
       max-width: 390px;
       height: 800px;
-      background: #000;
+      background: #1B2919;
       border-radius: 48px;
       padding: 12px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 0 3px #1E7B4D;
+      box-shadow: 0 24px 54px -12px rgba(30, 51, 27, 0.25), 0 0 0 2px var(--border-grey);
       position: relative;
       flex-shrink: 0;
       margin: 0 auto;
     }
 
+    @media (max-width: 900px) {
+      .simulator-stage {
+        flex-direction: column;
+        align-items: center;
+      }
+      .side-panel {
+        width: 100%;
+        max-width: 560px;
+      }
+    }
+
     @media (max-width: 480px) {
       body {
-        padding: 12px 8px;
+        padding: 14px 10px 28px;
       }
       .phone-device {
         max-width: 100%;
@@ -78,7 +259,7 @@
       }
       .screen-pill {
         padding: 6px 12px;
-        font-size: 11px;
+        font-size: 11.5px;
       }
     }
 
@@ -101,10 +282,10 @@
     }
 
     .phone-notch {
-      width: 130px;
-      height: 24px;
-      background: #000;
-      border-radius: 0 0 16px 16px;
+      width: 124px;
+      height: 22px;
+      background: #1B2919;
+      border-radius: 0 0 14px 14px;
       position: absolute;
       top: 12px;
       left: 50%;
@@ -114,7 +295,7 @@
       align-items: center;
       justify-content: center;
     }
-    .phone-camera { width: 10px; height: 10px; background: #143625; border-radius: 50%; }
+    .phone-camera { width: 9px; height: 9px; background: #2D452A; border-radius: 50%; }
 
     .phone-screen {
       width: 100%;
@@ -127,21 +308,67 @@
       position: relative;
     }
 
+    /* Non-blocking Simulator Toast (Replaces alert) */
+    .sim-toast {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 82px;
+      background: var(--primary-forest-dark);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      box-shadow: 0 10px 24px rgba(30, 51, 27, 0.28);
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .sim-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Screen Top App Bar */
     .app-topbar {
       background: var(--surface-white);
-      padding: 38px 18px 12px 18px;
+      padding: 36px 16px 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1.5px solid var(--border-grey);
+      border-bottom: 1px solid var(--border-grey);
       flex-shrink: 0;
     }
-    .topbar-info h2 { font-size: 16px; font-weight: 800; color: var(--primary-forest); letter-spacing: 0.5px; }
+    .topbar-info h2 { font-size: 15.5px; font-weight: 800; color: var(--primary-forest); letter-spacing: -0.01em; }
     .topbar-info p { font-size: 11px; color: var(--text-muted); font-weight: 500; }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn { background: none; border: none; font-size: 18px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--primary-forest); transition: background 0.15s; }
-    .icon-btn:hover { background: var(--primary-mint); }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-forest);
+      transition: background-color 150ms ease, transform 120ms var(--ease-out);
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    @media (hover: hover) and (pointer: fine) {
+      .icon-btn:hover { background: var(--primary-mint); }
+    }
 
     /* Screen Scrollable Body */
     .app-body {
@@ -159,31 +386,47 @@
     /* Screen Bottom Navigation Bar */
     .app-bottomnav {
       background: var(--surface-white);
-      border-top: 1.5px solid var(--border-grey);
+      border-top: 1px solid var(--border-grey);
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding: 10px 0 16px 0;
+      padding: 8px 0 14px 0;
       flex-shrink: 0;
     }
-    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 11px; font-weight: 600; padding: 4px 16px; border-radius: 12px; transition: all 0.2s; }
-    .nav-item .icon { font-size: 20px; }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 16px;
+      border-radius: 12px;
+      transition: color 150ms ease, transform 120ms var(--ease-out);
+    }
+    .nav-item:active { transform: scale(0.96); }
+    .nav-item .icon { font-size: 18px; display: inline-flex; align-items: center; justify-content: center; }
     .nav-item.active { color: var(--primary-forest); font-weight: 800; }
-    .nav-item.active .icon-pill { background: var(--primary-mint); border-radius: 16px; padding: 2px 14px; }
+    .nav-item.active .icon-pill { background: var(--primary-mint); border-radius: 16px; padding: 3px 14px; }
 
     /* Card Components */
     .ui-card {
       background: var(--surface-white);
       border-radius: var(--radius-card);
       padding: 16px;
-      border: 1.5px solid var(--border-grey);
+      border: 1px solid var(--border-grey);
       display: flex;
       flex-direction: column;
       gap: 10px;
       position: relative;
     }
     .card-title { font-size: 16px; font-weight: 800; color: var(--text-dark); }
-    .card-subtitle { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+    .card-subtitle { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
 
     /* Tactile 3D Button */
     .tactile-btn {
@@ -192,6 +435,7 @@
       border-radius: var(--radius-btn);
       border: none;
       cursor: pointer;
+      touch-action: manipulation;
       display: block;
       width: 100%;
       text-decoration: none;
@@ -201,58 +445,72 @@
       background: var(--primary-forest);
       color: #FFFFFF;
       padding: 12px 18px;
+      min-height: 44px;
       border-radius: var(--radius-btn);
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.08s ease;
+      transition: transform 90ms var(--ease-out);
     }
     .tactile-btn:active .tactile-btn-inner {
       transform: translateY(3px);
     }
     .tactile-btn-sunny {
-      background: var(--accent-gold-dark);
+      background: #925805;
     }
     .tactile-btn-sunny .tactile-btn-inner {
       background: var(--accent-gold);
-      color: #2E1C00;
+      color: #1E331B;
     }
 
     /* Badges */
-    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; }
-    .badge-mint { background: var(--primary-mint); color: var(--primary-forest); border: 1px solid rgba(30, 123, 77, 0.2); }
-    .badge-gold { background: var(--accent-gold-container); color: var(--accent-gold-dark); border: 1px solid rgba(255, 183, 3, 0.3); }
-    .badge-teal { background: var(--accent-teal-container); color: #0B4F48; border: 1px solid rgba(23, 195, 178, 0.3); }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .badge-mint { background: var(--primary-mint); color: var(--primary-forest-dark); }
+    .badge-gold { background: var(--accent-gold-container); color: var(--accent-gold-dark); }
+    .badge-teal { background: var(--accent-teal-container); color: #0B4F48; }
 
     /* Side Panel Info */
     .side-panel {
       flex: 1;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--surface-white);
+      border: 1px solid var(--border-grey);
       border-radius: 24px;
       padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+      box-shadow: 0 8px 24px -6px rgba(30, 51, 27, 0.08);
     }
-    .side-panel h3 { font-size: 20px; font-weight: 800; color: #FFB703; }
-    .side-panel p { font-size: 13px; color: #C5D6CC; line-height: 1.6; }
-    .guide-box { background: rgba(0, 0, 0, 0.3); border-radius: 14px; padding: 16px; border-left: 4px solid var(--primary-forest); }
-    .guide-box h4 { font-size: 14px; font-weight: 800; color: #B7E4C7; margin-bottom: 4px; }
-    .guide-box p { font-size: 12px; color: #E8EFE9; margin: 0; }
+    .side-panel h3 { font-size: 19px; font-weight: 800; color: var(--primary-forest-dark); }
+    .side-panel p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; max-width: 60ch; }
+    .guide-box {
+      background: var(--bg-warm);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .guide-box h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary-forest-dark);
+      margin-bottom: 4px;
+    }
+    .guide-box p { font-size: 12.5px; color: var(--text-muted); margin: 0; }
 
-    /* Reusable Side Mascot Presentation Styles */
+    /* Reusable Side Mascot Presentation Styles (Tinted wells) */
     .side-mascot-callout {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-radius: 16px;
       margin-top: 10px;
-      transition: transform 0.2s ease;
+      transition: transform 180ms var(--ease-out);
     }
     .side-mascot-avatar {
       flex-shrink: 0;
@@ -277,56 +535,65 @@
       min-width: 0;
     }
     .side-mascot-speech-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.3px;
       margin-bottom: 2px;
-      text-transform: uppercase;
     }
     .side-mascot-speech-text {
       font-size: 12px;
-      line-height: 1.4;
+      line-height: 1.45;
       font-weight: 500;
     }
-    .side-mascot-theme-mint {
-      background: #E2F7EC;
-      border: 1.5px solid rgba(30, 123, 77, 0.25);
-    }
-    .side-mascot-theme-mint .side-mascot-speech-title { color: #145836; }
-    .side-mascot-theme-mint .side-mascot-speech-text { color: #143625; }
-    .side-mascot-theme-warm {
-      background: #FFF8E7;
-      border: 1.5px solid rgba(255, 183, 3, 0.35);
-    }
-    .side-mascot-theme-warm .side-mascot-speech-title { color: #7A4E00; }
-    .side-mascot-theme-warm .side-mascot-speech-text { color: #3D2600; }
-    .side-mascot-theme-teal {
-      background: #E0F9F6;
-      border: 1.5px solid rgba(23, 195, 178, 0.35);
-    }
+    .side-mascot-theme-mint { background: var(--primary-mint); }
+    .side-mascot-theme-mint .side-mascot-speech-title { color: var(--primary-forest-dark); }
+    .side-mascot-theme-mint .side-mascot-speech-text { color: var(--text-dark); }
+    .side-mascot-theme-warm { background: var(--accent-gold-container); }
+    .side-mascot-theme-warm .side-mascot-speech-title { color: var(--accent-gold-dark); }
+    .side-mascot-theme-warm .side-mascot-speech-text { color: #4A3305; }
+    .side-mascot-theme-teal { background: var(--accent-teal-container); }
     .side-mascot-theme-teal .side-mascot-speech-title { color: #0B4F48; }
     .side-mascot-theme-teal .side-mascot-speech-text { color: #083732; }
     .side-mascot-size-sm .side-mascot-img { width: 44px; }
     .side-mascot-size-md .side-mascot-img { width: 56px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
 
+  <div class="top-back-bar">
+    <a href="/index.html" class="back-home-link">
+      <span class="svg-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </span>
+      <span>Kembali ke Beranda Web</span>
+    </a>
+  </div>
+
   <div class="header-banner">
-    <h1>🌿 BUBAKAN GREEN</h1>
-    <p>Sistem Informasi Urban Farming & Taman Toga Kelurahan Bubakan, Mijen</p>
-    <div class="phase-badge">Visual Redesign Live Preview — Duolingo-Inspired Educational UX</div>
+    <div class="header-brand-row">
+      <img src="/assets/brand/new-logo.png" alt="Logo Bubakan Green" width="34" height="34">
+      <h1>Bubakan Green Simulator</h1>
+    </div>
+    <p>Pratinjau interaktif alur pengguna, katalog tanaman, lokasi kebun, dan panel manajemen petugas Kelurahan Bubakan.</p>
+    <div class="phase-badge">Simulator Antarmuka Android v1.0.0</div>
   </div>
 
   <!-- Screen Navigation Quick Switcher -->
   <div class="screen-pill-container">
-    <div class="screen-pill active" onclick="switchScreen('home')">🏠 1. Beranda Edukatif</div>
-    <div class="screen-pill" onclick="switchScreen('catalog')">📖 2. Perpustakaan Botani</div>
-    <div class="screen-pill" onclick="switchScreen('plant_detail')">🌿 3. Pelajaran Botani (Mandarin + Audio)</div>
-    <div class="screen-pill" onclick="switchScreen('locations')">📍 4. Panduan Jelajah Kebun</div>
-    <div class="screen-pill" onclick="switchScreen('login')">🔒 5. Portal Petugas</div>
-    <div class="screen-pill" onclick="switchScreen('pic_dash')">👨‍🌾 6. Dashboard PIC</div>
-    <div class="screen-pill" onclick="switchScreen('admin_dash')">🏛️ 7. Dashboard Admin</div>
+    <button type="button" class="screen-pill active" data-screen="home" onclick="switchScreen('home')">1. Beranda</button>
+    <button type="button" class="screen-pill" data-screen="catalog" onclick="switchScreen('catalog')">2. Katalog Tanaman</button>
+    <button type="button" class="screen-pill" data-screen="plant_detail" onclick="switchScreen('plant_detail')">3. Detail &amp; Mandarin</button>
+    <button type="button" class="screen-pill" data-screen="locations" onclick="switchScreen('locations')">4. Lokasi Kebun</button>
+    <button type="button" class="screen-pill" data-screen="login" onclick="switchScreen('login')">5. Portal Petugas</button>
+    <button type="button" class="screen-pill" data-screen="pic_dash" onclick="switchScreen('pic_dash')">6. Panel PIC</button>
+    <button type="button" class="screen-pill" data-screen="admin_dash" onclick="switchScreen('admin_dash')">7. Panel Admin</button>
   </div>
 
   <div class="simulator-stage">
@@ -335,14 +602,18 @@
       <div class="phone-notch"><div class="phone-camera"></div></div>
 
       <!-- Confirmation Modal Popup -->
-      <div id="confirmModal" style="display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.65); border-radius: 44px; z-index: 999; align-items: center; justify-content: center; padding: 20px;">
-        <div style="background: white; border-radius: 24px; padding: 24px; width: 100%; max-width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); text-align: center;">
-          <div style="font-size: 36px; margin-bottom: 8px;">⚠️</div>
-          <h3 id="modalTitle" style="color: #143625; font-size: 17px; font-weight: 800; margin-bottom: 8px;">Konfirmasi Hapus</h3>
-          <p id="modalDesc" style="color: #51685B; font-size: 13px; line-height: 1.5; margin-bottom: 20px;">Apakah Anda yakin ingin menghapus data ini secara langsung?</p>
+      <div id="confirmModal" style="display: none; position: absolute; inset: 0; background: rgba(30, 51, 27, 0.55); border-radius: 38px; z-index: 999; align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: white; border-radius: 24px; padding: 22px; width: 100%; max-width: 310px; box-shadow: 0 12px 32px rgba(0,0,0,0.28); text-align: center;">
+          <div style="width: 44px; height: 44px; border-radius: 9999px; background: #FEE2E2; color: #DC2626; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <span class="svg-icon" style="font-size: 22px;" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+          </div>
+          <h3 id="modalTitle" style="color: #1E331B; font-size: 16.5px; font-weight: 800; margin-bottom: 6px;">Konfirmasi Hapus</h3>
+          <p id="modalDesc" style="color: #556852; font-size: 12.5px; line-height: 1.5; margin-bottom: 18px;">Apakah Anda yakin ingin menghapus data ini?</p>
           <div style="display: flex; gap: 10px;">
-            <button type="button" onclick="closeConfirmModal()" style="flex: 1; padding: 12px; border: 1.5px solid #E5EDE7; background: #FDFBF7; color: #143625; border-radius: 14px; font-weight: 700; font-size: 13px; cursor: pointer;">Batal</button>
-            <button type="button" id="modalConfirmBtn" onclick="executeModalConfirm()" style="flex: 1; padding: 12px; border: none; background: #D62828; color: #FFFFFF; border-radius: 14px; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 4px 12px rgba(214,40,40,0.3);">Hapus</button>
+            <button type="button" onclick="closeConfirmModal()" style="flex: 1; padding: 11px; min-height: 44px; border: 1px solid #E2EAD8; background: #FAF5E6; color: #1E331B; border-radius: 14px; font-weight: 700; font-size: 13px; cursor: pointer;">Batal</button>
+            <button type="button" id="modalConfirmBtn" onclick="executeModalConfirm()" style="flex: 1; padding: 11px; min-height: 44px; border: none; background: #DC2626; color: #FFFFFF; border-radius: 14px; font-weight: 800; font-size: 13px; cursor: pointer;">Hapus</button>
           </div>
         </div>
       </div>
@@ -351,12 +622,16 @@
         <!-- Dynamic Top Bar -->
         <div class="app-topbar" id="appTopbar">
           <div class="topbar-info">
-            <h2 id="topbarTitle">BUBAKAN GREEN</h2>
+            <h2 id="topbarTitle">Bubakan Green</h2>
             <p id="topbarSubtitle">Kelurahan Bubakan, Mijen</p>
           </div>
           <div class="topbar-actions" id="topbarActions">
-            <button class="icon-btn" title="Masuk Petugas" onclick="switchScreen('login')">🔒</button>
-            <button class="icon-btn" title="Info Aplikasi" onclick="alert('BUBAKAN GREEN: Sistem Informasi Urban Farming & Taman Toga Kelurahan Bubakan')">ℹ️</button>
+            <button type="button" class="icon-btn" title="Masuk Petugas" aria-label="Masuk Petugas" onclick="switchScreen('login')">
+              <span class="svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            </button>
+            <button type="button" class="icon-btn" title="Info Aplikasi" aria-label="Info Aplikasi" onclick="showSimToast('Bubakan Green v1.0.0 — Sistem Informasi Urban Farming & Taman Toga Kelurahan Bubakan.')">
+              <span class="svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+            </button>
           </div>
         </div>
 
@@ -365,18 +640,27 @@
           <!-- Rendered via JS -->
         </div>
 
+        <!-- Non-blocking Inline Toast Notification -->
+        <div class="sim-toast" id="simToast" role="status" aria-live="polite"></div>
+
         <!-- Bottom Navigation -->
         <div class="app-bottomnav" id="appBottomNav">
-          <button class="nav-item active" id="navHome" onclick="switchScreen('home')">
-            <div class="icon-pill"><span class="icon">🏠</span></div>
+          <button type="button" class="nav-item active" id="navHome" onclick="switchScreen('home')">
+            <div class="icon-pill">
+              <span class="icon svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+            </div>
             <span>Beranda</span>
           </button>
-          <button class="nav-item" id="navCat" onclick="switchScreen('catalog')">
-            <div class="icon-pill"><span class="icon">🌿</span></div>
+          <button type="button" class="nav-item" id="navCat" onclick="switchScreen('catalog')">
+            <div class="icon-pill">
+              <span class="icon svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+            </div>
             <span>Katalog</span>
           </button>
-          <button class="nav-item" id="navLoc" onclick="switchScreen('locations')">
-            <div class="icon-pill"><span class="icon">📍</span></div>
+          <button type="button" class="nav-item" id="navLoc" onclick="switchScreen('locations')">
+            <div class="icon-pill">
+              <span class="icon svg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            </div>
             <span>Lokasi</span>
           </button>
         </div>
@@ -385,32 +669,27 @@
 
     <!-- Side Guide & Controls -->
     <div class="side-panel">
-      <h3>Pembaruan Visual: Playful Botanical Education</h3>
-      <p>Mengadopsi prinsip desain ramah & edukatif (geometri chunky 20dp, palet alam segar, tombol 3D taktil) dengan identitas orisinal Kelurahan Bubakan.</p>
+      <h3>Sistem Desain: Warm Eco-Botanical</h3>
+      <p>Antarmuka selaras penuh dengan tema Android <strong>Bubakan Green</strong> (latar kertas botani #FFF9EC, hijau hutan #3F7337, aksen kuning hangat #FFD96A, serta navigasi taktil 48dp).</p>
 
       <div class="guide-box">
-        <h4>🌱 Maskot Orisinal: Si Buba</h4>
-        <p>Tunas hijau bersahabat yang menemani warga dan pelajar. Hadir di Beranda, respons audio Mandarin, dan pesan kosong/kesalahan.</p>
+        <h4>Maskot Orisinal: Si Buba</h4>
+        <p>Tunas hijau bersahabat yang menemani warga dan pelajar pada Beranda, pemutar audio Mandarin, dan status umpan balik.</p>
       </div>
 
       <div class="guide-box">
-        <h4>🔊 Pod Pelafalan Mandarin Interaktif</h4>
-        <p>Buka <strong>"3. Pelajaran Botani"</strong> dan klik tombol audio biru toska untuk melihat Si Buba bereaksi dalam pose mendengarkan.</p>
+        <h4>Pelafalan Audio Mandarin</h4>
+        <p>Buka tab <strong>"3. Detail &amp; Mandarin"</strong> lalu tekan tombol audio biru untuk melihat interaksi Si Buba dalam pose mendengarkan.</p>
       </div>
 
       <div class="guide-box">
-        <h4>🕹️ Tombol 3D Taktil (Tactile Button)</h4>
-        <p>Semua tombol utama memiliki bibir tebal 3D yang membal ke bawah saat ditekan untuk sensasi sentuhan yang memuaskan.</p>
+        <h4>Tombol 3D Taktil</h4>
+        <p>Setiap aksi utama memakai tombol bertingkat dengan respons tekan fisik dan kontras teks teruji untuk kemudahan pemakaian di lapangan.</p>
       </div>
 
       <div class="guide-box">
-        <h4>✅ Integritas Backend 100% Terjaga</h4>
-        <p>Seluruh skema data Firestore, GPS Single-Shot, kontrak Result, dan 36 unit test tetap utuh dan terverifikasi PASS.</p>
-      </div>
-
-      <div class="guide-box">
-        <h4>🦊 Side Mascot Companion System</h4>
-        <p>8 maskot pendamping WebP teroptimasi memperkaya momen belajar, apresiasi, dan panduan kebun tanpa menggeser identitas utama Si Buba.</p>
+        <h4>Data Kebun &amp; Tanaman Sinkron</h4>
+        <p>Simulator memuat katalog tanaman beserta koordinat lokasi Urban Farming dan Taman Toga Kelurahan Bubakan secara utuh.</p>
       </div>
     </div>
   </div>
@@ -419,29 +698,61 @@
   <script src="/side-mascot.js"></script>
 
   <script>
+    const SIM_ICONS = {
+      lock: '<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+      back: '<svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+      arrowRight: '<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+      qr: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+      star: '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      sprout: '<svg viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>',
+      leaf: '<svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+      bulb: '<svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>',
+      search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      speaker: '<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+      pin: '<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+      camera: '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+      compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      logout: '<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+      trash: '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'
+    };
+
+    const simIcon = (name, sizePx = 16) =>
+      `<span class="svg-icon" style="font-size: ${sizePx}px;" aria-hidden="true">${SIM_ICONS[name] || ''}</span>`;
+
+    let toastTimer = null;
+    function showSimToast(message) {
+      const toast = document.getElementById('simToast');
+      if (!toast) return;
+      toast.innerHTML = `${simIcon('info', 16)}<span>${message}</span>`;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visible'), 2800);
+    }
+
     const bubaSvg = (state = 'GREETING') => `
       <svg width="68" height="68" viewBox="0 0 100 100" style="flex-shrink:0;">
         <!-- Pot -->
         <path d="M23 72 L77 72 L70 94 L30 94 Z" fill="#C3583C"/>
         <rect x="21" y="68" width="58" height="7" rx="3" fill="#E88A6E"/>
         <!-- Body -->
-        <circle cx="50" cy="50" r="24" fill="#1E7B4D"/>
+        <circle cx="50" cy="50" r="24" fill="#3F7337"/>
         <ellipse cx="44" cy="42" rx="7" ry="9" fill="rgba(255,255,255,0.25)"/>
         <!-- Leaf Ears -->
-        <path d="M48 28 C34 16 36 4 46 10 C48 16 49 22 48 28 Z" fill="#70E000"/>
-        <path d="M52 28 C66 16 64 4 54 10 C52 16 51 22 52 28 Z" fill="#38B000"/>
+        <path d="M48 28 C34 16 36 4 46 10 C48 16 49 22 48 28 Z" fill="#5B9B4A"/>
+        <path d="M52 28 C66 16 64 4 54 10 C52 16 51 22 52 28 Z" fill="#325E2B"/>
         <!-- Rosy Cheeks -->
-        <circle cx="36" cy="53" r="3.5" fill="#FFB703" opacity="0.6"/>
-        <circle cx="64" cy="53" r="3.5" fill="#FFB703" opacity="0.6"/>
+        <circle cx="36" cy="53" r="3.5" fill="#FFD96A" opacity="0.8"/>
+        <circle cx="64" cy="53" r="3.5" fill="#FFD96A" opacity="0.8"/>
         <!-- Eyes -->
-        <circle cx="41.5" cy="47" r="3.5" fill="#0D2818"/>
-        <circle cx="58.5" cy="47" r="3.5" fill="#0D2818"/>
+        <circle cx="41.5" cy="47" r="3.5" fill="#1E331B"/>
+        <circle cx="58.5" cy="47" r="3.5" fill="#1E331B"/>
         <circle cx="40.5" cy="46" r="1.3" fill="#FFFFFF"/>
         <circle cx="57.5" cy="46" r="1.3" fill="#FFFFFF"/>
         <!-- Smile -->
-        <path d="M45.5 54 Q50 59 54.5 54" stroke="#0F3B20" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        ${state === 'GREETING' ? '<path d="M70 52 Q80 44 76 38" stroke="#38B000" stroke-width="3.5" fill="none" stroke-linecap="round"/>' : ''}
-        ${state === 'LISTENING' ? '<path d="M26 30 Q22 34 26 38 M74 30 Q78 34 74 38" stroke="#17C3B2" stroke-width="2.5" fill="none" stroke-linecap="round"/>' : ''}
+        <path d="M45.5 54 Q50 59 54.5 54" stroke="#1E331B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        ${state === 'GREETING' ? '<path d="M70 52 Q80 44 76 38" stroke="#5B9B4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>' : ''}
+        ${state === 'LISTENING' ? '<path d="M26 30 Q22 34 26 38 M74 30 Q78 34 74 38" stroke="#2E8B80" stroke-width="2.5" fill="none" stroke-linecap="round"/>' : ''}
       </svg>
     `;
 
@@ -552,12 +863,18 @@
     };
 
     let currentSelectedPlantId = 'bunga_kenanga';
+    let currentLocationFilter = 'ALL';
+
+    function setLocationFilter(filterVal) {
+      currentLocationFilter = filterVal;
+      switchScreen('locations');
+    }
 
     function switchScreen(screenId, plantParam) {
       if (plantParam) currentSelectedPlantId = plantParam;
-      document.querySelectorAll('.screen-pill').forEach(p => p.classList.remove('active'));
-      const activePill = Array.from(document.querySelectorAll('.screen-pill')).find(p => p.getAttribute('onclick')?.includes(screenId));
-      if (activePill) activePill.classList.add('active');
+      document.querySelectorAll('.screen-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.screen === screenId);
+      });
 
       const body = document.getElementById('appBody');
       const topTitle = document.getElementById('topbarTitle');
@@ -575,88 +892,89 @@
 
       switch (screenId) {
         case 'home':
-          topTitle.textContent = 'BUBAKAN GREEN';
+          topTitle.textContent = 'Bubakan Green';
           topSub.textContent = 'Kelurahan Bubakan, Mijen';
-          topActions.innerHTML = `<button class="icon-btn" onclick="switchScreen('login')">🔒</button><button class="icon-btn" onclick="alert('Bubakan Green App')">ℹ️</button>`;
+          topActions.innerHTML = `<button type="button" class="icon-btn" title="Masuk Petugas" aria-label="Masuk Petugas" onclick="switchScreen('login')">${simIcon('lock', 18)}</button><button type="button" class="icon-btn" title="Info Aplikasi" aria-label="Info Aplikasi" onclick="showSimToast('Bubakan Green v1.0.0 — Sistem Informasi Urban Farming & Taman Toga Kelurahan Bubakan.')">${simIcon('info', 18)}</button>`;
           body.innerHTML = `
-            <!-- Duolingo-inspired Hero Card: Text on Left, Mascot Flower protruding 1/4 to right (Image 3) -->
-            <div style="background: linear-gradient(135deg, #2D6A4F 0%, #1E7B4D 100%); border-radius: 24px; padding: 22px 18px; margin-bottom: 14px; position: relative; overflow: visible; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 16px rgba(30,123,77,0.25);">
+            <!-- Warm Eco-Botanical Hero Card -->
+            <div style="background: linear-gradient(135deg, #2A5024 0%, #3F7337 100%); border-radius: 24px; padding: 20px 18px; position: relative; overflow: visible; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 8px 20px rgba(42,80,36,0.22);">
               <div style="flex: 1; z-index: 2; padding-right: 8px;">
-                <div style="font-size: 10px; font-weight: 800; color: #E2F7EC; letter-spacing: 1.5px; text-transform: uppercase;">BUBAKAN GREEN</div>
-                <div style="font-size: 10.5px; color: rgba(226, 247, 236, 0.8); margin-bottom: 8px;">Kelurahan Bubakan, Mijen</div>
-                <div style="font-size: 21px; font-weight: 800; color: #FFFFFF; line-height: 1.25;">Hai, teman<br>Bubakan!</div>
-                <div style="font-size: 12.5px; color: rgba(255,255,255,0.92); margin-top: 6px; line-height: 1.4;">Yuk, kenalan dengan tanaman di sekitar kita</div>
-                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
-                  <button type="button" onclick="switchScreen('catalog')" style="background: #FFB703; color: #143625; border: none; border-radius: 22px; padding: 11px 18px; font-weight: 800; font-size: 13px; cursor: pointer; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,0.15);">Mulai Jelajah</button>
-                  <button type="button" onclick="alert('Membuka pemindai QR Code botani di kebun...')" style="background: rgba(255,255,255,0.15); color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.6); border-radius: 22px; padding: 9px 18px; font-weight: 700; font-size: 12px; cursor: pointer; text-align: center;">📷 Pindai Label QR</button>
+                <div style="font-size: 11px; font-weight: 800; color: #E7F4DD;">Bubakan Green</div>
+                <div style="font-size: 10.5px; color: rgba(231, 244, 221, 0.85); margin-bottom: 8px;">Kelurahan Bubakan, Mijen</div>
+                <div style="font-size: 20px; font-weight: 800; color: #FFFFFF; line-height: 1.25;">Hai, warga<br>Bubakan</div>
+                <div style="font-size: 12px; color: rgba(255,255,255,0.9); margin-top: 6px; line-height: 1.45;">Yuk kenali tanaman toga dan sayuran kebun sekitar kita.</div>
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
+                  <button type="button" onclick="switchScreen('catalog')" style="background: #FFD96A; color: #1E331B; border: none; border-radius: 9999px; padding: 10px 16px; min-height: 40px; font-weight: 800; font-size: 13px; cursor: pointer; text-align: center;">Mulai Jelajah</button>
+                  <button type="button" onclick="showSimToast('Membuka pemindai QR Code botani di aplikasi Android...')" style="background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.55); border-radius: 9999px; padding: 9px 16px; min-height: 40px; font-weight: 700; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">${simIcon('camera', 14)}<span>Pindai Label QR</span></button>
                 </div>
               </div>
-              <!-- Mascot Flower: Large and positioned without overlapping content, with 1/4 protruding out of frame to right -->
-              <div style="width: 110px; height: 185px; position: relative; flex-shrink: 0; z-index: 3;">
-                <img src="/assets/mascot/mascot_flower.webp" alt="Maskot Bunga Bubakan Green" style="position: absolute; right: -36px; top: -10px; width: 148px; height: 190px; object-fit: contain; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.25)); pointer-events: none;" class="side-mascot-breathe" onerror="this.onerror=null; this.src='/assets/mascot/mascot_flower.png';">
+              <div style="width: 106px; height: 175px; position: relative; flex-shrink: 0; z-index: 3;">
+                <img src="/assets/mascot/mascot_flower.webp" alt="Maskot Bunga Bubakan Green" style="position: absolute; right: -28px; top: -8px; width: 138px; height: 178px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.22)); pointer-events: none;" class="side-mascot-breathe" onerror="this.onerror=null; this.src='/assets/mascot/mascot_flower.png';">
               </div>
             </div>
 
             <!-- Flagship Hero Spotlight -->
             <div class="ui-card" style="padding: 0; overflow: hidden;">
-              <div style="height: 140px; background: var(--primary-mint); display: flex; align-items: center; justify-content: center; position: relative;">
-                <span style="font-size: 50px;">🌱</span>
-                <span class="badge badge-gold" style="position: absolute; top: 12px; left: 12px;">⭐ KEBUN UNGGULAN</span>
+              <div style="height: 140px; background: var(--primary-mint); position: relative;">
+                <img src="/assets/Lahan/kelurahan_urban%201.png" alt="Urban Farming Kelurahan Bubakan" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none';">
+                <span class="badge badge-gold" style="position: absolute; top: 12px; left: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.14);">${simIcon('star', 12)}<span>Kebun Unggulan</span></span>
               </div>
               <div style="padding: 16px;">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
                   <div class="card-title">Urban Farming Kelurahan</div>
                   <span class="badge badge-mint">RW 01</span>
                 </div>
                 <div class="card-subtitle" style="margin-top: 4px;">Sentra percontohan ketahanan pangan mandiri sayur dan buah binaan Kelurahan Bubakan.</div>
-                <div class="tactile-btn" style="margin-top: 14px;" onclick="switchScreen('locations')">
-                  <div class="tactile-btn-inner">Jelajahi Kebun Ini →</div>
+                <div class="tactile-btn" style="margin-top: 12px;" onclick="switchScreen('locations')">
+                  <div class="tactile-btn-inner"><span>Jelajahi Kebun Ini</span>${simIcon('arrowRight', 15)}</div>
                 </div>
               </div>
             </div>
 
             <!-- Exploration Modules -->
-            <div style="font-size: 14px; font-weight: 800; color: var(--text-dark); margin-top: 4px;">Jelajahi Program Kebun</div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-              <div class="ui-card" style="cursor: pointer;" onclick="switchScreen('locations')">
-                <div style="width: 44px; height: 44px; background: var(--primary-mint); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px;">🌱</div>
+            <div style="font-size: 14px; font-weight: 800; color: var(--text-dark); margin-top: 2px;">Jelajahi Program Kebun</div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+              <div class="ui-card" style="cursor: pointer;" onclick="setLocationFilter('URBAN_FARMING')">
+                <div style="width: 42px; height: 42px; background: var(--primary-mint); color: var(--primary-forest); border-radius: 12px; display: flex; align-items: center; justify-content: center;">${simIcon('sprout', 20)}</div>
                 <div class="card-title" style="font-size: 14px;">Urban Farming</div>
                 <div class="card-subtitle">Budidaya Pangan</div>
               </div>
-              <div class="ui-card" style="cursor: pointer;" onclick="switchScreen('locations')">
-                <div style="width: 44px; height: 44px; background: var(--accent-gold-container); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px;">🌿</div>
+              <div class="ui-card" style="cursor: pointer;" onclick="setLocationFilter('TAMAN_TOGA')">
+                <div style="width: 42px; height: 42px; background: var(--accent-gold-container); color: var(--accent-gold-dark); border-radius: 12px; display: flex; align-items: center; justify-content: center;">${simIcon('leaf', 20)}</div>
                 <div class="card-title" style="font-size: 14px;">Taman Toga</div>
                 <div class="card-subtitle">Tanaman Obat</div>
               </div>
             </div>
 
-            <!-- "Tahukah Kamu?" Educational Fact Card -->
-            <div class="ui-card" style="background: var(--accent-gold-container); border-color: rgba(255, 183, 3, 0.4); flex-direction: row; align-items: center; gap: 12px; padding: 14px;">
-              <span style="font-size: 28px;">💡</span>
+            <!-- Educational Fact Well -->
+            <div style="background: var(--accent-gold-container); border-radius: 18px; display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 14px;">
+              <div style="width: 38px; height: 38px; border-radius: 12px; background: rgba(255,217,106,0.5); color: var(--accent-gold-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                ${simIcon('bulb', 20)}
+              </div>
               <div>
-                <div style="font-size: 11px; font-weight: 800; color: var(--accent-gold-dark);">TAHUKAH KAMU?</div>
-                <div style="font-size: 12px; font-weight: 600; color: #3D2A00; line-height: 1.4; margin-top: 2px;">
-                  Jahe Merah dan Temulawak di kebun Bubakan dirawat tanpa pestisida kimia untuk menjaga khasiat alami!
+                <div style="font-size: 11.5px; font-weight: 800; color: var(--accent-gold-dark);">Tahukah Kamu</div>
+                <div style="font-size: 12px; font-weight: 500; color: #4A3305; line-height: 1.45; margin-top: 2px;">
+                  Jahe Merah dan Temulawak di kebun Bubakan dirawat tanpa pestisida kimia untuk menjaga khasiat alaminya.
                 </div>
               </div>
             </div>
 
             <!-- Plant Highlights -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px;">
               <div style="font-size: 14px; font-weight: 800; color: var(--text-dark);">Koleksi Tanaman Pilihan</div>
-              <a href="javascript:void(0)" onclick="switchScreen('catalog')" style="font-size: 12px; color: var(--primary-forest); font-weight: 800; text-decoration: none;">Semua (${state.plants.length}) →</a>
+              <button type="button" onclick="switchScreen('catalog')" style="background: none; border: none; font-size: 12px; color: var(--primary-forest); font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;"><span>Semua (${state.plants.length})</span>${simIcon('arrowRight', 13)}</button>
             </div>
 
             ${state.plants.slice(0, 4).map(p => `
               <div class="ui-card" style="cursor: pointer; flex-direction: row; gap: 14px; padding: 14px; align-items: center;" onclick="switchScreen('plant_detail', '${p.id}')">
                 <img src="${p.photo}" alt="${p.nameId}" style="width: 68px; height: 68px; border-radius: 16px; object-fit: cover; flex-shrink: 0;" onerror="this.onerror=null; this.src='/assets/brand/new-logo.png';">
-                <div style="flex: 1;">
-                  <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <div class="card-title" style="font-size: 15px;">${p.nameId}</div>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                    <div class="card-title" style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.nameId}</div>
                     <span class="badge badge-teal">${p.hanzi}</span>
                   </div>
                   <div class="card-subtitle" style="font-style: italic;">${p.nameLatin}</div>
-                  <div style="font-size: 12px; color: var(--primary-forest); font-weight: 800; margin-top: 4px;">Pelajari →</div>
+                  <div style="font-size: 12px; color: var(--primary-forest); font-weight: 800; margin-top: 4px; display: inline-flex; align-items: center; gap: 4px;"><span>Pelajari</span>${simIcon('arrowRight', 13)}</div>
                 </div>
               </div>
             `).join('')}
@@ -665,38 +983,39 @@
 
         case 'catalog':
           topTitle.textContent = 'Katalog Tanaman';
-          topSub.textContent = 'Ensiklopedi Botani Bubakan';
-          topActions.innerHTML = `<button class="icon-btn" onclick="switchScreen('home')">←</button>`;
+          topSub.textContent = 'Ensiklopedia Botani Bubakan';
+          topActions.innerHTML = `<button type="button" class="icon-btn" aria-label="Kembali" onclick="switchScreen('home')">${simIcon('back', 18)}</button>`;
           body.innerHTML = `
-            <div style="position: relative;">
-              <input type="text" placeholder="🔍 Cari caisim, sintrong, durian, kemangi, kitolot..." oninput="filterCatalog(this.value)" style="width: 100%; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--border-grey); background: var(--surface-white); outline: none; font-size: 13px; font-weight: 600; color: var(--text-dark);">
+            <div style="position: relative; display: flex; align-items: center;">
+              <span style="position: absolute; left: 14px; color: var(--text-muted); pointer-events: none;">${simIcon('search', 16)}</span>
+              <input type="text" placeholder="Cari caisim, sintrong, durian, kemangi..." oninput="filterCatalog(this.value)" style="width: 100%; padding: 13px 16px 13px 40px; border-radius: 16px; border: 1px solid var(--border-grey); background: var(--surface-white); outline: none; font-size: 13px; font-weight: 500; color: var(--text-dark);">
             </div>
-            <div style="font-size: 13px; font-weight: 800; color: var(--text-dark); margin-top: 4px;">Daftar Ensiklopedia (${state.plants.length} Tanaman Terverifikasi)</div>
+            <div style="font-size: 13px; font-weight: 800; color: var(--text-dark); margin-top: 2px;">Daftar Ensiklopedia (${state.plants.length} Tanaman)</div>
             <div id="catalogList" style="display: flex; flex-direction: column; gap: 12px;">
               ${state.plants.map(p => `
                 <div class="ui-card" style="cursor: pointer; flex-direction: row; gap: 14px; padding: 14px; align-items: center;" onclick="switchScreen('plant_detail', '${p.id}')">
                   <img src="${p.photo}" alt="${p.nameId}" style="width: 68px; height: 68px; border-radius: 16px; object-fit: cover; flex-shrink: 0;" onerror="this.onerror=null; this.src='/assets/brand/new-logo.png';">
-                  <div style="flex: 1;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                      <div class="card-title" style="font-size: 15px;">${p.nameId}</div>
+                  <div style="flex: 1; min-width: 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                      <div class="card-title" style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.nameId}</div>
                       <span class="badge badge-teal">${p.hanzi}</span>
                     </div>
                     <div class="card-subtitle" style="font-style: italic;">${p.nameLatin}</div>
-                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">${p.desc.substring(0, 50)}...</div>
-                    <div style="font-size: 12px; color: var(--primary-forest); font-weight: 800; margin-top: 4px;">Pelajari Selengkapnya →</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">${p.desc.substring(0, 52)}...</div>
+                    <div style="font-size: 12px; color: var(--primary-forest); font-weight: 800; margin-top: 4px; display: inline-flex; align-items: center; gap: 4px;"><span>Pelajari Selengkapnya</span>${simIcon('arrowRight', 13)}</div>
                   </div>
                 </div>
               `).join('')}
             </div>
 
-            <!-- Side Mascot Companion: Si Benih (Motivasi Menanam) -->
-            <aside class="side-mascot-callout side-mascot-theme-warm side-mascot-size-sm" role="region" aria-label="Motivasi Menanam" style="margin-top: 14px;">
+            <!-- Side Mascot Companion: Si Benih -->
+            <aside class="side-mascot-callout side-mascot-theme-warm side-mascot-size-sm" role="region" aria-label="Motivasi Menanam" style="margin-top: 8px;">
               <div class="side-mascot-avatar">
                 <img src="/assets/mascot/seeds_cheer.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="44" height="43" loading="lazy">
               </div>
               <div class="side-mascot-speech">
-                <div class="side-mascot-speech-title">Semangat Menanam Mandiri!</div>
-                <div class="side-mascot-speech-text">Setiap benih yang ditanam di pekarangan rumah memperkuat ketahanan pangan keluarga Anda!</div>
+                <div class="side-mascot-speech-title">Semangat Menanam Mandiri</div>
+                <div class="side-mascot-speech-text">Setiap benih yang ditanam di pekarangan rumah memperkuat ketahanan pangan keluarga.</div>
               </div>
             </aside>
           `;
@@ -705,63 +1024,63 @@
         case 'plant_detail':
           const curPlant = state.plants.find(x => x.id === currentSelectedPlantId) || state.plants[0];
           topTitle.textContent = 'Detail Tanaman';
-          topSub.textContent = 'Ensiklopedi Botani Bubakan';
-          topActions.innerHTML = `<button class="icon-btn" onclick="switchScreen('catalog')">←</button>`;
+          topSub.textContent = 'Ensiklopedia Botani Bubakan';
+          topActions.innerHTML = `<button type="button" class="icon-btn" aria-label="Kembali ke Katalog" onclick="switchScreen('catalog')">${simIcon('back', 18)}</button>`;
           body.innerHTML = `
-            <div style="height: 190px; border-radius: 0 0 24px 24px; overflow: hidden; margin: -16px -16px 0 -16px; position: relative; background: #e8f5e9;">
+            <div style="height: 190px; border-radius: 0 0 24px 24px; overflow: hidden; margin: -16px -16px 0 -16px; position: relative; background: var(--primary-mint);">
               <img src="${curPlant.photo}" alt="${curPlant.nameId}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='/assets/brand/new-logo.png';">
             </div>
-            <div style="padding-top: 8px;">
+            <div style="padding-top: 6px;">
               <div class="card-title" style="font-size: 22px;">${curPlant.nameId}</div>
               <div class="card-subtitle" style="font-style: italic; font-size: 14px; color: var(--secondary-sage);">${curPlant.nameLatin}</div>
             </div>
 
             <!-- Mandarin Discovery Pod -->
-            <div class="ui-card" style="background: var(--accent-teal-container); border-color: rgba(23, 195, 178, 0.45); flex-direction: row; justify-content: space-between; align-items: center; padding: 16px;">
+            <div style="background: var(--accent-teal-container); border-radius: 20px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 16px;">
               <div>
-                <span class="badge badge-teal" style="font-size: 10px; margin-bottom: 4px;">BELAJAR NAMA MANDARIN</span>
+                <span class="badge badge-teal" style="font-size: 10.5px; margin-bottom: 4px; background: rgba(255,255,255,0.65);">Nama Mandarin</span>
                 <div style="display: flex; align-items: baseline; gap: 8px;">
-                  <span style="font-size: 28px; font-weight: 800; color: #0B4F48;">${curPlant.hanzi}</span>
+                  <span style="font-size: 26px; font-weight: 800; color: #0B4F48;">${curPlant.hanzi}</span>
                   <span style="font-size: 14px; font-weight: 600; color: var(--secondary-sage);">${curPlant.pinyin}</span>
                 </div>
               </div>
               <div style="display: flex; align-items: center; gap: 8px;">
                 <div id="listeningBuba" style="display: none;">${bubaSvg('LISTENING')}</div>
-                <button class="icon-btn" style="background: var(--accent-teal); color: #FFF; width: 48px; height: 48px; font-size: 20px; box-shadow: 0 4px 10px rgba(23, 195, 178, 0.4);" onclick="playAudioDemo('${curPlant.pinyin}', '${curPlant.hanzi}')">
-                  🔊
+                <button type="button" class="icon-btn" aria-label="Putar Audio Mandarin" style="background: var(--accent-teal); color: #FFF; width: 48px; height: 48px; box-shadow: 0 4px 10px rgba(46, 139, 128, 0.35);" onclick="playAudioDemo('${curPlant.pinyin}', '${curPlant.hanzi}')">
+                  ${simIcon('speaker', 20)}
                 </button>
               </div>
             </div>
 
             <!-- Educational Lessons -->
             <div class="ui-card">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 18px;">🌿</span>
-                <div class="card-title" style="font-size: 15px;">Khasiat & Manfaat Sehat</div>
+              <div style="display: flex; align-items: center; gap: 8px; color: var(--primary-forest);">
+                ${simIcon('leaf', 18)}
+                <div class="card-title" style="font-size: 15px;">Khasiat &amp; Manfaat Sehat</div>
               </div>
-              <div style="font-size: 13px; color: var(--text-dark); line-height: 1.5;">
+              <div style="font-size: 13px; color: var(--text-dark); line-height: 1.55;">
                 ${curPlant.desc}
               </div>
             </div>
 
             <div class="ui-card">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 18px;">🌱</span>
+              <div style="display: flex; align-items: center; gap: 8px; color: var(--primary-forest);">
+                ${simIcon('sprout', 18)}
                 <div class="card-title" style="font-size: 15px;">Budidaya di Kebun Bubakan</div>
               </div>
-              <div style="font-size: 13px; color: var(--text-dark); line-height: 1.5;">
-                Dirawat secara organik oleh warga di kebun binaan Kelurahan Bubakan sebagai program apotek hidup mandiri dan ketahanan pangan.
+              <div style="font-size: 13px; color: var(--text-dark); line-height: 1.55;">
+                Dirawat secara organik oleh warga di kebun binaan Kelurahan Bubakan sebagai bagian dari apotek hidup mandiri dan ketahanan pangan.
               </div>
             </div>
 
-            <!-- Side Mascot Companion: Tanaman Mekar (Apresiasi Selesai Pelajaran) -->
-            <aside class="side-mascot-callout side-mascot-theme-teal side-mascot-size-sm" role="region" aria-label="Apresiasi Belajar Botani" style="margin-top: 10px;">
+            <!-- Side Mascot Companion: Tanaman Mekar -->
+            <aside class="side-mascot-callout side-mascot-theme-teal side-mascot-size-sm" role="region" aria-label="Apresiasi Belajar Botani" style="margin-top: 4px;">
               <div class="side-mascot-avatar">
                 <img src="/assets/mascot/goodjob_plant.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="44" height="70" loading="lazy">
               </div>
               <div class="side-mascot-speech">
-                <div class="side-mascot-speech-title">Pelajaran Botani Selesai!</div>
-                <div class="side-mascot-speech-text">Hebat! Anda telah mempelajari nama Mandarin, khasiat sehat, dan panduan budidaya ${curPlant.nameId.toLowerCase()}.</div>
+                <div class="side-mascot-speech-title">Materi Botani Selesai</div>
+                <div class="side-mascot-speech-text">Anda telah mempelajari nama Mandarin, khasiat sehat, dan budidaya ${curPlant.nameId.toLowerCase()}.</div>
               </div>
             </aside>
           `;
@@ -770,63 +1089,66 @@
         case 'locations':
           topTitle.textContent = 'Lokasi & Peta Kebun';
           topSub.textContent = 'Persebaran Kebun di Bubakan';
-          topActions.innerHTML = `<button class="icon-btn" onclick="switchScreen('home')">←</button>`;
+          topActions.innerHTML = `<button type="button" class="icon-btn" aria-label="Kembali" onclick="switchScreen('home')">${simIcon('back', 18)}</button>`;
+          const visibleLocations = currentLocationFilter === 'ALL'
+            ? state.locations
+            : state.locations.filter(l => l.type === currentLocationFilter);
           body.innerHTML = `
             <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;">
-              <span class="badge badge-mint" style="cursor: pointer; padding: 8px 14px;">Semua Kebun</span>
-              <span class="badge badge-gold" style="cursor: pointer; padding: 8px 14px;">🌿 Taman Toga</span>
-              <span class="badge badge-mint" style="cursor: pointer; padding: 8px 14px;">🌱 Urban Farming</span>
+              <button type="button" onclick="setLocationFilter('ALL')" class="badge ${currentLocationFilter === 'ALL' ? 'badge-mint' : ''}" style="cursor: pointer; padding: 8px 14px; min-height: 36px; border: 1px solid var(--border-grey); background: ${currentLocationFilter === 'ALL' ? 'var(--primary-forest)' : 'var(--surface-white)'}; color: ${currentLocationFilter === 'ALL' ? '#FFFFFF' : 'var(--text-dark)'};">Semua Kebun</button>
+              <button type="button" onclick="setLocationFilter('TAMAN_TOGA')" class="badge" style="cursor: pointer; padding: 8px 14px; min-height: 36px; border: 1px solid var(--border-grey); background: ${currentLocationFilter === 'TAMAN_TOGA' ? 'var(--accent-gold-dark)' : 'var(--surface-white)'}; color: ${currentLocationFilter === 'TAMAN_TOGA' ? '#FFFFFF' : 'var(--text-dark)'};">${simIcon('leaf', 13)}<span>Taman Toga</span></button>
+              <button type="button" onclick="setLocationFilter('URBAN_FARMING')" class="badge" style="cursor: pointer; padding: 8px 14px; min-height: 36px; border: 1px solid var(--border-grey); background: ${currentLocationFilter === 'URBAN_FARMING' ? 'var(--primary-forest)' : 'var(--surface-white)'}; color: ${currentLocationFilter === 'URBAN_FARMING' ? '#FFFFFF' : 'var(--text-dark)'};">${simIcon('sprout', 13)}<span>Urban Farming</span></button>
             </div>
-            ${state.locations.map(loc => `
+            ${visibleLocations.map(loc => `
               <div class="ui-card">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
                   <div style="display: flex; gap: 6px; align-items: center;">
-                    <span class="badge ${loc.type === 'URBAN_FARMING' ? 'badge-mint' : 'badge-gold'}">${loc.type === 'URBAN_FARMING' ? '🌱 Urban Farming' : '🌿 Taman Toga'}</span>
+                    <span class="badge ${loc.type === 'URBAN_FARMING' ? 'badge-mint' : 'badge-gold'}">${loc.type === 'URBAN_FARMING' ? simIcon('sprout', 12) + '<span>Urban Farming</span>' : simIcon('leaf', 12) + '<span>Taman Toga</span>'}</span>
                     <span class="badge badge-mint">RW ${loc.rw}</span>
                   </div>
-                  ${loc.plantCount > 0 ? `<span class="badge badge-teal" style="font-size: 11px;">🌱 ${loc.plantCount} Tanaman</span>` : ''}
+                  ${loc.plantCount > 0 ? `<span class="badge badge-teal" style="font-size: 11px;">${simIcon('sprout', 12)}<span>${loc.plantCount} Tanaman</span></span>` : ''}
                 </div>
                 ${loc.photos && loc.photos.length > 0 ? `
-                  <div style="margin: 10px 0; border-radius: 12px; overflow: hidden; height: 160px; background: #e8f5e9; position: relative;">
+                  <div style="margin: 8px 0; border-radius: 12px; overflow: hidden; height: 160px; background: var(--primary-mint); position: relative;">
                     <img src="${encodeURI(loc.photos[0])}" alt="${loc.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='/mascot.png';">
-                    <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.65); color: white; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">📷 ${loc.photos.length} Foto Lahan</span>
+                    <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(30,51,27,0.78); color: white; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;">${simIcon('camera', 12)}<span>${loc.photos.length} Foto</span></span>
                   </div>
                   ${loc.photos.length > 1 ? `
-                    <div style="display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 2px;">
+                    <div style="display: flex; gap: 6px; margin-bottom: 6px; overflow-x: auto; padding-bottom: 2px;">
                       ${loc.photos.map((p, idx) => `
-                        <img src="${encodeURI(p)}" alt="Foto ${idx+1}" style="width: 64px; height: 44px; border-radius: 8px; object-fit: cover; border: 1.5px solid var(--border-grey); cursor: pointer;" onclick="alert('Melihat foto ${idx+1}: ${loc.name}')" onerror="this.onerror=null; this.src='/mascot.png';">
+                        <img src="${encodeURI(p)}" alt="Foto ${idx+1}" style="width: 64px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-grey); cursor: pointer;" onclick="showSimToast('Menampilkan foto ${idx+1} dari ${loc.name}')" onerror="this.onerror=null; this.src='/mascot.png';">
                       `).join('')}
                     </div>
                   ` : ''}
                 ` : ''}
                 <div class="card-title">${loc.name}</div>
                 <div class="card-subtitle" style="font-size: 12px; color: var(--text-dark); margin-top: 2px;">${loc.desc}</div>
-                <div class="card-subtitle" style="margin-top: 6px;">📍 ${loc.address}</div>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">🌐 Koordinat: ${loc.latitude.toFixed(6)}, ${loc.longitude.toFixed(6)}</div>
+                <div class="card-subtitle" style="margin-top: 4px; display: flex; align-items: flex-start; gap: 5px;">${simIcon('pin', 13)}<span>${loc.address}</span></div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums;">${simIcon('compass', 13)}<span>Koordinat: ${loc.latitude.toFixed(6)}, ${loc.longitude.toFixed(6)}</span></div>
                 ${loc.plantList && loc.plantList.length > 0 ? `
-                  <div style="margin-top: 10px; padding: 10px; background: rgba(63, 115, 55, 0.05); border-radius: 12px; border: 1px dashed rgba(63, 115, 55, 0.25);">
-                    <div style="font-size: 11px; font-weight: 800; color: var(--primary-forest); margin-bottom: 6px; display: flex; justify-content: space-between;">
-                      <span>🌿 Koleksi Tanaman (${loc.plantList.length}):</span>
+                  <div style="margin-top: 8px; padding: 10px 12px; background: var(--bg-warm); border-radius: 12px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: var(--primary-forest); margin-bottom: 6px; display: flex; align-items: center; gap: 5px;">
+                      ${simIcon('leaf', 13)}<span>Koleksi Tanaman (${loc.plantList.length}):</span>
                     </div>
                     <div style="display: flex; flex-wrap: wrap; gap: 5px;">
-                      ${loc.plantList.map(p => `<span style="font-size: 10.5px; background: #FFFFFF; color: var(--text-dark); padding: 3px 8px; border-radius: 6px; font-weight: 600; border: 1px solid rgba(63, 115, 55, 0.15);">${p}</span>`).join('')}
+                      ${loc.plantList.map(p => `<span style="font-size: 10.5px; background: #FFFFFF; color: var(--text-dark); padding: 3px 8px; border-radius: 6px; font-weight: 600; border: 1px solid var(--border-grey);">${p}</span>`).join('')}
                     </div>
                   </div>
                 ` : ''}
-                <div class="tactile-btn" style="margin-top: 10px;" onclick="alert('Membuka rute Google Maps untuk ${loc.name} (${loc.latitude}, ${loc.longitude})...')">
-                  <div class="tactile-btn-inner">📍 Petunjuk Arah ke Kebun Ini</div>
+                <div class="tactile-btn" style="margin-top: 8px;" onclick="showSimToast('Membuka rute Google Maps untuk ${loc.name.replace(/'/g, "\\'")}')">
+                  <div class="tactile-btn-inner">${simIcon('pin', 15)}<span>Petunjuk Arah ke Kebun Ini</span></div>
                 </div>
               </div>
             `).join('')}
 
-            <!-- Side Mascot Companion: Robo-Hijau (Etika & Pelestarian Alam) -->
-            <aside class="side-mascot-callout side-mascot-theme-mint side-mascot-size-sm" role="region" aria-label="Etika Jelajah Kebun" style="margin-top: 14px;">
+            <!-- Side Mascot Companion: Robo-Hijau -->
+            <aside class="side-mascot-callout side-mascot-theme-mint side-mascot-size-sm" role="region" aria-label="Etika Jelajah Kebun" style="margin-top: 8px;">
               <div class="side-mascot-avatar">
                 <img src="/assets/mascot/green_robo_hug.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="44" height="43" loading="lazy">
               </div>
               <div class="side-mascot-speech">
                 <div class="side-mascot-speech-title">Rawat Kebun Bersama</div>
-                <div class="side-mascot-speech-text">Mari jaga kebersihan dan keasrian tanaman toga saat berkunjung ke kebun binaan warga.</div>
+                <div class="side-mascot-speech-text">Jaga kebersihan dan keasrian tanaman toga saat berkunjung ke kebun binaan warga.</div>
               </div>
             </aside>
           `;
@@ -835,35 +1157,37 @@
         case 'login':
           topTitle.textContent = 'Masuk Petugas & Admin';
           topSub.textContent = 'Portal Kredensial Terverifikasi';
-          topActions.innerHTML = `<button class="icon-btn" onclick="switchScreen('home')">←</button>`;
+          topActions.innerHTML = `<button type="button" class="icon-btn" aria-label="Kembali" onclick="switchScreen('home')">${simIcon('back', 18)}</button>`;
           body.innerHTML = `
             <div style="text-align: center; padding: 10px 0;">
-              <div style="font-size: 36px;">🔒</div>
-              <h3 style="font-size: 17px; color: var(--primary-forest); margin-top: 4px;">PORTAL KELURAHAN</h3>
-              <p style="font-size: 11.5px; color: var(--text-muted);">Masuk menggunakan kredensial resmi terverifikasi</p>
+              <div style="width: 56px; height: 56px; border-radius: 18px; background: var(--primary-mint); color: var(--primary-forest); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                ${simIcon('lock', 26)}
+              </div>
+              <h3 style="font-size: 17px; color: var(--primary-forest);">Portal Kelurahan Bubakan</h3>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Masuk menggunakan kredensial petugas terverifikasi</p>
             </div>
 
             <!-- Admin Login Card -->
-            <div class="ui-card" style="border: 1.5px solid rgba(255,183,3,0.55); background: var(--accent-gold-container);">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <span class="badge badge-gold" style="font-size: 10px;">AKUN ADMINISTRATOR</span>
-                <span style="font-size: 11px; color: #5A3E00; font-weight: 800;">Hak Akses Penuh</span>
+            <div class="ui-card" style="background: var(--accent-gold-container); border-color: rgba(217,155,38,0.4);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span class="badge badge-gold" style="font-size: 10.5px; background: rgba(255,255,255,0.6);">Akun Administrator</span>
+                <span style="font-size: 11px; color: var(--accent-gold-dark); font-weight: 800;">Hak Akses Penuh</span>
               </div>
-              <div style="font-size: 11.5px; font-weight: 700; color: #2E1C00;">Username / Email:</div>
-              <div style="font-size: 13.5px; font-weight: 800; color: #143625; margin-bottom: 6px;">admin@bubakan.id</div>
-              <div style="font-size: 11.5px; font-weight: 700; color: #2E1C00;">Password:</div>
-              <div style="font-size: 13.5px; font-weight: 800; color: #143625; margin-bottom: 12px;">AdminBubakan2026</div>
-              <div class="tactile-btn" onclick="switchScreen('admin_dash')" style="background: #FFB703;">
-                <div class="tactile-btn-inner" style="color: #2E1C00; font-weight: 800;">Masuk Sebagai Admin →</div>
+              <div style="font-size: 11.5px; font-weight: 700; color: var(--accent-gold-dark);">Email:</div>
+              <div style="font-size: 13.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px;">admin@bubakan.id</div>
+              <div style="font-size: 11.5px; font-weight: 700; color: var(--accent-gold-dark);">Role Pengelola:</div>
+              <div style="font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px;">Kelola seluruh lahan dan katalog tanaman</div>
+              <div class="tactile-btn tactile-btn-sunny" onclick="switchScreen('admin_dash')">
+                <div class="tactile-btn-inner"><span>Masuk Sebagai Admin</span>${simIcon('arrowRight', 15)}</div>
               </div>
             </div>
 
             <!-- Petugas Lapangan Option -->
-            <div class="ui-card" style="margin-top: 8px;">
-              <span class="badge badge-mint" style="font-size: 10px; margin-bottom: 8px;">PETUGAS LAPANGAN (PIC)</span>
-              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">petugas@bubakan.semarangkota.go.id</div>
+            <div class="ui-card" style="margin-top: 6px;">
+              <span class="badge badge-mint" style="font-size: 10.5px; margin-bottom: 6px; max-width: fit-content;">Petugas Lapangan (PIC)</span>
+              <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px;">petugas@bubakan.semarangkota.go.id</div>
               <div class="tactile-btn" onclick="switchScreen('pic_dash')">
-                <div class="tactile-btn-inner">Masuk Sebagai PIC Kebun →</div>
+                <div class="tactile-btn-inner"><span>Masuk Sebagai PIC Kebun</span>${simIcon('arrowRight', 15)}</div>
               </div>
             </div>
           `;
@@ -872,18 +1196,18 @@
         case 'pic_dash':
           topTitle.textContent = 'Dashboard PIC';
           topSub.textContent = 'Petugas Lapangan RW 03';
-          topActions.innerHTML = `<button class="icon-btn" onclick="switchScreen('home')">🚪</button>`;
+          topActions.innerHTML = `<button type="button" class="icon-btn" title="Keluar" aria-label="Keluar" onclick="switchScreen('home')">${simIcon('logout', 18)}</button>`;
           body.innerHTML = `
-            <div class="ui-card" style="background: var(--primary-mint); border-color: rgba(30,123,77,0.3);">
-              <div class="card-title">Selamat Bertugas, PIC Kebun</div>
-              <div class="card-subtitle">Kelola inventaris tanaman dan verifikasi titik koordinat kebun binaan Anda.</div>
+            <div style="background: var(--primary-mint); border-radius: 20px; padding: 16px;">
+              <div class="card-title" style="color: var(--primary-forest-dark);">Selamat Bertugas, PIC Kebun</div>
+              <div class="card-subtitle" style="margin-top: 4px; color: var(--text-dark);">Kelola daftar tanaman dan verifikasi titik koordinat kebun binaan Anda.</div>
             </div>
-            <div style="font-size: 14px; font-weight: 800; color: var(--text-dark); margin-top: 4px;">Kebun Binaan Anda</div>
+            <div style="font-size: 14px; font-weight: 800; color: var(--text-dark); margin-top: 2px;">Kebun Binaan Anda</div>
             <div class="ui-card">
               <div class="card-title">Taman Toga RW 03</div>
-              <div class="card-subtitle">📍 RW 03 RT 02 • 24 Tanaman Terdata</div>
+              <div class="card-subtitle" style="display: flex; align-items: center; gap: 5px;">${simIcon('pin', 13)}<span>RW 03 RT 02 — 24 Tanaman Terdata</span></div>
               <div class="tactile-btn" onclick="switchScreen('plant_detail')">
-                <div class="tactile-btn-inner">Kelola Tanaman →</div>
+                <div class="tactile-btn-inner"><span>Kelola Tanaman</span>${simIcon('arrowRight', 15)}</div>
               </div>
             </div>
           `;
@@ -892,32 +1216,32 @@
         case 'admin_dash':
           topTitle.textContent = 'Dashboard Admin';
           topSub.textContent = 'Pemerintah Kelurahan Bubakan';
-          topActions.innerHTML = `<button class="icon-btn" onclick="switchScreen('home')">🚪</button>`;
+          topActions.innerHTML = `<button type="button" class="icon-btn" title="Keluar" aria-label="Keluar" onclick="switchScreen('home')">${simIcon('logout', 18)}</button>`;
           body.innerHTML = `
             <!-- Admin Header Overview -->
-            <div class="ui-card" style="background: var(--accent-gold-container); border-color: rgba(255,183,3,0.4);">
+            <div style="background: var(--accent-gold-container); border-radius: 20px; padding: 16px;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div class="card-title">Pusat Kendali Kelurahan</div>
-                <span class="badge badge-gold" style="font-size: 10px;">ADMIN</span>
+                <div class="card-title" style="color: var(--text-dark);">Pusat Kendali Kelurahan</div>
+                <span class="badge badge-gold" style="font-size: 10.5px; background: rgba(255,255,255,0.65);">Admin</span>
               </div>
-              <div class="card-subtitle" style="margin-top: 4px;">Akun: <strong>admin@bubakan.id</strong> (Hak akses penuh kelola lahan & tanaman)</div>
+              <div class="card-subtitle" style="margin-top: 4px; color: #4A3305;">Akun: <strong>admin@bubakan.id</strong> (Hak akses penuh kelola lahan &amp; tanaman)</div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
               <div class="ui-card" style="padding: 12px; text-align: center;">
-                <div style="font-size: 20px; font-weight: 800; color: var(--primary-forest);">${state.locations.length}</div>
+                <div style="font-size: 20px; font-weight: 800; color: var(--primary-forest); font-variant-numeric: tabular-nums;">${state.locations.length}</div>
                 <div style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Total Lahan</div>
               </div>
               <div class="ui-card" style="padding: 12px; text-align: center;">
-                <div style="font-size: 20px; font-weight: 800; color: var(--primary-forest);">${state.plants.length}</div>
+                <div style="font-size: 20px; font-weight: 800; color: var(--primary-forest); font-variant-numeric: tabular-nums;">${state.plants.length}</div>
                 <div style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Master Tanaman</div>
               </div>
             </div>
 
-            <!-- ================= KELOLA LAHAN SECTION ================= -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-              <div style="font-size: 14px; font-weight: 800; color: var(--text-dark);">🌱 Kelola Lahan (${state.locations.length})</div>
-              <button onclick="alert('Form tambah lahan baru siap digunakan.')" style="background: var(--primary-forest); color: white; border: none; border-radius: 12px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;">+ Tambah Lahan</button>
+            <!-- KELOLA LAHAN SECTION -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+              <div style="font-size: 14px; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 6px;">${simIcon('sprout', 15)}<span>Kelola Lahan (${state.locations.length})</span></div>
+              <button type="button" onclick="showSimToast('Form tambah lahan tersedia pada aplikasi Android.')" style="background: var(--primary-forest); color: white; border: none; border-radius: 12px; padding: 7px 12px; min-height: 34px; font-size: 11.5px; font-weight: 700; cursor: pointer;">+ Tambah Lahan</button>
             </div>
 
             ${state.locations.map(loc => `
@@ -927,24 +1251,23 @@
                     <div class="card-title" style="font-size: 14px;">${loc.name}</div>
                     <div style="display: flex; gap: 6px; align-items: center; margin-top: 4px; flex-wrap: wrap;">
                       <span class="badge ${loc.type === 'URBAN_FARMING' ? 'badge-mint' : 'badge-gold'}" style="font-size: 10px;">
-                        ${loc.type === 'URBAN_FARMING' ? '🌱 Urban Farming' : '🌿 Taman Toga'}
+                        ${loc.type === 'URBAN_FARMING' ? 'Urban Farming' : 'Taman Toga'}
                       </span>
                       <span class="badge badge-mint" style="font-size: 10px;">RW ${loc.rw}</span>
                       ${loc.plantCount > 0 ? `<span class="badge badge-teal" style="font-size: 10px;">${loc.plantCount} Tanaman</span>` : ''}
                     </div>
                   </div>
-                  <!-- Direct Delete Button with Confirmation Popup -->
-                  <button type="button" onclick="triggerDeleteLocation('${loc.id}', '${loc.name.replace(/'/g, "\\'")}')" style="background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;">
-                    🗑️ Hapus
+                  <button type="button" onclick="triggerDeleteLocation('${loc.id}', '${loc.name.replace(/'/g, "\\'")}')" style="background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; border-radius: 10px; padding: 7px 10px; min-height: 36px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;">
+                    ${simIcon('trash', 13)}<span>Hapus</span>
                   </button>
                 </div>
               </div>
             `).join('')}
 
-            <!-- ================= KELOLA TANAMAN SECTION ================= -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
-              <div style="font-size: 14px; font-weight: 800; color: var(--text-dark);">🌿 Kelola Tanaman (${state.plants.length})</div>
-              <button onclick="alert('Form tambah tanaman baru siap digunakan.')" style="background: var(--primary-forest); color: white; border: none; border-radius: 12px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;">+ Tambah Tanaman</button>
+            <!-- KELOLA TANAMAN SECTION -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+              <div style="font-size: 14px; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 6px;">${simIcon('leaf', 15)}<span>Kelola Tanaman (${state.plants.length})</span></div>
+              <button type="button" onclick="showSimToast('Form tambah tanaman tersedia pada aplikasi Android.')" style="background: var(--primary-forest); color: white; border: none; border-radius: 12px; padding: 7px 12px; min-height: 34px; font-size: 11.5px; font-weight: 700; cursor: pointer;">+ Tambah Tanaman</button>
             </div>
 
             ${state.plants.map(p => `
@@ -957,21 +1280,20 @@
                   </div>
                   <div class="card-subtitle" style="font-size: 11px; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.nameLatin}</div>
                 </div>
-                <!-- Direct Delete Button with Confirmation Popup -->
-                <button type="button" onclick="triggerDeletePlant('${p.id}', '${p.nameId.replace(/'/g, "\\'")}')" style="background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;">
-                  🗑️ Hapus
+                <button type="button" onclick="triggerDeletePlant('${p.id}', '${p.nameId.replace(/'/g, "\\'")}')" style="background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; border-radius: 10px; padding: 7px 10px; min-height: 36px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;">
+                  ${simIcon('trash', 13)}<span>Hapus</span>
                 </button>
               </div>
             `).join('')}
 
-            <!-- Side Mascot Companion: Robo-Hijau (Validasi Berhasil) -->
-            <aside class="side-mascot-callout side-mascot-theme-mint side-mascot-size-sm" role="region" aria-label="Validasi Berhasil" style="margin-top: 14px;">
+            <!-- Side Mascot Companion: Robo-Hijau -->
+            <aside class="side-mascot-callout side-mascot-theme-mint side-mascot-size-sm" role="region" aria-label="Validasi Berhasil" style="margin-top: 8px;">
               <div class="side-mascot-avatar">
                 <img src="/assets/mascot/green_robo_goodjob.webp" alt="" aria-hidden="true" class="side-mascot-img side-mascot-breathe" width="44" height="53" loading="lazy">
               </div>
               <div class="side-mascot-speech">
-                <div class="side-mascot-speech-title">Validasi Spasial 100%</div>
-                <div class="side-mascot-speech-text">Semua koordinat kebun dan spesimen tanaman terdata secara presisi di Kelurahan Bubakan.</div>
+                <div class="side-mascot-speech-title">Validasi Spasial Lengkap</div>
+                <div class="side-mascot-speech-text">Semua koordinat kebun dan spesimen tanaman terdata di Kelurahan Bubakan.</div>
               </div>
             </aside>
           `;
@@ -987,30 +1309,39 @@
           listeningBuba.style.display = 'none';
         }, 1800);
       }
-      alert('Memutar pelafalan audio Mandarin: ' + (pinyin || 'hóng jiāng') + ' (' + (hanzi || '红姜') + ') 🔊\nSi Buba menyimak dengan seksama!');
+      showSimToast('Memutar pelafalan Mandarin: ' + (pinyin || 'hóng jiāng') + ' (' + (hanzi || '红姜') + ').');
     }
 
     function filterCatalog(val) {
       const q = (val || '').toLowerCase().trim();
       const container = document.getElementById('catalogList');
       if (!container) return;
-      const filtered = state.plants.filter(p => 
-        p.nameId.toLowerCase().includes(q) || 
-        p.nameLatin.toLowerCase().includes(q) || 
-        p.hanzi.includes(q) || 
+      const filtered = state.plants.filter(p =>
+        p.nameId.toLowerCase().includes(q) ||
+        p.nameLatin.toLowerCase().includes(q) ||
+        p.hanzi.includes(q) ||
         p.pinyin.toLowerCase().includes(q)
       );
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="ui-card" style="text-align: center; padding: 24px 16px;">
+            <div style="font-size: 14px; font-weight: 800; color: var(--text-dark);">Tanaman tidak ditemukan</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Coba kata kunci lain seperti jahe, kunyit, atau bayam.</div>
+          </div>
+        `;
+        return;
+      }
       container.innerHTML = filtered.map(p => `
         <div class="ui-card" style="cursor: pointer; flex-direction: row; gap: 14px; padding: 14px; align-items: center;" onclick="switchScreen('plant_detail', '${p.id}')">
           <img src="${p.photo}" alt="${p.nameId}" style="width: 68px; height: 68px; border-radius: 16px; object-fit: cover; flex-shrink: 0;" onerror="this.onerror=null; this.src='/assets/brand/new-logo.png';">
-          <div style="flex: 1;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <div class="card-title" style="font-size: 15px;">${p.nameId}</div>
+          <div style="flex: 1; min-width: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+              <div class="card-title" style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.nameId}</div>
               <span class="badge badge-teal">${p.hanzi}</span>
             </div>
             <div class="card-subtitle" style="font-style: italic;">${p.nameLatin}</div>
-            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">${p.desc.substring(0, 50)}...</div>
-            <div style="font-size: 12px; color: var(--primary-forest); font-weight: 800; margin-top: 4px;">Pelajari Selengkapnya →</div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">${p.desc.substring(0, 52)}...</div>
+            <div style="font-size: 12px; color: var(--primary-forest); font-weight: 800; margin-top: 4px; display: inline-flex; align-items: center; gap: 4px;"><span>Pelajari Selengkapnya</span>${simIcon('arrowRight', 13)}</div>
           </div>
         </div>
       `).join('');
@@ -1044,24 +1375,24 @@
 
     function triggerDeleteLocation(id, name) {
       openConfirmModal(
-        'Hapus Lahan?',
-        'Apakah Anda yakin ingin menghapus lahan "' + name + '"? Tindakan ini akan menghapus data lahan beserta tanaman di dalamnya secara langsung.',
+        'Hapus Lahan',
+        'Yakin ingin menghapus lahan "' + name + '" dari pratinjau ini?',
         () => {
           state.locations = state.locations.filter(l => l.id !== id);
           switchScreen('admin_dash');
-          alert('Lahan "' + name + '" berhasil dihapus!');
+          showSimToast('Lahan "' + name + '" dihapus dari pratinjau.');
         }
       );
     }
 
     function triggerDeletePlant(id, name) {
       openConfirmModal(
-        'Hapus Tanaman?',
-        'Apakah Anda yakin ingin menghapus tanaman "' + name + '"? Data tanaman akan dihapus secara langsung dari master data dan kebun.',
+        'Hapus Tanaman',
+        'Yakin ingin menghapus tanaman "' + name + '" dari pratinjau ini?',
         () => {
           state.plants = state.plants.filter(p => p.id !== id);
           switchScreen('admin_dash');
-          alert('Tanaman "' + name + '" berhasil dihapus!');
+          showSimToast('Tanaman "' + name + '" dihapus dari pratinjau.');
         }
       );
     }

@@ -3,7 +3,15 @@ package id.bubakangreen.app.ui.components
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.Spa
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,6 +22,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.CachePolicy
 import coil.request.ImageRequest
@@ -77,12 +86,21 @@ fun LocationImage(
                 modifier = modifier.background(if (isUrbanFarming) PrimaryContainerMint else AccentSunnyContainer),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = if (isUrbanFarming) "🌱 Urban Farming" else "🌿 Taman Toga",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isUrbanFarming) PrimarySeedlingGreen else OnAccentGoldDark
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = if (isUrbanFarming) Icons.Default.Eco else Icons.Default.Spa,
+                        contentDescription = null,
+                        tint = if (isUrbanFarming) PrimarySeedlingGreen else OnAccentGoldDark,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = if (isUrbanFarming) "Urban Farming" else "Taman Toga",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isUrbanFarming) PrimarySeedlingGreen else OnAccentGoldDark
+                    )
+                }
             }
         }
     }
