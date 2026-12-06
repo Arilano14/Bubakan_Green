@@ -78,7 +78,7 @@ fun QrCodeDisplayDialog(
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = SurfaceCard,
-            tonalElevation = 6.dp,
+            tonalElevation = 2.dp,
             modifier = modifier
                 .fillMaxWidth(0.92f)
                 .padding(vertical = 24.dp)
@@ -166,7 +166,7 @@ fun QrCodeDisplayDialog(
                         .size(220.dp)
                         .clip(RoundedCornerShape(20.dp))
                         .background(androidx.compose.ui.graphics.Color.White)
-                        .border(2.dp, BorderCard, RoundedCornerShape(20.dp))
+                        .border(1.dp, BorderCard, RoundedCornerShape(20.dp))
                         .padding(12.dp),
                     contentAlignment = Alignment.Center
                 ) {

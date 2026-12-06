@@ -92,15 +92,15 @@ fun Mascot(
     }
 
     val desc = contentDescription ?: when (type) {
-        MascotType.DEFAULT -> "Maskot Bubakan Green"
-        MascotType.GREETING -> "Maskot Bubakan Green Menyapa"
-        MascotType.HERO_FLOWER -> "Maskot Bunga Bubakan Green"
-        MascotType.LEARNING -> "Maskot Bubakan Green Belajar Tanaman"
-        MascotType.HAPPY -> "Maskot Bubakan Green Merayakan Pembelajaran"
-        MascotType.THINKING -> "Maskot Bubakan Green Berpikir"
-        MascotType.WARNING -> "Maskot Bubakan Green Khawatir"
-        MascotType.POINTING -> "Maskot Bubakan Green Menunjuk Petunjuk"
-        MascotType.CTA_PROCESS -> "Maskot Bubakan Green Panduan Proses"
+        MascotType.DEFAULT -> "Semi, Maskot Bubakan Green"
+        MascotType.GREETING -> "Semi, Maskot Bubakan Green Menyapa"
+        MascotType.HERO_FLOWER -> "Semi bersama Bunga Bubakan Green"
+        MascotType.LEARNING -> "Semi Meneliti Tanaman"
+        MascotType.HAPPY -> "Semi Merayakan Pembelajaran"
+        MascotType.THINKING -> "Semi Merawat Tunas"
+        MascotType.WARNING -> "Semi Mengabarkan Kendala"
+        MascotType.POINTING -> "Semi Menunjuk Petunjuk"
+        MascotType.CTA_PROCESS -> "Semi Menyiram Tanaman"
         MascotType.SIDE_SEEDS_GUIDE -> "Maskot Benih Botani"
         MascotType.SIDE_SEEDS_CHEER -> "Maskot Benih Semangat"
         MascotType.SIDE_GOODJOB_PLANT -> "Maskot Tanaman Mekar Sukses"
@@ -114,10 +114,10 @@ fun Mascot(
     val animModifier = if (animateIdle) {
         val infiniteTransition = rememberInfiniteTransition(label = "mascot_idle")
         val animRotation by infiniteTransition.animateFloat(
-            initialValue = -2f,
-            targetValue = 2f,
+            initialValue = -1.8f,
+            targetValue = 1.8f,
             animationSpec = infiniteRepeatable(
-                animation = tween(2100, easing = FastOutSlowInEasing),
+                animation = tween(2900, easing = FastOutSlowInEasing),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "mascot_rotation"
@@ -126,16 +126,16 @@ fun Mascot(
             initialValue = 0f,
             targetValue = -4f,
             animationSpec = infiniteRepeatable(
-                animation = tween(2100, easing = FastOutSlowInEasing),
+                animation = tween(2400, easing = FastOutSlowInEasing),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "mascot_translationY"
         )
         val animScale by infiniteTransition.animateFloat(
             initialValue = 1.00f,
-            targetValue = 1.015f,
+            targetValue = 1.018f,
             animationSpec = infiniteRepeatable(
-                animation = tween(2100, easing = FastOutSlowInEasing),
+                animation = tween(2600, easing = FastOutSlowInEasing),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "mascot_scale"

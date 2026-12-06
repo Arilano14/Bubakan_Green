@@ -78,7 +78,7 @@ fun AboutScreen(
             Card(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = Surface),
-                border = BorderStroke(1.5.dp, BorderDivider),
+                border = BorderStroke(1.dp, BorderDivider),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -88,7 +88,8 @@ fun AboutScreen(
                 ) {
                     Mascot(
                         type = MascotType.DEFAULT,
-                        size = 120.dp
+                        size = 128.dp,
+                        animateIdle = true
                     )
 
                     Spacer(modifier = Modifier.height(14.dp))
@@ -127,7 +128,7 @@ fun AboutScreen(
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = Surface),
-                border = BorderStroke(1.5.dp, BorderDivider),
+                border = BorderStroke(1.dp, BorderDivider),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -154,7 +155,7 @@ fun AboutScreen(
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = Surface),
-                border = BorderStroke(1.5.dp, BorderDivider),
+                border = BorderStroke(1.dp, BorderDivider),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -181,8 +182,9 @@ fun AboutScreen(
                         }
 
                         Mascot(
-                            type = MascotType.SIDE_SEEDS_CHEER,
-                            size = 100.dp,
+                            type = MascotType.POINTING,
+                            size = 108.dp,
+                            animateIdle = true,
                             modifier = Modifier.padding(start = 8.dp)
                         )
                     }
@@ -217,7 +219,7 @@ fun AboutScreen(
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = Surface),
-                border = BorderStroke(1.5.dp, BorderDivider),
+                border = BorderStroke(1.dp, BorderDivider),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -244,7 +246,7 @@ fun AboutScreen(
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = PrimaryGreenLight),
-                border = BorderStroke(1.5.dp, PrimaryGreen.copy(alpha = 0.3f)),
+                border = BorderStroke(1.dp, PrimaryGreen.copy(alpha = 0.3f)),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {

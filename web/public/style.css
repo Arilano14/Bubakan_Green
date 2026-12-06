@@ -498,8 +498,8 @@ button:disabled,
 }
 
 .treasure-close-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-pill);
   background: var(--surface-well);
   color: var(--text-secondary);
@@ -819,11 +819,18 @@ button:disabled,
 }
 
 .hero-mascot-companion {
-  width: 54px;
+  width: 58px;
   height: auto;
   flex-shrink: 0;
   filter: drop-shadow(0 6px 12px rgba(30, 51, 27, 0.14));
   animation: mascotFloat 4.8s ease-in-out infinite;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-companion:hover .hero-mascot-companion {
+    transform: translateY(-4px) rotate(-4deg) scale(1.06);
+  }
 }
 
 @keyframes mascotFloat {
@@ -888,7 +895,7 @@ button:disabled,
   position: absolute;
   margin: 0;
   background: transparent;
-  filter: var(--hardware-shadow);
+  filter: var(--shadow-hardware);
   transition: transform 380ms var(--ease-out), opacity 300ms var(--ease-out), filter 260ms ease;
   cursor: pointer;
 }
@@ -968,8 +975,8 @@ button:disabled,
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
-  min-height: 38px;
+  padding: 9px 16px;
+  min-height: 42px;
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
   font-size: 13px;
@@ -1011,7 +1018,7 @@ button:disabled,
   box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 20px;
   overflow: hidden;
   transition: transform var(--dur-short) var(--ease-out),
@@ -1036,7 +1043,8 @@ button:disabled,
 .bento-card-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -1098,8 +1106,8 @@ button:disabled,
   gap: 6px;
   background: var(--surface-well);
   border: 1px solid var(--border-soft);
-  padding: 7px 13px;
-  min-height: 36px;
+  padding: 7px 14px;
+  min-height: 40px;
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 600;
@@ -1129,13 +1137,22 @@ button:disabled,
   background: var(--color-warm-yellow-light);
   padding: 16px 18px;
   border-radius: var(--radius-md);
+  margin-top: auto;
 }
 
 .bento-mascot-img {
-  width: 68px;
+  width: 66px;
   height: auto;
   flex-shrink: 0;
+  filter: drop-shadow(0 5px 10px rgba(30, 51, 27, 0.12));
   animation: mascotFloat 5s ease-in-out infinite;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card:hover .bento-mascot-img {
+    transform: translateY(-4px) rotate(4deg) scale(1.05);
+  }
 }
 
 .bento-mascot-text {
@@ -1147,26 +1164,27 @@ button:disabled,
 
 .benefit-pill-row {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .benefit-pill-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  gap: 6px;
+  padding: 7px 12px;
   border-radius: var(--radius-pill);
   background: var(--surface-well);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-forest-dark);
+  white-space: nowrap;
 }
 
-/* Bento Card Bespoke Botanical Scenes (Borderless soft wells) */
+/* Bento Card Bespoke Botanical Scenes (Borderless full-bleed wells) */
 .bento-card-offline {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
   gap: 24px;
 }
@@ -1174,19 +1192,19 @@ button:disabled,
 .bento-offline-copy {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-  height: 100%;
+  justify-content: center;
+  gap: 18px;
 }
 
 .bento-scene-stage {
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  padding: 12px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
 .bento-scene-map {
@@ -1195,7 +1213,7 @@ button:disabled,
 
 .bento-scene-offline {
   background: linear-gradient(150deg, var(--color-warm-yellow-light) 0%, var(--color-leaf-light) 100%);
-  padding: 14px;
+  justify-self: center;
 }
 
 .bento-scene-svg {
@@ -1322,6 +1340,10 @@ button:disabled,
 }
 
 /* Reusable Side Mascot Callout */
+.bento-card > .side-mascot-callout {
+  margin-top: auto;
+}
+
 .side-mascot-callout {
   display: flex;
   align-items: center;
@@ -1411,9 +1433,9 @@ button:disabled,
 }
 
 .showcase-device {
-  width: 196px;
+  width: clamp(168px, 18vw, 200px);
   margin: 0;
-  filter: drop-shadow(0 16px 26px rgba(30, 51, 27, 0.2));
+  filter: var(--shadow-hardware);
   transition: transform 320ms var(--ease-out);
 }
 
@@ -1655,6 +1677,13 @@ button:disabled,
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
+@media (max-width: 1180px) {
+  .hero-grid { gap: 36px; }
+  .shot-center { width: 226px; }
+  .shot-left { width: 184px; transform: translate3d(-102px, 24px, 0) rotate(-5deg) scale(0.95); }
+  .shot-right { width: 184px; transform: translate3d(102px, 24px, 0) rotate(5deg) scale(0.95); }
+}
+
 @media (max-width: 1024px) {
   .hero-grid,
   .download-box,
@@ -1670,17 +1699,22 @@ button:disabled,
     align-items: center;
   }
   .hero-cta-group { justify-content: center; }
-  .hero-companion { text-align: left; }
-  .bento-span-7, .bento-span-5 { grid-column: span 12; }
-  .showcase-grid {
-    grid-template-columns: 1fr;
-    max-width: 440px;
+  .hero-companion {
+    text-align: left;
     margin-left: auto;
     margin-right: auto;
   }
+  .bento-span-7, .bento-span-5 { grid-column: span 12; }
+  .showcase-grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .showcase-device { width: 196px; }
 }
 
-@media (max-width: 840px) {
+@media (max-width: 880px) {
   .nav-menu { display: none; }
   .nav-toggle { display: inline-flex; }
   .mobile-drawer { display: block; }
@@ -1689,14 +1723,26 @@ button:disabled,
 @media (max-width: 768px) {
   .section-padding { padding: 56px 0; }
   .hero-section { padding: 34px 0 56px; }
-  .device-stage-backdrop { height: 430px; }
-  .device-stage-arch { width: 280px; height: 350px; }
-  .shot-center { width: 214px; }
-  .shot-left { width: 170px; transform: translate3d(-90px, 20px, 0) rotate(-4deg) scale(0.92); animation: none; }
-  .shot-right { width: 170px; transform: translate3d(90px, 20px, 0) rotate(4deg) scale(0.92); animation: none; }
-  .bento-card-offline { grid-template-columns: 1fr; }
+  .device-stage-backdrop { height: 420px; }
+  .device-stage-arch { width: 274px; height: 344px; }
+  .shot-center { width: 208px; }
+  .shot-left { width: 164px; transform: translate3d(-84px, 22px, 0) rotate(-4deg) scale(0.92); animation: none; }
+  .shot-right { width: 164px; transform: translate3d(84px, 22px, 0) rotate(4deg) scale(0.92); animation: none; }
+  .bento-card-offline { grid-template-columns: 1fr; gap: 20px; }
+  .bento-scene-offline { max-width: 360px; }
+  .plant-chip { min-height: 44px; padding: 8px 14px; }
+  .screen-tab-btn { min-height: 44px; }
   .download-box { padding: 30px 22px; }
   .treasure-box { padding: 24px 18px; }
+}
+
+@media (max-width: 600px) {
+  .site-footer { padding: 48px 0 28px; }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1704,13 +1750,19 @@ button:disabled,
   .site-nav { height: 64px; }
   .mobile-drawer { top: 64px; }
   .nav-container, .container-narrow { padding-left: 16px; padding-right: 16px; }
-  .nav-btn-download { padding: 8px 14px; font-size: 12.5px; }
+  .nav-btn-download { padding: 8px 14px; min-height: 44px; font-size: 12.5px; }
+  .hero-mascot-companion { width: 52px; }
   .hero-cta-group { width: 100%; }
   .hero-cta-group .btn { width: 100%; }
-  .shot-left, .shot-right { opacity: 0.48; }
-  .shot-center { width: 204px; animation: none; }
+  .device-stage-backdrop { height: 392px; }
+  .device-stage-arch { width: 248px; height: 316px; }
+  .shot-left { width: 146px; opacity: 0.72; transform: translate3d(-68px, 22px, 0) rotate(-4deg) scale(0.92); }
+  .shot-right { width: 146px; opacity: 0.72; transform: translate3d(68px, 22px, 0) rotate(4deg) scale(0.92); }
+  .shot-center { width: 190px; animation: none; }
   .bento-card { padding: 22px 18px; }
   .screen-tab-btn { padding: 8px 12px; font-size: 12px; }
+  .download-box { padding: 24px 16px; }
+  .sideload-steps-wrapper { padding: 22px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

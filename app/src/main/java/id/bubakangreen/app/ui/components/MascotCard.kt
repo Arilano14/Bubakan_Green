@@ -68,13 +68,13 @@ fun MascotCard(
     borderColor: Color = BorderCard,
     action: (@Composable () -> Unit)? = null
 ) {
-    // Subtle Compose motion in graphicsLayer (no layout shifts, 60fps)
+    // Subtle Compose motion in graphicsLayer (multi-phase timing avoids mechanical lockstep)
     val infiniteTransition = rememberInfiniteTransition(label = "mascot_card_anim")
     val rotation by infiniteTransition.animateFloat(
-        initialValue = -3f,
-        targetValue = 3f,
+        initialValue = -2.5f,
+        targetValue = 2.5f,
         animationSpec = infiniteRepeatable(
-            animation = tween(2000, easing = FastOutSlowInEasing),
+            animation = tween(2600, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
         label = "mascot_card_rot"
@@ -83,7 +83,7 @@ fun MascotCard(
         initialValue = 0f,
         targetValue = -5f,
         animationSpec = infiniteRepeatable(
-            animation = tween(2000, easing = FastOutSlowInEasing),
+            animation = tween(2200, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
         label = "mascot_card_float"
@@ -92,7 +92,7 @@ fun MascotCard(
         initialValue = 1.00f,
         targetValue = 1.02f,
         animationSpec = infiniteRepeatable(
-            animation = tween(2000, easing = FastOutSlowInEasing),
+            animation = tween(2800, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
         label = "mascot_card_scale"
@@ -113,7 +113,7 @@ fun MascotCard(
             ) {
                 Surface(
                     shape = RoundedCornerShape(22.dp),
-                    border = BorderStroke(1.5.dp, borderColor),
+                    border = BorderStroke(1.dp, borderColor),
                     color = containerColor,
                     tonalElevation = 2.dp,
                     modifier = Modifier
@@ -186,7 +186,7 @@ fun MascotCard(
 
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    border = BorderStroke(1.5.dp, borderColor),
+                    border = BorderStroke(1.dp, borderColor),
                     color = containerColor,
                     modifier = Modifier.weight(1f)
                 ) {
@@ -224,7 +224,7 @@ fun MascotCard(
             ) {
                 Surface(
                     shape = RoundedCornerShape(20.dp),
-                    border = BorderStroke(1.5.dp, borderColor),
+                    border = BorderStroke(1.dp, borderColor),
                     color = containerColor,
                     modifier = Modifier.weight(1f)
                 ) {

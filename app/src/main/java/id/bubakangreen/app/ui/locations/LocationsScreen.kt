@@ -426,8 +426,8 @@ private fun MapVisualContainer(
                 Card(
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = SurfaceCardWhite),
-                    border = BorderStroke(1.5.dp, OutlineOrganic),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+                    border = BorderStroke(1.dp, OutlineOrganic),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -506,14 +506,14 @@ private fun MapVisualContainer(
                                 icon = Icons.Default.LocationOn,
                                 onClick = { onOpenExternalMap(selectedLocation) },
                                 style = TactileButtonStyle.SECONDARY,
-                                height = 42.dp,
+                                height = 48.dp,
                                 modifier = Modifier.weight(1f)
                             )
                             TactileButton(
                                 text = "Lihat Kebun",
                                 onClick = { onOpenDetail(selectedLocation) },
                                 style = TactileButtonStyle.PRIMARY,
-                                height = 42.dp,
+                                height = 48.dp,
                                 modifier = Modifier.weight(1.2f)
                             )
                         }

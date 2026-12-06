@@ -322,7 +322,7 @@ fun PlantDetailScreen(
                                     if (!isLessonCompleted) {
                                         Mascot(
                                             type = MascotType.LEARNING,
-                                            size = 100.dp,
+                                            size = 108.dp,
                                             baseRotation = -2f,
                                             animateIdle = true
                                         )
@@ -767,7 +767,8 @@ private fun QuizInteractiveView(
                     Card(
                         shape = RoundedCornerShape(20.dp),
                         colors = CardDefaults.cardColors(containerColor = Color.White),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                        border = BorderStroke(1.dp, BorderDivider),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
@@ -1007,7 +1008,8 @@ private fun QuizResultCard(
     Card(
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        border = BorderStroke(1.dp, BorderDivider),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(

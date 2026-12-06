@@ -36,7 +36,7 @@ fun CategoryFilterChip(
                 style = MaterialTheme.typography.labelLarge
             )
         },
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(14.dp),
         colors = FilterChipDefaults.filterChipColors(
             selectedContainerColor = PrimaryContainerMint,
             selectedLabelColor = OnPrimaryContainerDark,
@@ -45,8 +45,9 @@ fun CategoryFilterChip(
         ),
         border = BorderStroke(
             width = 1.dp,
-            color = if (selected) PrimaryContainerMint else OutlineGrey
+            color = if (selected) OnPrimaryContainerDark.copy(alpha = 0.28f) else OutlineGrey
         ),
+        elevation = null,
         modifier = modifier.heightIn(min = 48.dp)
     )
 }

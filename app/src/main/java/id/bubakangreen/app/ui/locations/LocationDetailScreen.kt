@@ -354,7 +354,7 @@ fun LocationDetailScreen(
                             Card(
                                 shape = RoundedCornerShape(20.dp),
                                 colors = CardDefaults.cardColors(containerColor = SurfaceCardWhite),
-                                border = BorderStroke(1.5.dp, OutlineOrganic),
+                                border = BorderStroke(1.dp, OutlineOrganic),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(modifier = Modifier.padding(16.dp)) {

@@ -317,11 +317,22 @@ private fun WelcomeHero(
     onScanQr: () -> Unit,
     onInfoClick: () -> Unit
 ) {
-    // Green gradient header band
+    // Botanical green gradient header stage with soft rounded base
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(PrimaryGreen)
+            .clip(
+                RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+            )
+            .background(
+                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                    colors = listOf(
+                        ForestGreen,
+                        PrimaryGreen,
+                        Color(0xFF4B8440)
+                    )
+                )
+            )
     ) {
         Column(
             modifier = Modifier
@@ -401,18 +412,34 @@ private fun WelcomeHero(
 
                 Spacer(modifier = Modifier.width(8.dp))
 
-                // Mascot: Large flower mascot placed without overlapping content, with 1/4 protruding to the right
+                // Mascot: Expressive Semi hugging sunny marigold flower over a soft botanical halo
                 Box(
-                    modifier = Modifier.width(130.dp),
-                    contentAlignment = Alignment.CenterStart
+                    modifier = Modifier.width(152.dp),
+                    contentAlignment = Alignment.Center
                 ) {
+                    Box(
+                        modifier = Modifier
+                            .size(136.dp)
+                            .align(Alignment.BottomCenter)
+                            .offset(x = 6.dp, y = (-12).dp)
+                            .background(
+                                brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                                    colors = listOf(
+                                        Color.White.copy(alpha = 0.16f),
+                                        Color.White.copy(alpha = 0.04f),
+                                        Color.Transparent
+                                    )
+                                ),
+                                shape = androidx.compose.foundation.shape.CircleShape
+                            )
+                    )
                     Mascot(
                         type = MascotType.HERO_FLOWER,
-                        width = 184.dp,
-                        height = 230.dp,
-                        baseRotation = 1f,
+                        width = 162.dp,
+                        height = 218.dp,
+                        baseRotation = 0f,
                         animateIdle = true,
-                        modifier = Modifier.offset(x = 32.dp)
+                        modifier = Modifier.offset(x = 6.dp)
                     )
                 }
             }
@@ -527,8 +554,10 @@ private fun DailyTipSection(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(PrimaryGreenLight.copy(alpha = 0.5f))
-            .padding(horizontal = 20.dp, vertical = 24.dp)
+            .padding(horizontal = 20.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(PrimaryGreenLight.copy(alpha = 0.55f))
+            .padding(horizontal = 20.dp, vertical = 22.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -561,9 +590,10 @@ private fun DailyTipSection(
                 contentAlignment = Alignment.Center
             ) {
                 Mascot(
-                    type = MascotType.SIDE_SEEDS_GUIDE,
-                    size = 96.dp,
-                    baseRotation = 3f
+                    type = MascotType.CTA_PROCESS,
+                    size = 108.dp,
+                    baseRotation = 0f,
+                    animateIdle = true
                 )
             }
         }
@@ -586,8 +616,8 @@ private fun GardenRecapSection(
     Card(
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceCardWhite),
-        border = BorderStroke(1.5.dp, OutlineOrganic),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = BorderStroke(1.dp, OutlineOrganic),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
@@ -712,8 +742,8 @@ private fun HomeMiniMapSection(
     Card(
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceCardWhite),
-        border = BorderStroke(1.5.dp, OutlineOrganic),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = BorderStroke(1.dp, OutlineOrganic),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -854,7 +884,6 @@ private fun HomeMiniMapSection(
                     .fillMaxWidth()
                     .height(240.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .border(BorderStroke(1.dp, OutlineOrganic), RoundedCornerShape(16.dp))
             ) {
                 BubakanMapView(
                     locations = locations,
