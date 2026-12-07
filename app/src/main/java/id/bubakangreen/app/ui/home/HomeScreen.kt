@@ -435,8 +435,8 @@ private fun WelcomeHero(
                     )
                     Mascot(
                         type = MascotType.HERO_FLOWER,
-                        width = 162.dp,
-                        height = 218.dp,
+                        width = 172.dp,
+                        height = 204.dp,
                         baseRotation = 0f,
                         animateIdle = true,
                         modifier = Modifier.offset(x = 6.dp)

@@ -43,7 +43,7 @@
             </ul>
           </nav>
 
-          <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1"
+          <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=x3oqa0a9&dl=1"
             class="nav-btn-download" id="nav-btn-download" rel="noopener noreferrer" data-apk-download="true">
             <span class="svg-icon svg-icon-sm" aria-hidden="true">
               <svg viewBox="0 0 24 24">
@@ -244,7 +244,7 @@
               </p>
 
               <div class="hero-cta-group hero-animate-3">
-                <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1"
+                <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=x3oqa0a9&dl=1"
                   class="btn btn-primary" id="hero-btn-download" rel="noopener noreferrer" data-apk-download="true">
                   <span class="svg-icon svg-icon-md" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
@@ -266,11 +266,13 @@
                 </a>
               </div>
 
-              <div class="hero-companion hero-animate-4">
-                <img src="/assets/mascot/mascot-greeting.webp" alt="" class="hero-mascot-companion" aria-hidden="true"
-                  width="58" height="80">
-                <div class="hero-companion-text">
-                  <strong>Panduan resmi Kelurahan Bubakan.</strong> Tersedia untuk Android maupun akses peramban.
+              <div class="hero-companion hero-animate-4" id="hero-companion-card" aria-live="polite">
+                <img src="/assets/mascot/mascot-greeting.webp" alt="" id="hero-companion-mascot"
+                  class="hero-mascot-companion" aria-hidden="true" width="48" height="77">
+                <div class="hero-companion-text" id="hero-companion-text">
+                  <strong id="hero-companion-title">Layar Beranda Interaktif.</strong>
+                  <span id="hero-companion-desc">Menampilkan rekapitulasi kebun aktif, pintasan kamera QR, dan kuis
+                    tanaman harian.</span>
                 </div>
               </div>
             </div>
@@ -292,7 +294,7 @@
 
                   <figure class="mockup-shot shot-right" data-slot="catalog" title="Lihat pratinjau Katalog Tanaman">
                     <img src="/assets/mockups/mockup-catalog.webp" alt="Tampilan Katalog Tanaman Bubakan Green"
-                      width="400" height="831" loading="eager">
+                      width="393" height="831" loading="eager">
                   </figure>
                 </div>
               </div>
@@ -521,7 +523,7 @@
 
               <div class="bento-mascot-visual">
                 <img src="/assets/mascot/mascot-learning.webp" alt="" aria-hidden="true" class="bento-mascot-img"
-                  width="66" height="87" loading="lazy">
+                  width="56" height="97" loading="lazy">
                 <div class="bento-mascot-text">
                   Praktis bagi pengunjung dan pelajar saat belajar di lahan.
                 </div>
@@ -690,7 +692,7 @@
               <div class="showcase-device-stage">
                 <figure class="showcase-device">
                   <img src="/assets/mockups/mockup-catalog.webp" alt="Layar Katalog Tanaman dan Audio Mandarin"
-                    width="400" height="831" loading="lazy">
+                    width="393" height="831" loading="lazy">
                 </figure>
               </div>
               <h3>Katalog dan Audio Mandarin</h3>
@@ -725,7 +727,7 @@
 
               <div class="download-action-area">
                 <div>
-                  <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1"
+                  <a href="https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=x3oqa0a9&dl=1"
                     class="btn btn-primary" id="btn-download-apk" rel="noopener noreferrer" data-apk-download="true">
                     <span class="svg-icon svg-icon-md" aria-hidden="true">
                       <svg viewBox="0 0 24 24">
@@ -740,7 +742,6 @@
 
                 <div class="download-meta-chips">
                   <span class="meta-chip">Versi Rilis 1.0.0</span>
-                  <span class="meta-chip chip-warm">Belum tersedia di Play Store</span>
                 </div>
 
                 <aside class="side-mascot-callout side-mascot-theme-warm side-mascot-size-sm" role="region"
@@ -1229,13 +1230,79 @@
         revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      // Interactive Framed 3-Phone Stage (Desktop + Mobile Switcher)
+      // Interactive Framed 3-Phone Stage (8s Auto-Cycle + Synchronized Feature Copy)
       var switcherButtons = document.querySelectorAll('.screen-tab-btn');
       var deviceFrames = document.querySelectorAll('.mockup-shot');
+      var heroStageEl = document.querySelector('.hero-stage');
+      var heroCompanionCard = document.getElementById('hero-companion-card');
+      var heroCompanionMascot = document.getElementById('hero-companion-mascot');
+      var heroCompanionText = document.getElementById('hero-companion-text');
+      var heroCompanionTitle = document.getElementById('hero-companion-title');
+      var heroCompanionDesc = document.getElementById('hero-companion-desc');
       var screenSlots = ['home', 'location', 'catalog'];
+      var currentScreenIndex = 0;
+      var AUTO_CYCLE_MS = 8000;
+      var autoCycleTimer = null;
+      var heroFadeTimer = null;
+      var heroCyclePaused = false;
+      var reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
-      function focusDeviceScreen(targetScreen) {
-        if (screenSlots.indexOf(targetScreen) === -1) return;
+      var HERO_FEATURE_COPY = {
+        home: {
+          title: 'Layar Beranda Interaktif.',
+          desc: 'Menampilkan rekapitulasi kebun aktif, pintasan kamera QR, dan kuis tanaman harian.',
+          mascot: '/assets/mascot/mascot-greeting.webp',
+          width: 48,
+          height: 77
+        },
+        location: {
+          title: 'Peta Sebaran dan Daftar Kebun.',
+          desc: 'Saring lokasi Urban Farming dan Taman Toga per RW lengkap dengan rute navigasi peta.',
+          mascot: '/assets/mascot/mascot-pointing.webp',
+          width: 52,
+          height: 77
+        },
+        catalog: {
+          title: 'Katalog Tanaman dan Audio.',
+          desc: 'Memuat foto spesimen, khasiat budidaya, serta audio pelafalan nama bahasa Mandarin.',
+          mascot: '/assets/mascot/mascot-learning.webp',
+          width: 45,
+          height: 77
+        }
+      };
+
+      function syncCompanionCopy(targetScreen, immediate) {
+        var meta = HERO_FEATURE_COPY[targetScreen];
+        if (!meta || !heroCompanionTitle || !heroCompanionDesc) return;
+
+        var applyMeta = function () {
+          heroCompanionTitle.textContent = meta.title + ' ';
+          heroCompanionDesc.textContent = meta.desc;
+          if (heroCompanionMascot && heroCompanionMascot.getAttribute('src') !== meta.mascot) {
+            heroCompanionMascot.setAttribute('src', meta.mascot);
+            heroCompanionMascot.setAttribute('width', String(meta.width));
+            heroCompanionMascot.setAttribute('height', String(meta.height));
+          }
+          if (heroCompanionText) {
+            heroCompanionText.classList.remove('is-swapping');
+          }
+        };
+
+        if (immediate || !heroCompanionText || (reducedMotionQuery && reducedMotionQuery.matches)) {
+          applyMeta();
+          return;
+        }
+
+        if (heroFadeTimer) clearTimeout(heroFadeTimer);
+        heroCompanionText.classList.add('is-swapping');
+        heroFadeTimer = setTimeout(applyMeta, 170);
+      }
+
+      function focusDeviceScreen(targetScreen, options) {
+        var idx = screenSlots.indexOf(targetScreen);
+        if (idx === -1) return;
+        currentScreenIndex = idx;
+        var immediate = options && options.immediate;
 
         switcherButtons.forEach(function (b) {
           var active = b.getAttribute('data-screen') === targetScreen;
@@ -1257,19 +1324,63 @@
             frame.classList.add('shot-right');
           }
         });
+
+        syncCompanionCopy(targetScreen, immediate);
+      }
+
+      function scheduleAutoCycle() {
+        if (autoCycleTimer) clearTimeout(autoCycleTimer);
+        if (heroCyclePaused || document.hidden || (reducedMotionQuery && reducedMotionQuery.matches)) return;
+        autoCycleTimer = setTimeout(function () {
+          var nextIdx = (currentScreenIndex + 1) % screenSlots.length;
+          focusDeviceScreen(screenSlots[nextIdx]);
+          scheduleAutoCycle();
+        }, AUTO_CYCLE_MS);
       }
 
       switcherButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           focusDeviceScreen(btn.getAttribute('data-screen'));
+          scheduleAutoCycle();
         });
       });
 
       deviceFrames.forEach(function (frame) {
         frame.addEventListener('click', function () {
           focusDeviceScreen(frame.getAttribute('data-slot'));
+          scheduleAutoCycle();
         });
       });
+
+      if (heroStageEl) {
+        heroStageEl.addEventListener('mouseenter', function () {
+          heroCyclePaused = true;
+          if (autoCycleTimer) clearTimeout(autoCycleTimer);
+        });
+        heroStageEl.addEventListener('mouseleave', function () {
+          heroCyclePaused = false;
+          scheduleAutoCycle();
+        });
+        heroStageEl.addEventListener('focusin', function () {
+          heroCyclePaused = true;
+          if (autoCycleTimer) clearTimeout(autoCycleTimer);
+        });
+        heroStageEl.addEventListener('focusout', function () {
+          heroCyclePaused = false;
+          scheduleAutoCycle();
+        });
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          if (autoCycleTimer) clearTimeout(autoCycleTimer);
+        } else {
+          scheduleAutoCycle();
+        }
+      });
+
+      focusDeviceScreen('home', { immediate: true });
+      scheduleAutoCycle();
 
       // Plant Image Resolver mirroring Android App
       function resolvePlantDrawable(raw) {

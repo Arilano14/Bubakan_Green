@@ -326,7 +326,7 @@ button:disabled,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
 .nav-brand {
@@ -335,7 +335,9 @@ button:disabled,
   gap: 11px;
   text-decoration: none;
   white-space: nowrap;
+  flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
 }
 
 .nav-logo {
@@ -360,6 +362,9 @@ button:disabled,
   color: var(--color-forest-dark);
   letter-spacing: -0.02em;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nav-actions-wrapper {
@@ -878,20 +883,23 @@ button:disabled,
 
 .hero-companion {
   margin-top: 28px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   background-color: var(--surface-well);
-  padding: 12px 18px;
+  border: 1px solid rgba(91, 155, 74, 0.14);
+  padding: 14px 18px;
   border-radius: var(--radius-md);
+  width: 100%;
   max-width: 48ch;
+  min-height: 92px;
 }
 
 .hero-mascot-companion {
-  width: 58px;
-  height: auto;
+  width: 56px;
+  height: 76px;
+  object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 6px 12px rgba(30, 51, 27, 0.14));
   animation: mascotFloat 4.8s ease-in-out infinite;
   transition: transform var(--dur-short) var(--ease-out);
 }
@@ -919,6 +927,12 @@ button:disabled,
   line-height: 1.55;
   color: var(--text-secondary);
   font-weight: 500;
+  transition: opacity 170ms var(--ease-out), transform 170ms var(--ease-out);
+}
+
+.hero-companion-text.is-swapping {
+  opacity: 0;
+  transform: translateY(4px);
 }
 
 .hero-companion-text strong {
@@ -1258,10 +1272,9 @@ button:disabled,
 }
 
 .bento-mascot-img {
-  width: 66px;
+  width: 56px;
   height: auto;
   flex-shrink: 0;
-  filter: drop-shadow(0 5px 10px rgba(30, 51, 27, 0.12));
   animation: mascotFloat 5s ease-in-out infinite;
   transition: transform var(--dur-short) var(--ease-out);
 }
@@ -1601,7 +1614,6 @@ button:disabled,
   display: block;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgba(30, 51, 27, 0.12));
 }
 
 .side-mascot-breathe {
@@ -2039,6 +2051,14 @@ button:disabled,
 }
 
 @media (max-width: 880px) {
+  .nav-container {
+    gap: 12px;
+  }
+
+  .nav-actions-wrapper {
+    gap: 10px;
+  }
+
   .nav-menu {
     display: none;
   }
@@ -2144,10 +2164,38 @@ button:disabled,
     padding-right: 16px;
   }
 
+  .nav-container {
+    gap: 10px;
+  }
+
+  .nav-brand {
+    gap: 8px;
+  }
+
+  .nav-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav-title {
+    font-size: clamp(14.5px, 4.1vw, 17px);
+  }
+
+  .nav-actions-wrapper {
+    gap: 8px;
+  }
+
   .nav-btn-download {
-    padding: 8px 14px;
+    padding: 8px 12px;
     min-height: 44px;
     font-size: 12.5px;
+    gap: 6px;
+  }
+
+  .hero-companion {
+    min-height: 116px;
+    padding: 12px 14px 15px;
+    gap: 12px;
   }
 
   .hero-mascot-companion {
@@ -2192,6 +2240,16 @@ button:disabled,
     padding: 22px 18px;
   }
 
+  .bento-mascot-visual,
+  .side-mascot-callout {
+    padding: 14px 14px;
+    gap: 12px;
+  }
+
+  .screen-switcher-tabs {
+    max-width: 100%;
+  }
+
   .screen-tab-btn {
     padding: 8px 12px;
     font-size: 12px;
@@ -2203,6 +2261,58 @@ button:disabled,
 
   .sideload-steps-wrapper {
     padding: 22px 18px;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .nav-container,
+  .container-narrow {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .nav-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-title {
+    font-size: 13.5px;
+  }
+
+  .nav-actions-wrapper {
+    gap: 6px;
+  }
+
+  .nav-btn-download {
+    padding: 8px 10px;
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .nav-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .screen-tab-btn {
+    padding: 8px 9px;
+    font-size: 11.5px;
+  }
+
+  .shot-left {
+    width: 132px;
+    transform: translate3d(-54px, 22px, 0) rotate(-4deg) scale(0.92);
+  }
+
+  .shot-right {
+    width: 132px;
+    transform: translate3d(54px, 22px, 0) rotate(4deg) scale(0.92);
+  }
+
+  .shot-center {
+    width: 174px;
   }
 }
 

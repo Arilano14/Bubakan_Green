@@ -5,16 +5,16 @@
  * Used across the website to ensure consistent, immediate downloads without
  * Dropbox intermediate preview pages.
  */
-(function(window) {
+(function (window) {
   'use strict';
 
   var BUBAKAN_APK_CONFIG = {
     appName: 'Bubakan Green',
     fileName: 'Bubakan-Green.apk',
-    directDownloadUrl: 'https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=1',
-    originalShareUrl: 'https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=48c5cbaq&dl=0',
-    fileSizeBytes: 36588219,
-    fileSizeLabel: '~36.6 MB',
+    directDownloadUrl: 'https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=x3oqa0a9&dl=1',
+    originalShareUrl: 'https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=x3oqa0a9&dl=0',
+    fileSizeBytes: 34344563,
+    fileSizeLabel: '~34.3 MB',
     versionLabel: 'v1.0.0 (Release Build)',
 
     /**
@@ -22,7 +22,7 @@
      * Removes the cross-origin 'download' attribute (which modern browsers ignore)
      * and ensures reliable direct download behavior on desktop & mobile Android browsers.
      */
-    syncButtons: function() {
+    syncButtons: function () {
       var targets = [
         '#nav-btn-download',
         '#hero-btn-download',
