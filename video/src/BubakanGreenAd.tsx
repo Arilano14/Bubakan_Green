@@ -1,109 +1,52 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
-import { TransitionSeries, linearTiming } from "@remotion/transitions";
-import { AD_TIMELINE } from "./design/tokens";
-import {
-  CircularIrisPresentation,
-  WhipSlidePresentation,
-} from "./components/KineticTransitions";
-import { Ad01SemiIntro } from "./adScenes/Ad01SemiIntro";
-import { Ad02KineticHook } from "./adScenes/Ad02KineticHook";
-import { Ad03QrLiveScan } from "./adScenes/Ad03QrLiveScan";
-import { Ad04GardensFan } from "./adScenes/Ad04GardensFan";
-import { Ad05MandarinWave } from "./adScenes/Ad05MandarinWave";
-import { Ad06QuizCelebration } from "./adScenes/Ad06QuizCelebration";
-import { Ad07AdminEase } from "./adScenes/Ad07AdminEase";
-import { Ad08WebOffline } from "./adScenes/Ad08WebOffline";
-import { Ad09GrandFinale } from "./adScenes/Ad09GrandFinale";
+import { AbsoluteFill, Sequence } from "remotion";
+import { C, sec } from "./live/theme";
+import { Scene01IntroMorph } from "./live/Scene01IntroMorph";
+import { Scene02HomeAndQr } from "./live/Scene02HomeAndQr";
+import { Scene03PlantDetail } from "./live/Scene03PlantDetail";
+import { Scene04LiveMapRoutes } from "./live/Scene04LiveMapRoutes";
+import { Scene05SearchAndQuiz } from "./live/Scene05SearchAndQuiz";
+import { Scene06Cards3D } from "./live/Scene06Cards3D";
+import { Scene07FinaleCTA } from "./live/Scene07FinaleCTA";
 
 /**
- * 60-Second (3600 frames @ 60fps) Duolingo x Apple Kinetic Commercial App Ad.
- * - ZERO background music — strictly tactile scene-synced Foley & UI Sound Effects.
- * - ZERO PPT chrome, ZERO chapter numbers, ZERO developer jargon.
+ * 60.0-Second (3600 frames @ 60fps) Live-Animated Bubakan Green Commercial App Ad.
+ * - ZERO static PNG slide decks — Rebuilt Live UI + Vector Rigged SemiRig + Real Bubakan GeoJSON 3D Map.
+ * - ZERO background music & ZERO Mandarin voice audio — rich varied SFX matched 1:1 to every physical action.
+ *
+ * Continuous Match-Cut Timeline (exact 60.00s = 3600f):
+ *  Babak 1 (0:00 – 0:07 · 420f): Semi Interrupts Text & App Icon Morph
+ *  Babak 2 (0:07 – 0:16 · 540f): Live Beranda + Macro QR Scan Viewfinder
+ *  Babak 3 (0:16 – 0:26 · 600f): Shared-Element Morph Detail Cabai + Live Scroll
+ *  Babak 4 (0:26 – 0:36 · 600f): Live Tab Switch -> 3D Map 6 Gardens + GPS Route Draw
+ *  Babak 5 (0:36 – 0:46 · 600f): Live Search Typing "Jahe" -> 3D Flip Quiz -> Score 100
+ *  Babak 6 (0:46 – 0:53 · 420f): 3D Floating Cards (Print QR Label + Offline Scroll)
+ *  Babak 7 (0:53 – 1:00 · 420f): Rapid 3-Word Flash -> Scannable QR Grand Finale
  */
 export const BubakanGreenAd: React.FC = () => {
-  const tr = AD_TIMELINE.transitionFrames;
-  const f = AD_TIMELINE.frames;
-
   return (
-    <AbsoluteFill style={{ backgroundColor: "#4CA63A" }}>
-      <TransitionSeries>
-        <TransitionSeries.Sequence name="01 Semi Logo Intro" durationInFrames={f.s1Intro}>
-          <Ad01SemiIntro />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={{ component: WhipSlidePresentation, props: { direction: "left" } }}
-          timing={linearTiming({ durationInFrames: tr })}
-        />
-
-        <TransitionSeries.Sequence name="02 Kinetic Hook & Home Tap" durationInFrames={f.s2Hook}>
-          <Ad02KineticHook />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={{ component: CircularIrisPresentation, props: { cx: "44%", cy: "38%" } }}
-          timing={linearTiming({ durationInFrames: tr })}
-        />
-
-        <TransitionSeries.Sequence name="03 Live QR Scan Morph" durationInFrames={f.s3QrScan}>
-          <Ad03QrLiveScan />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={{ component: WhipSlidePresentation, props: { direction: "up" } }}
-          timing={linearTiming({ durationInFrames: tr })}
-        />
-
-        <TransitionSeries.Sequence name="04 6 Kebun Fan & GPS" durationInFrames={f.s4Gardens}>
-          <Ad04GardensFan />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={{ component: WhipSlidePresentation, props: { direction: "left" } }}
-          timing={linearTiming({ durationInFrames: tr })}
-        />
-
-        <TransitionSeries.Sequence name="05 Mandarin Audio Wave" durationInFrames={f.s5Mandarin}>
-          <Ad05MandarinWave />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={{ component: CircularIrisPresentation, props: { cx: "50%", cy: "50%" } }}
-          timing={linearTiming({ durationInFrames: tr })}
-        />
-
-        <TransitionSeries.Sequence name="06 Duolingo Quiz & 100" durationInFrames={f.s6Quiz}>
-          <Ad06QuizCelebration />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={{ component: WhipSlidePresentation, props: { direction: "left" } }}
-          timing={linearTiming({ durationInFrames: tr })}
-        />
-
-        <TransitionSeries.Sequence name="07 Admin Semudah Ini" durationInFrames={f.s7Admin}>
-          <Ad07AdminEase />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={{ component: WhipSlidePresentation, props: { direction: "up" } }}
-          timing={linearTiming({ durationInFrames: tr })}
-        />
-
-        <TransitionSeries.Sequence name="08 Web & Siap Offline" durationInFrames={f.s8WebOffline}>
-          <Ad08WebOffline />
-        </TransitionSeries.Sequence>
-
-        <TransitionSeries.Transition
-          presentation={{ component: WhipSlidePresentation, props: { direction: "left" } }}
-          timing={linearTiming({ durationInFrames: tr })}
-        />
-
-        <TransitionSeries.Sequence name="09 Grand Finale CTA" durationInFrames={f.s9Finale}>
-          <Ad09GrandFinale />
-        </TransitionSeries.Sequence>
-      </TransitionSeries>
+    <AbsoluteFill style={{ backgroundColor: C.brand }}>
+      <Sequence name="01 Intro & Icon Morph" from={sec(0)} durationInFrames={sec(7)}>
+        <Scene01IntroMorph />
+      </Sequence>
+      <Sequence name="02 Live Beranda & QR Scan" from={sec(7)} durationInFrames={sec(9)}>
+        <Scene02HomeAndQr />
+      </Sequence>
+      <Sequence name="03 Live Detail Cabai & Scroll" from={sec(16)} durationInFrames={sec(10)}>
+        <Scene03PlantDetail />
+      </Sequence>
+      <Sequence name="04 Live 3D Map & GPS Route" from={sec(26)} durationInFrames={sec(10)}>
+        <Scene04LiveMapRoutes />
+      </Sequence>
+      <Sequence name="05 Live Search & Quiz 100" from={sec(36)} durationInFrames={sec(10)}>
+        <Scene05SearchAndQuiz />
+      </Sequence>
+      <Sequence name="06 3D Cards Admin & Offline" from={sec(46)} durationInFrames={sec(7)}>
+        <Scene06Cards3D />
+      </Sequence>
+      <Sequence name="07 Finale Flash & QR CTA" from={sec(53)} durationInFrames={sec(7)}>
+        <Scene07FinaleCTA />
+      </Sequence>
     </AbsoluteFill>
   );
 };
