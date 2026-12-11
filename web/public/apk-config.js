@@ -10,9 +10,9 @@
 
   var BUBAKAN_APK_CONFIG = {
     appName: 'Bubakan Green',
-    fileName: 'Bubakan-Green.apk',
-    directDownloadUrl: 'https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=x3oqa0a9&dl=1',
-    originalShareUrl: 'https://www.dropbox.com/scl/fi/5f0307as5awimpj0h8iar/Bubakan-Green.apk?rlkey=bc2j9f4g51b0sq70o8u0n7lrj&st=x3oqa0a9&dl=0',
+    fileName: 'app-release.apk',
+    directDownloadUrl: 'https://www.dropbox.com/scl/fi/qmx5osgilzew8ywetd82r/app-release.apk?rlkey=m5mvm6gt6qtz6m3a2hydc7mak&st=nax1f58i&dl=1',
+    originalShareUrl: 'https://www.dropbox.com/scl/fi/qmx5osgilzew8ywetd82r/app-release.apk?rlkey=m5mvm6gt6qtz6m3a2hydc7mak&st=nax1f58i&dl=0',
     fileSizeBytes: 34344563,
     fileSizeLabel: '~34.3 MB',
     versionLabel: 'v1.0.0 (Release Build)',
